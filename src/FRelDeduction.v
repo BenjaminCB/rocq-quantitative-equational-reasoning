@@ -182,6 +182,31 @@ Proof.
   exact: FD_UseVariables.
 Qed.
 
+(** Context-monotonicity out of a *discrete* context (one whose
+    relation is constantly [1]): a derivation over such an [X]
+    transports along *any* map into any context [Y], because the
+    substitution side conditions only ever ask for the trivial bound
+    [1], discharged by [FD_Max].  This is the proof-theoretic content
+    of the paper's remark that discrete-context equations behave like
+    ordinary (Birkhoff) equations. *)
+Lemma frel_derives_embed_discrete
+    {R : realType} {sig : signature}
+    (E : fuzzy_theory R sig)
+    (mode : frel_derivation_mode)
+    (X Y : fuzzy_space R)
+    (incl : fcarrier X -> fcarrier Y)
+    (Hdiscrete : forall x x', frel X x x' = 1)
+    (phi : @judgement R sig (fcarrier X)) :
+  frel_derives E mode phi ->
+  frel_derives E mode (subst_judgement (Var \o incl) phi).
+Proof.
+  move => H.
+  apply: (FD_Subst (sigma := Var \o incl) H).
+  move => x y /=.
+  rewrite Hdiscrete.
+  exact: FD_Max.
+Qed.
+
 Lemma satisfies_subst
     {R : realType} {sig : signature}
     (A : FuzzyAlgebra R sig)

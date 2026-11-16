@@ -4,6 +4,7 @@ src/ProbabilityDistribution.v
 src/GeneralDistribution.v
 src/FuzzyRelation.v
 src/FRelDeduction.v
+src/CompactTheory.v
 src/ICA.v
 src/KantorovichProperties.v
 src/KantorovichCompactness.v
