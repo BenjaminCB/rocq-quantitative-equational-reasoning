@@ -11,3 +11,4 @@ src/KantorovichCompactness.v
 src/ICAKantorovichSoundness.v
 src/ICAGeneralSoundness.v
 src/BarycentricNormalization.v
+src/ICACompactness.v
