@@ -6,6 +6,7 @@ src/FuzzyRelation.v
 src/FreeAlgebra.v
 src/FRelDeduction.v
 src/CompactTheory.v
+src/PseudometricNotCompact.v
 src/ICA.v
 src/KantorovichProperties.v
 src/KantorovichCompactness.v
