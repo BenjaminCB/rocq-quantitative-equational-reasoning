@@ -41,6 +41,11 @@ argument for the special case where the carrier of variables is a `finType`:
 | Prop 4.10 (completeness, `QEqJ` case, infinitary) | `ica_completeness` | `BarycentricNormalization.v` |
 | Prop 4.12 (existence of an *optimal*, not just almost-optimal, coupling) | `kantorovich_optimal_coupling` | `KantorovichCompactness.v` |
 | Cor 4.13 (completeness wrt *finite* proofs) | `ica_finite_completeness` | `BarycentricNormalization.v` |
+| Cor 4.11 (`D(A)` is the free `𝕀ℂ𝔸`-algebra on `(A,d)`) | `gkantorovich_free` (universal property `is_free_algebra`, `FreeAlgebra.v`) | `ICAFreeAlgebra.v` |
+| Thm 4.14 (`𝕀ℂ𝔸` is compact) | `ica_compactness` (instance of `is_compact_theory`, `CompactTheory.v`) | `ICACompactness.v` |
+| Def 3.1 (compact quantitative theory) | `is_compact_theory`, `semantic_consequence` | `CompactTheory.v` |
+| Prop 3.3 (empty theory is compact) | `empty_theory_compact` | `CompactTheory.v` |
+| Prop 3.5 (pseudometric theory is *not* compact) | `pseudometric_not_compact` | `PseudometricNotCompact.v` |
 
 So: soundness and completeness (both the equational and the quantitative
 directions, both possibly-infinitary and finitary) are done, and the one
@@ -50,11 +55,51 @@ one — is proved from scratch via a compactness argument on the encoding of
 couplings as row vectors (`KantorovichCompactness.v`). That file's own
 header correctly identifies itself as filling exactly this one upstream gap.
 
-Everything above is restricted to `finType` carriers `X` (see §2.1) but is
-otherwise a faithful, complete formalization of the paper's core argument
-(§4 in its entirety, modulo the finiteness restriction and modulo Theorem
-4.14 and Corollary 4.11 not being assembled as standalone statements — see
-§2.4).
+The core `finType` development is complete; §2.1's `finType` restriction
+was lifted to arbitrary `choiceType` carriers by M1/M1b, and Theorem 4.14,
+Corollary 4.11, and §3's framework (Def 3.1, Prop 3.3, Prop 3.5) are now
+assembled as standalone statements — see the M2/M3 updates below. The one
+remaining gap in the paper's numbered results is Prop 3.4 and all of §5
+(M4/M5), noted in §2.2–§2.3.
+
+**M2/M3 update (this is the current head of the `generality` branch).**
+`CompactTheory.v` introduces the paper's §3 vocabulary generically over an
+arbitrary signature and theory: `semantic_consequence E phi` (`E ⊨ φ`, Def
+2.10 quantified over all models) and `is_compact_theory E` (Def 3.1,
+`E ⊨ φ ⟹ E ⊢_fin φ` for every `φ`), with the soundness bridges
+`derives_{fin,full}_consequence` and `compact_full_to_fin`. On top of it:
+
+- **Thm 4.14** (`ica_compactness`, `ICACompactness.v`): `is_compact_theory
+  (@ica_theory R)` for contexts over an *arbitrary* `Type` carrier (made a
+  `choiceType` classically via `boolp`'s generic mixins, definitionally the
+  same sort). Proved by assembling M1's completeness half and M1b's
+  soundness half through two bridge lemmas — `gdist_restrict_gterm`
+  (restricting a term's `D(A)`-denotation to a finite superset of its
+  variables is the `finType` denotation of the reindexed term) and
+  `gkantorovich_term` (`gkantorovich` of two terms' denotations is the
+  `finType` Kantorovich lifting over `gen_vars s t`) — plus
+  `ica_eq_completeness_gen`, the arbitrary-carrier `EqJ`-completeness
+  direction (`frel_derives_embed_discrete`, `FRelDeduction.v`, lifts a
+  derivation out of the discrete witness context).
+- **Cor 4.11** (`gkantorovich_free`, `ICAFreeAlgebra.v`): `(D(A), {+_p},
+  K(d))` with the Dirac unit satisfies the universal property
+  `is_free_algebra` (`FreeAlgebra.v`: `fuzzy_hom` + factor-uniquely). The
+  factoring map `μ ↦ ⟦gterm_of μ⟧` uses `gterm_of` (a canonical term
+  denoting `μ`, `term_of_fdist` over `μ`'s support reindexed into `A`, with
+  `gterm_of_correct`); homomorphism and 1-Lipschitzness of the map are
+  instances of arbitrary-carrier completeness composed with soundness.
+- **Def 3.1 / Prop 3.3 / Prop 3.5** (`CompactTheory.v`,
+  `PseudometricNotCompact.v`): `empty_theory_compact` (empty theory over the
+  empty signature is compact) and `pseudometric_not_compact` (the
+  pseudometric theory is not), the latter via a *relational-structure*
+  soundness theorem `derives_fin_sound_rel` (finite derivations are sound at
+  any upward-closed, reflexively-top `{R_eps}` family closed under the
+  finitary rules — the paper's `(C,{R_ε})` countermodel shape) and the
+  two-zeros witness `tz_structure`.
+
+All machine-checked against the same axiom baseline as the rest of the repo
+(`propositional_extensionality`, `functional_extensionality_dep`,
+`constructive_indefinite_description`) — no new axioms.
 
 **M1 update:** Prop 4.10 and Cor 4.13's *completeness* directions are now
 additionally available for an arbitrary `choiceType` carrier `A`, not just
@@ -245,26 +290,25 @@ proof object upward, rather than re-verifying semantics over `A` by hand.
 
 ### 2.2 §3: the general theory of compact quantitative theories
 
-Not formalized at all:
-- **Def 3.1** — the generic predicate "`E` is compact" (`E ⊨ φ ⟹ E ⊢_fin φ`
-  for *all* quantitative equations `φ`, not just the ones about `𝕀ℂ𝔸`).
-  Nothing in the repo defines this as a reusable `Prop` parametrized over an
-  arbitrary theory `E`; compactness of `𝕀ℂ𝔸` is only visible as the
-  conjunction of `term_distribution_correctness` + `ica_finite_completeness`,
-  not as an instance of a named general definition.
-- **Prop 3.3** (empty signature ⟹ trivially compact) and **Prop 3.4**
-  (a theory built entirely from discrete-context equations `∀(B,d_1^B)` is
-  compact, because it's really just Birkhoff's theory in disguise) — small,
-  self-contained, good warm-up lemmas once Def 3.1 exists.
+Mostly formalized (M3) — see the M2/M3 update in §1:
+- **Def 3.1** — `is_compact_theory`/`semantic_consequence` (`CompactTheory.v`),
+  a reusable `Prop` parametrized over an arbitrary signature and theory.
+  **Done.**
+- **Prop 3.3** (empty signature ⟹ trivially compact) — `empty_theory_compact`
+  (`CompactTheory.v`). **Done.**
 - **Prop 3.5** (the theory axiomatizing pseudometrics is *not* compact) —
-  a genuine negative result, needs a witness relational structure
-  `(C, {R_ε})` refuting every finite proof. Independent of everything else;
-  good for exercising the infinitary rule from the "this really is needed"
-  side.
-
-None of these gate the main line (§4/§5) but a "fully formalized paper"
-claim should include them, since Def 3.1 is the paper's own organizing
-concept and Prop 3.5 is the result motivating the whole paper.
+  `pseudometric_not_compact` (`PseudometricNotCompact.v`), via the relational
+  countermodel `tz_structure` and `derives_fin_sound_rel`. **Done.**
+- **Prop 3.4** (a theory built entirely from discrete-context equations
+  `∀(B,d_1^B)` is compact, because it is really Birkhoff's theory in
+  disguise) — **still open.** Unlike Prop 3.3/3.5 this is *not* a
+  self-contained warm-up: the paper's proof invokes *completeness of
+  Birkhoff's proof system* for an arbitrary signature and equational theory,
+  which the repo does not have as a reusable result (only the ICA-specific
+  `term_distribution_correctness`). Discharging it honestly means formalizing
+  general universal-algebra (Birkhoff) completeness — a term-algebra /
+  congruence-quotient / freeness development that is a separate project, not
+  a transport of what is already proved. Left open rather than stubbed.
 
 ### 2.3 §5: the generalized theory `𝕀ℂ𝔸^⊕p` and its instances
 
@@ -300,18 +344,18 @@ complete formalization should include at least the standard + `max` +
 ### 2.4 Loose ends inside §4 itself
 
 - **Cor 4.11** (the free `𝕀ℂ𝔸`-algebra generated by `(A,d_A)` is isomorphic
-  to `(D(A), {+_p}, K(d_A))`) is not stated as such. Its ingredients
-  (soundness + completeness in both directions) are all present, but no
-  lemma packages them into an isomorphism of quantitative algebras (which
-  first requires the generic notion of "free algebra," itself only
-  described informally in the repo, not defined as a Coq structure).
-- **Thm 4.14** (compactness of `𝕀ℂ𝔸` itself) is not stated as one theorem.
-  The two cases (`EqJ` via `term_distribution_correctness`, `QEqJ` via
-  `ica_finite_completeness` composed with `derives_full`/`derives_fin`) are
-  both proved but never assembled into the single "for every quantitative
-  equation `φ`, `𝕀ℂ𝔸 ⊨ φ ⟹ 𝕀ℂ𝔸 ⊢_fin φ`" statement, and can't be phrased
-  as an instance of a general `IsCompact` predicate until §2.2's Def 3.1
-  exists.
+  to `(D(A), {+_p}, K(d_A))`) — **done.** `FreeAlgebra.v` defines the generic
+  `is_free_algebra` universal property (via `fuzzy_hom`), and
+  `gkantorovich_free` (`ICAFreeAlgebra.v`) proves `(D(A), {+_p}, K(d_A))`
+  with the Dirac unit satisfies it. (Stated as the universal property rather
+  than a bare isomorphism of two structures, which is the content of
+  freeness; the carrier `TermsΣ(A)/≡` of the paper's presentation is the
+  isomorphic image, recovered as the unique factoring homomorphism's
+  domain.)
+- **Thm 4.14** (compactness of `𝕀ℂ𝔸` itself) — **done.** `ica_compactness`
+  (`ICACompactness.v`) is the single statement `is_compact_theory
+  (@ica_theory R)`, assembling the `EqJ` and `QEqJ` cases, phrased as an
+  instance of §2.2's `is_compact_theory` predicate.
 - The paper works with quantitative algebras over a **fuzzy relation**
   `d : A×A → [0,1]`, not assumed a metric; nothing in the current gap list
   is metric-specific, so this is already handled correctly (`FuzzyRelation.v`
@@ -470,39 +514,35 @@ already depends on (`propositional_extensionality`,
 all from `mathcomp-analysis`'s `boolp.v` via `all_classical`) — no new
 axioms.
 
-### M2 — Assemble Theorem 4.14 and Corollary 4.11 *(§2.4, low effort)*
+### M2 — Assemble Theorem 4.14 and Corollary 4.11 *(§2.4)* — **done**
 
-1. State and prove `ica_compactness` (Thm 4.14): a single theorem taking a
-   quantitative equation `φ` and `𝕀ℂ𝔸 ⊨ φ` (or `derives_full`), concluding
-   `derives_fin`, by case-splitting into the existing `EqJ`/`QEqJ` proofs.
-2. Define a `free_algebra`/`is_free` notion (or reuse `FuzzyAlgebra` plus a
-   universal-property statement) and state Corollary 4.11 as the resulting
-   isomorphism, reusing `term_distribution_correctness` (both directions)
-   and `ica_completeness`/`ica_finite_completeness`.
+1. **Done.** `ica_compactness` (`ICACompactness.v`): the single theorem
+   `is_compact_theory (@ica_theory R)`, case-splitting `φ` into the `EqJ`
+   (`ica_eq_completeness_gen`) and `QEqJ` (`gkantorovich_term` +
+   `ica_finite_completeness_gen`) branches at the Kantorovich model on
+   `D(A)`. Stated for an arbitrary `Type` carrier, made a `choiceType`
+   classically (`classic_choice`).
+2. **Done.** `is_free_algebra` (`FreeAlgebra.v`) is the universal-property
+   notion (reusing `FuzzyAlgebra` plus `fuzzy_hom`); `gkantorovich_free`
+   (`ICAFreeAlgebra.v`) proves Cor 4.11 as the statement that
+   `(D(A), {+_p}, K(d))` with the Dirac unit is free, via `gterm_of`
+   (`gterm_of_correct`) and the arbitrary-carrier soundness/completeness
+   theorems.
 
-Independent of M1/M1b for the finite-carrier version. The *arbitrary-carrier*
-version of Thm 4.14's `QEqJ` case needs both directions over `A`: soundness
-(`g_kantorovich_soundness`, from M1b) and completeness
-(`ica_completeness_gen`, from M1) — both now done, so this milestone's
-remaining work is purely the bookkeeping of assembling them (and the `EqJ`
-case, similarly using `g_kantorovich_eq_soundness` + the completeness-side
-`EqJ` facts) into the single `is_compact_theory`-shaped statement, which
-also needs M3's `is_compact_theory` definition to state in that form.
+### M3 — §3's general framework *(§2.2)* — **done except Prop 3.4**
 
-### M3 — §3's general framework *(§2.2, independent, good warm-up)*
-
-1. Define `is_compact_theory` (Def 3.1) generically over `sig`/`E`, as a
-   `Prop` about `frel_derives`/semantic consequence.
-2. Prove Prop 3.3 and Prop 3.4 as direct consequences of the definition
-   (Prop 3.4 essentially restates Birkhoff completeness, likely provable by
-   reusing/adapting `derives_fin_to_full`-style reasoning already present).
-3. Prove Prop 3.5 (pseudometric theory is not compact) by constructing the
-   witness relational structure from the paper's proof directly.
-4. Retrofit M2's `ica_compactness` to be stated as `is_compact_theory
-   ica_theory` once this milestone lands, tying §3's abstraction to §4's
-   instance the way the paper does.
-
-Can run in parallel with M1 — touches none of the same files.
+1. **Done.** `is_compact_theory`/`semantic_consequence` (`CompactTheory.v`),
+   generic over `sig`/`E`.
+2. **Prop 3.3 done** (`empty_theory_compact`). **Prop 3.4 still open** — it
+   is *not* a direct consequence of the definition as this item once guessed;
+   its proof genuinely requires completeness of Birkhoff's proof system for
+   an arbitrary signature/theory (a general universal-algebra development the
+   repo does not have), so it is left open rather than stubbed. See §2.2.
+3. **Done.** `pseudometric_not_compact` (`PseudometricNotCompact.v`), via the
+   relational-countermodel soundness theorem `derives_fin_sound_rel`
+   (`CompactTheory.v`) and the two-zeros witness `tz_structure`.
+4. **Done.** `ica_compactness` is stated directly as `is_compact_theory
+   ica_theory`, tying §3's abstraction to §4's instance.
 
 ### M4 — §5 general theory + standard-mean sanity check *(§2.3, depends on M1)*
 
@@ -552,9 +592,18 @@ faithfully" rather than "cover every numbered result," `M1 + M1b + M2`
 alone already closes the main gap; `M3`–`M5` are what separates that from a
 complete formalization of the paper as published.
 
-**Update:** M1 (Prop 4.10, Cor 4.13 — completeness) and M1b (`D(A)`, Cor
-4.7 — soundness) are both done. Together they give the arbitrary-carrier
-soundness+completeness pair the paper's Thm 4.14/Cor 4.11 rest on; what
-remains of M2 is purely assembling those two already-proved halves (plus
-M3's `is_compact_theory` definition) into the single stated theorems, not
-further mathematical content.
+**Update.** M1, M1b, **M2, and M3 (bar Prop 3.4)** are done — the current
+head of the `generality` branch. The paper's headline results (Thm 4.14,
+Cor 4.11) and its organizing §3 framework (Def 3.1, Prop 3.3, Prop 3.5) are
+all assembled as standalone, axiom-clean statements over arbitrary carriers.
+What remains of a complete "paper as published" formalization is exactly two
+things, both independent of everything done so far:
+
+- **Prop 3.4** — needs general Birkhoff (universal-algebra) completeness,
+  absent from the repo; a separate development, not a transport (§2.2).
+- **§5 (M4/M5)** — the `⊕_p`-generalized theory and its instances, the
+  largest remaining piece: an abstraction of the entire §4 chain over `⊕_p`
+  plus, for the `max`/`k`-Wasserstein/`∞`-Wasserstein instances, new
+  existence-of-optimal-coupling arguments (the `∞` case strictly harder than
+  Prop 4.12's, needing lower-semicontinuity rather than continuity). Flagged
+  optional relative to the headline theorem; not started.
