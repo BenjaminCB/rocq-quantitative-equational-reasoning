@@ -19,3 +19,5 @@ src/DensityEquality.v
 src/DensityDeduction.v
 src/DensitySoundness.v
 src/DensityCompleteness.v
+src/StabilisedCost.v
+src/DensityStabilised.v
