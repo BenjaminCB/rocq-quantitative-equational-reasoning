@@ -1,0 +1,8 @@
+\beamer@sectionintoc {1}{Setting the scene}{2}{0}{1}
+\beamer@sectionintoc {2}{The classical picture: barycentric algebras}{5}{0}{2}
+\beamer@sectionintoc {3}{Going quantitative}{10}{0}{3}
+\beamer@sectionintoc {4}{The quantitative theory $\mathbb {I}\mathbb {C}\mathbb {A}$}{20}{0}{4}
+\beamer@sectionintoc {5}{The Kantorovich model}{23}{0}{5}
+\beamer@sectionintoc {6}{Soundness}{38}{0}{6}
+\beamer@sectionintoc {7}{Where the development stands}{43}{0}{7}
+\beamer@sectionintoc {8}{Outlook: the quantum side}{45}{0}{8}

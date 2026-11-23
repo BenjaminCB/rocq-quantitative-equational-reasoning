@@ -1,0 +1,10 @@
+Fixpoint term_distribution (s : term (@ica_signature R) X)
+  : probability_distribution R X.       (* the denotation [s] *)
+
+Lemma term_distribution_support (s : term (@ica_signature R) X) :
+  distribution_support (term_distribution s) = term_vars s.
+
+Lemma condition_recover (mu : probability_distribution R X) (x : X) :
+  (mu x < 1) -> x \in distribution_support mu ->
+  convex_mixture (ica_probability_weight (ica_weight_clamp (mu x)))
+    (dirac x) (condition mu x) = mu.

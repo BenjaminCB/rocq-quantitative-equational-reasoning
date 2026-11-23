@@ -1,0 +1,3093 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025/nixos.org) (preloaded format=pdflatex 1980.1.1)  7 SEP 2026 09:30
+entering extended mode
+ restricted \write18 enabled.
+ %&-line parsing enabled.
+**presentation.tex
+(./presentation.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2026-01-19>
+
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/beamer/beamer.cls
+Document Class: beamer 2026/01/22 v3.77 A class for typesetting presentations
+
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/beamer/beamerbasemodes.sty
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/etoolbox/etoolbox.sty
+Package: etoolbox 2025/10/02 v2.5m e-TeX tools for LaTeX (JAW)
+\etb@tempcnta=\count275
+)
+\beamer@tempbox=\box53
+\beamer@tempcount=\count276
+\c@beamerpauses=\count277
+
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/beamer/beamerbasedecode.sty
+\beamer@slideinframe=\count278
+\beamer@minimum=\count279
+\beamer@decode@box=\box54
+)
+\beamer@commentbox=\box55
+\beamer@modecount=\count280
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/generic/iftex/iftex.sty
+Package: iftex 2024/12/12 v1.0g TeX engine tests
+)
+\headdp=\dimen148
+\footheight=\dimen149
+\sidebarheight=\dimen150
+\beamer@tempdim=\dimen151
+\beamer@finalheight=\dimen152
+\beamer@animht=\dimen153
+\beamer@animdp=\dimen154
+\beamer@animwd=\dimen155
+\beamer@leftmargin=\dimen156
+\beamer@rightmargin=\dimen157
+\beamer@leftsidebar=\dimen158
+\beamer@rightsidebar=\dimen159
+\beamer@boxsize=\dimen160
+\beamer@vboxoffset=\dimen161
+\beamer@descdefault=\dimen162
+\beamer@descriptionwidth=\dimen163
+\beamer@lastskip=\skip49
+\beamer@areabox=\box56
+\beamer@animcurrent=\box57
+\beamer@animshowbox=\box58
+\beamer@sectionbox=\box59
+\beamer@logobox=\box60
+\beamer@linebox=\box61
+\beamer@sectioncount=\count281
+\beamer@subsubsectionmax=\count282
+\beamer@subsectionmax=\count283
+\beamer@sectionmax=\count284
+\beamer@totalheads=\count285
+\beamer@headcounter=\count286
+\beamer@partstartpage=\count287
+\beamer@sectionstartpage=\count288
+\beamer@subsectionstartpage=\count289
+\beamer@animationtempa=\count290
+\beamer@animationtempb=\count291
+\beamer@xpos=\count292
+\beamer@ypos=\count293
+\beamer@ypos@offset=\count294
+\beamer@showpartnumber=\count295
+\beamer@currentsubsection=\count296
+\beamer@coveringdepth=\count297
+\beamer@sectionadjust=\count298
+\beamer@toclastsection=\count299
+\beamer@tocsectionnumber=\count300
+
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/beamer/beamerbaseoptions.sty
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/graphics/keyval.sty
+Package: keyval 2022/05/29 v1.15 key=value parser (DPC)
+\KV@toks@=\toks17
+))
+\beamer@paperwidth=\skip50
+\beamer@paperheight=\skip51
+
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/geometry/geometry.sty
+Package: geometry 2020/01/02 v5.9 Page Geometry
+
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/generic/iftex/ifvtex.sty
+Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
+)
+\Gm@cnth=\count301
+\Gm@cntv=\count302
+\c@Gm@tempcnt=\count303
+\Gm@bindingoffset=\dimen164
+\Gm@wd@mp=\dimen165
+\Gm@odd@mp=\dimen166
+\Gm@even@mp=\dimen167
+\Gm@layoutwidth=\dimen168
+\Gm@layoutheight=\dimen169
+\Gm@layouthoffset=\dimen170
+\Gm@layoutvoffset=\dimen171
+\Gm@dimlist=\toks18
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/pgf/math/pgfmath.sty
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/pgf/utilities/pgfrcs.sty
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/generic/pgf/utilities/pgfutil-common.tex
+\pgfutil@everybye=\toks19
+\pgfutil@tempdima=\dimen172
+\pgfutil@tempdimb=\dimen173
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/generic/pgf/utilities/pgfutil-latex.def
+\pgfutil@abb=\box62
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/generic/pgf/utilities/pgfrcs.code.tex
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/generic/pgf/pgf.revision.tex)
+Package: pgfrcs 2025-08-29 v3.1.11a (3.1.11a)
+))
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/pgf/utilities/pgfkeys.sty
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/generic/pgf/utilities/pgfkeys.code.tex
+\pgfkeys@pathtoks=\toks20
+\pgfkeys@temptoks=\toks21
+
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/generic/pgf/utilities/pgfkeyslibraryfiltered.code.tex
+\pgfkeys@tmptoks=\toks22
+)))
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/generic/pgf/math/pgfmath.code.tex
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/generic/pgf/math/pgfmathutil.code.tex
+\pgf@x=\dimen174
+\pgf@xa=\dimen175
+\pgf@xb=\dimen176
+\pgf@xc=\dimen177
+\pgf@y=\dimen178
+\pgf@ya=\dimen179
+\pgf@yb=\dimen180
+\pgf@yc=\dimen181
+\c@pgf@counta=\count304
+\c@pgf@countb=\count305
+\c@pgf@countc=\count306
+\c@pgf@countd=\count307
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/generic/pgf/math/pgfmathparser.code.tex
+\pgfmath@dimen=\dimen182
+\pgfmath@count=\count308
+\pgfmath@box=\box63
+\pgfmath@toks=\toks23
+\pgfmath@stack@operand=\toks24
+\pgfmath@stack@operation=\toks25
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/generic/pgf/math/pgfmathfunctions.code.tex)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/generic/pgf/math/pgfmathfunctions.basic.code.tex)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/generic/pgf/math/pgfmathfunctions.trigonometric.code.tex)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/generic/pgf/math/pgfmathfunctions.random.code.tex)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/generic/pgf/math/pgfmathfunctions.comparison.code.tex)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/generic/pgf/math/pgfmathfunctions.base.code.tex)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/generic/pgf/math/pgfmathfunctions.round.code.tex)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/generic/pgf/math/pgfmathfunctions.misc.code.tex)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/generic/pgf/math/pgfmathfunctions.integerarithmetics.code.tex)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/generic/pgf/math/pgfmathcalc.code.tex)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/generic/pgf/math/pgfmathfloat.code.tex
+\c@pgfmathroundto@lastzeros=\count309
+)))
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/base/size10.clo
+File: size10.clo 2025/01/22 v1.4n Standard LaTeX file (size option)
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/pgf/basiclayer/pgfcore.sty
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/graphics/graphicx.sty
+Package: graphicx 2024/12/31 v1.2e Enhanced LaTeX Graphics (DPC,SPQR)
+
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/graphics/graphics.sty
+Package: graphics 2024/08/06 v1.4g Standard LaTeX Graphics (DPC,SPQR)
+
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/graphics/trig.sty
+Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/graphics-cfg/graphics.cfg
+File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
+)
+Package graphics Info: Driver file: pdftex.def on input line 106.
+
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/graphics-def/pdftex.def
+File: pdftex.def 2025/09/29 v1.2d Graphics/color driver for pdftex
+))
+\Gin@req@height=\dimen183
+\Gin@req@width=\dimen184
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/pgf/systemlayer/pgfsys.sty
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/generic/pgf/systemlayer/pgfsys.code.tex
+Package: pgfsys 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@x=\dimen185
+\pgf@y=\dimen186
+\pgf@xa=\dimen187
+\pgf@ya=\dimen188
+\pgf@xb=\dimen189
+\pgf@yb=\dimen190
+\pgf@xc=\dimen191
+\pgf@yc=\dimen192
+\pgf@xd=\dimen193
+\pgf@yd=\dimen194
+\w@pgf@writea=\write3
+\r@pgf@reada=\read2
+\c@pgf@counta=\count310
+\c@pgf@countb=\count311
+\c@pgf@countc=\count312
+\c@pgf@countd=\count313
+\t@pgf@toka=\toks26
+\t@pgf@tokb=\toks27
+\t@pgf@tokc=\toks28
+\pgf@sys@id@count=\count314
+
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/generic/pgf/systemlayer/pgf.cfg
+File: pgf.cfg 2025-08-29 v3.1.11a (3.1.11a)
+)
+Driver file for pgf: pgfsys-pdftex.def
+
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/generic/pgf/systemlayer/pgfsys-pdftex.def
+File: pgfsys-pdftex.def 2025-08-29 v3.1.11a (3.1.11a)
+
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/generic/pgf/systemlayer/pgfsys-common-pdf.def
+File: pgfsys-common-pdf.def 2025-08-29 v3.1.11a (3.1.11a)
+)))
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/generic/pgf/systemlayer/pgfsyssoftpath.code.tex
+File: pgfsyssoftpath.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfsyssoftpath@smallbuffer@items=\count315
+\pgfsyssoftpath@bigbuffer@items=\count316
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/generic/pgf/systemlayer/pgfsysprotocol.code.tex
+File: pgfsysprotocol.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+))
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/xcolor/xcolor.sty
+Package: xcolor 2024/09/29 v3.02 LaTeX color extensions (UK)
+
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/graphics-cfg/color.cfg
+File: color.cfg 2016/01/02 v1.6 sample color configuration
+)
+Package xcolor Info: Driver file: pdftex.def on input line 274.
+
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/graphics/mathcolor.ltx)
+Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1349.
+Package xcolor Info: Model `hsb' substituted by `rgb' on input line 1353.
+Package xcolor Info: Model `RGB' extended on input line 1365.
+Package xcolor Info: Model `HTML' substituted by `rgb' on input line 1367.
+Package xcolor Info: Model `Hsb' substituted by `hsb' on input line 1368.
+Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1369.
+Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1370.
+Package xcolor Info: Model `Gray' substituted by `gray' on input line 1371.
+Package xcolor Info: Model `wave' substituted by `hsb' on input line 1372.
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/generic/pgf/basiclayer/pgfcore.code.tex
+Package: pgfcore 2025-08-29 v3.1.11a (3.1.11a)
+
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/generic/pgf/math/pgfint.code.tex)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/generic/pgf/basiclayer/pgfcorepoints.code.tex
+File: pgfcorepoints.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@picminx=\dimen195
+\pgf@picmaxx=\dimen196
+\pgf@picminy=\dimen197
+\pgf@picmaxy=\dimen198
+\pgf@pathminx=\dimen199
+\pgf@pathmaxx=\dimen256
+\pgf@pathminy=\dimen257
+\pgf@pathmaxy=\dimen258
+\pgf@xx=\dimen259
+\pgf@xy=\dimen260
+\pgf@yx=\dimen261
+\pgf@yy=\dimen262
+\pgf@zx=\dimen263
+\pgf@zy=\dimen264
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/generic/pgf/basiclayer/pgfcorepathconstruct.code.tex
+File: pgfcorepathconstruct.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@path@lastx=\dimen265
+\pgf@path@lasty=\dimen266
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/generic/pgf/basiclayer/pgfcorepathusage.code.tex
+File: pgfcorepathusage.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@shorten@end@additional=\dimen267
+\pgf@shorten@start@additional=\dimen268
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/generic/pgf/basiclayer/pgfcorescopes.code.tex
+File: pgfcorescopes.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfpic=\box64
+\pgf@hbox=\box65
+\pgf@layerbox@main=\box66
+\pgf@picture@serial@count=\count317
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/generic/pgf/basiclayer/pgfcoregraphicstate.code.tex
+File: pgfcoregraphicstate.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgflinewidth=\dimen269
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/generic/pgf/basiclayer/pgfcoretransformations.code.tex
+File: pgfcoretransformations.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@pt@x=\dimen270
+\pgf@pt@y=\dimen271
+\pgf@pt@temp=\dimen272
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/generic/pgf/basiclayer/pgfcorequick.code.tex
+File: pgfcorequick.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/generic/pgf/basiclayer/pgfcoreobjects.code.tex
+File: pgfcoreobjects.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/generic/pgf/basiclayer/pgfcorepathprocessing.code.tex
+File: pgfcorepathprocessing.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/generic/pgf/basiclayer/pgfcorearrows.code.tex
+File: pgfcorearrows.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfarrowsep=\dimen273
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/generic/pgf/basiclayer/pgfcoreshade.code.tex
+File: pgfcoreshade.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@max=\dimen274
+\pgf@sys@shading@range@num=\count318
+\pgf@shadingcount=\count319
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/generic/pgf/basiclayer/pgfcoreimage.code.tex
+File: pgfcoreimage.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/generic/pgf/basiclayer/pgfcoreexternal.code.tex
+File: pgfcoreexternal.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfexternal@startupbox=\box67
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/generic/pgf/basiclayer/pgfcorelayers.code.tex
+File: pgfcorelayers.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/generic/pgf/basiclayer/pgfcoretransparency.code.tex
+File: pgfcoretransparency.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/generic/pgf/basiclayer/pgfcorepatterns.code.tex
+File: pgfcorepatterns.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/generic/pgf/basiclayer/pgfcorerdf.code.tex
+File: pgfcorerdf.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)))
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/pgf/utilities/xxcolor.sty
+Package: xxcolor 2003/10/24 ver 0.1
+\XC@nummixins=\count320
+\XC@countmixins=\count321
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/base/atbegshi-ltx.sty
+Package: atbegshi-ltx 2021/01/10 v1.0c Emulation of the original atbegshi
+package with kernel methods
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/hyperref/hyperref.sty
+Package: hyperref 2026-01-29 v7.01p Hypertext links for LaTeX
+
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/kvsetkeys/kvsetkeys.sty
+Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/generic/kvdefinekeys/kvdefinekeys.sty
+Package: kvdefinekeys 2019-12-19 v1.6 Define keys (HO)
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/generic/pdfescape/pdfescape.sty
+Package: pdfescape 2019/12/09 v1.15 Implements pdfTeX's escape features (HO)
+
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/generic/ltxcmds/ltxcmds.sty
+Package: ltxcmds 2023-12-04 v1.26 LaTeX kernel commands for general use (HO)
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/generic/pdftexcmds/pdftexcmds.sty
+Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO
+)
+
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/generic/infwarerr/infwarerr.sty
+Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
+)
+Package pdftexcmds Info: \pdf@primitive is available.
+Package pdftexcmds Info: \pdf@ifprimitive is available.
+Package pdftexcmds Info: \pdfdraftmode found.
+))
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/hycolor/hycolor.sty
+Package: hycolor 2020-01-27 v1.10 Color options for hyperref/bookmark (HO)
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/hyperref/nameref.sty
+Package: nameref 2026-01-29 v2.58 Cross-referencing by name of section
+
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/refcount/refcount.sty
+Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/generic/gettitlestring/gettitlestring.sty
+Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
+
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/kvoptions/kvoptions.sty
+Package: kvoptions 2022-06-15 v3.15 Key value format for package options (HO)
+))
+\c@section@level=\count322
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/generic/stringenc/stringenc.sty
+Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO
+)
+)
+\@linkdim=\dimen275
+\Hy@linkcounter=\count323
+\Hy@pagecounter=\count324
+
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/hyperref/pd1enc.def
+File: pd1enc.def 2026-01-29 v7.01p Hyperref: PDFDocEncoding definition (HO)
+Now handling font encoding PD1 ...
+... no UTF-8 mapping file for font encoding PD1
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/generic/intcalc/intcalc.sty
+Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
+)
+\Hy@SavedSpaceFactor=\count325
+
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/hyperref/puenc.def
+File: puenc.def 2026-01-29 v7.01p Hyperref: PDF Unicode definition (HO)
+Now handling font encoding PU ...
+... no UTF-8 mapping file for font encoding PU
+)
+Package hyperref Info: Option `bookmarks' set `true' on input line 4072.
+Package hyperref Info: Option `bookmarksopen' set `true' on input line 4072.
+Package hyperref Info: Option `implicit' set `false' on input line 4072.
+Package hyperref Info: Hyper figures OFF on input line 4201.
+Package hyperref Info: Link nesting OFF on input line 4206.
+Package hyperref Info: Hyper index ON on input line 4209.
+Package hyperref Info: Plain pages OFF on input line 4216.
+Package hyperref Info: Backreferencing OFF on input line 4221.
+Package hyperref Info: Implicit mode OFF; no redefinition of LaTeX internals.
+Package hyperref Info: Bookmarks ON on input line 4468.
+\c@Hy@tempcnt=\count326
+
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/url/url.sty
+\Urlmuskip=\muskip17
+Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
+)
+LaTeX Info: Redefining \url on input line 4807.
+\XeTeXLinkMargin=\dimen276
+
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/generic/bitset/bitset.sty
+Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
+
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/generic/bigintcalc/bigintcalc.sty
+Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO
+)
+))
+\Fld@menulength=\count327
+\Field@Width=\dimen277
+\Fld@charsize=\dimen278
+Package hyperref Info: Hyper figures OFF on input line 6084.
+Package hyperref Info: Link nesting OFF on input line 6089.
+Package hyperref Info: Hyper index ON on input line 6092.
+Package hyperref Info: backreferencing OFF on input line 6099.
+Package hyperref Info: Link coloring OFF on input line 6104.
+Package hyperref Info: Link coloring with OCG OFF on input line 6109.
+Package hyperref Info: PDF/A mode OFF on input line 6114.
+\Hy@abspage=\count328
+
+
+Package hyperref Message: Stopped early.
+
+)
+Package hyperref Info: Driver (autodetected): hpdftex.
+
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/hyperref/hpdftex.def
+File: hpdftex.def 2026-01-29 v7.01p Hyperref driver for pdfTeX
+\Fld@listcount=\count329
+\c@bookmark@seq@number=\count330
+
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+Package: rerunfilecheck 2025-06-21 v1.11 Rerun checks for auxiliary files (HO)
+
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/generic/uniquecounter/uniquecounter.sty
+Package: uniquecounter 2019/12/15 v1.4 Provide unlimited unique counter (HO)
+)
+Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
+84.
+))
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/beamer/beamerbaserequires.sty
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/beamer/beamerbasecompatibility.sty)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/beamer/beamerbasefont.sty
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/amsfonts/amssymb.sty
+Package: amssymb 2013/01/14 v3.01 AMS font symbols
+
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/amsfonts/amsfonts.sty
+Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
+\@emptytoks=\toks29
+\symAMSa=\mathgroup4
+\symAMSb=\mathgroup5
+LaTeX Font Info:    Redeclaring math symbol \hbar on input line 98.
+LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
+(Font)                  U/euf/m/n --> U/euf/b/n on input line 106.
+))
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/sansmathaccent/sansmathaccent.sty
+Package: sansmathaccent 2020/01/31
+
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/koma-script/scrlfile.sty
+Package: scrlfile 2026/02/02 v3.49.2 KOMA-Script package (file load hooks)
+
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/koma-script/scrlfile-hook.sty
+Package: scrlfile-hook 2026/02/02 v3.49.2 KOMA-Script package (using LaTeX hook
+s)
+
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/koma-script/scrlogo.sty
+Package: scrlogo 2026/02/02 v3.49.2 KOMA-Script package (logo)
+)))))
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/beamer/beamerbasetranslator.sty
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/translator/translator.sty
+Package: translator 2021-05-31 v1.12d Easy translation of strings in LaTeX
+))
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/beamer/beamerbasemisc.sty)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/beamer/beamerbasetwoscreens.sty)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/beamer/beamerbaseoverlay.sty
+\beamer@argscount=\count331
+\beamer@lastskipcover=\skip52
+\beamer@trivlistdepth=\count332
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/beamer/beamerbasetitle.sty)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/beamer/beamerbasesection.sty
+\c@lecture=\count333
+\c@part=\count334
+\c@section=\count335
+\c@subsection=\count336
+\c@subsubsection=\count337
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/beamer/beamerbaseframe.sty
+\beamer@framebox=\box68
+\beamer@frametitlebox=\box69
+\beamer@zoombox=\box70
+\beamer@zoomcount=\count338
+\beamer@zoomframecount=\count339
+\beamer@frametextheight=\dimen279
+\c@subsectionslide=\count340
+\beamer@frametopskip=\skip53
+\beamer@framebottomskip=\skip54
+\beamer@frametopskipautobreak=\skip55
+\beamer@framebottomskipautobreak=\skip56
+\beamer@envbody=\toks30
+\framewidth=\dimen280
+\c@framenumber=\count341
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/beamer/beamerbaseverbatim.sty
+\beamer@verbatimfileout=\write4
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/beamer/beamerbaseframesize.sty
+\beamer@splitbox=\box71
+\beamer@autobreakcount=\count342
+\beamer@autobreaklastheight=\dimen281
+\beamer@frametitletoks=\toks31
+\beamer@framesubtitletoks=\toks32
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/beamer/beamerbaseframecomponents.sty
+\beamer@colheight=\skip57
+\beamer@footins=\box72
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/beamer/beamerbasecolor.sty)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/beamer/beamerbasenotes.sty
+\beamer@frameboxcopy=\box73
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/beamer/beamerbasetoc.sty)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/beamer/beamerbasetemplates.sty
+\beamer@sbttoks=\toks33
+
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/beamer/beamerbaseauxtemplates.sty
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/beamer/beamerbaseboxes.sty
+\bmb@box=\box74
+\bmb@colorbox=\box75
+\bmb@boxwidth=\dimen282
+\bmb@boxheight=\dimen283
+\bmb@prevheight=\dimen284
+\bmb@temp=\dimen285
+\bmb@dima=\dimen286
+\bmb@dimb=\dimen287
+\bmb@prevheight=\dimen288
+)
+\beamer@blockheadheight=\dimen289
+))
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/beamer/beamerbaselocalstructure.sty
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/tools/enumerate.sty
+Package: enumerate 2023/07/04 v3.00 enumerate extensions (DPC)
+\@enLab=\toks34
+)
+\beamer@bibiconwidth=\skip58
+\c@figure=\count343
+\c@table=\count344
+\abovecaptionskip=\skip59
+\belowcaptionskip=\skip60
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/beamer/beamerbasenavigation.sty
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/beamer/beamerbasenavigationsymbols.tex)
+\beamer@section@min@dim=\dimen290
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/beamer/beamerbasetheorems.sty
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/amsmath/amsmath.sty
+Package: amsmath 2025/07/09 v2.17z AMS math features
+\@mathmargin=\skip61
+
+For additional information on amsmath, use the `?' option.
+
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/amsmath/amstext.sty
+Package: amstext 2024/11/17 v2.01 AMS text
+
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/amsmath/amsgen.sty
+File: amsgen.sty 1999/11/30 v2.0 generic functions
+\@emptytoks=\toks35
+\ex@=\dimen291
+))
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/amsmath/amsbsy.sty
+Package: amsbsy 1999/11/29 v1.2d Bold Symbols
+\pmbraise@=\dimen292
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/amsmath/amsopn.sty
+Package: amsopn 2022/04/08 v2.04 operator names
+)
+\inf@bad=\count345
+LaTeX Info: Redefining \frac on input line 233.
+\uproot@=\count346
+\leftroot@=\count347
+LaTeX Info: Redefining \overline on input line 398.
+LaTeX Info: Redefining \colon on input line 409.
+\classnum@=\count348
+\DOTSCASE@=\count349
+LaTeX Info: Redefining \ldots on input line 495.
+LaTeX Info: Redefining \dots on input line 498.
+LaTeX Info: Redefining \cdots on input line 619.
+\Mathstrutbox@=\box76
+\strutbox@=\box77
+LaTeX Info: Redefining \big on input line 721.
+LaTeX Info: Redefining \Big on input line 722.
+LaTeX Info: Redefining \bigg on input line 723.
+LaTeX Info: Redefining \Bigg on input line 724.
+\big@size=\dimen293
+LaTeX Font Info:    Redeclaring font encoding OML on input line 742.
+LaTeX Font Info:    Redeclaring font encoding OMS on input line 743.
+\macc@depth=\count350
+LaTeX Info: Redefining \bmod on input line 904.
+LaTeX Info: Redefining \pmod on input line 909.
+LaTeX Info: Redefining \smash on input line 939.
+LaTeX Info: Redefining \relbar on input line 969.
+LaTeX Info: Redefining \Relbar on input line 970.
+\c@MaxMatrixCols=\count351
+\dotsspace@=\muskip18
+\c@parentequation=\count352
+\dspbrk@lvl=\count353
+\tag@help=\toks36
+\row@=\count354
+\column@=\count355
+\maxfields@=\count356
+\andhelp@=\toks37
+\eqnshift@=\dimen294
+\alignsep@=\dimen295
+\tagshift@=\dimen296
+\tagwidth@=\dimen297
+\totwidth@=\dimen298
+\lineht@=\dimen299
+\@envbody=\toks38
+\multlinegap=\skip62
+\multlinetaggap=\skip63
+\mathdisplay@stack=\toks39
+LaTeX Info: Redefining \[ on input line 2950.
+LaTeX Info: Redefining \] on input line 2951.
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/amscls/amsthm.sty
+Package: amsthm 2020/05/29 v2.20.6
+\thm@style=\toks40
+\thm@bodyfont=\toks41
+\thm@headfont=\toks42
+\thm@notefont=\toks43
+\thm@headpunct=\toks44
+\thm@preskip=\skip64
+\thm@postskip=\skip65
+\thm@headsep=\skip66
+\dth@everypar=\toks45
+)
+\c@theorem=\count357
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/beamer/beamerbasethemes.sty))
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/beamer/beamerthemedefault.sty
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/beamer/beamerfontthemedefault.sty)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/beamer/beamercolorthemedefault.sty)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/beamer/beamerinnerthemedefault.sty
+\beamer@dima=\dimen300
+\beamer@dimb=\dimen301
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/beamer/beamerouterthemedefault.sty)))
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/beamertheme-metropolis/beamerthememetropolis.sty
+Package: beamerthememetropolis 2017/01/23 v1.2 Metropolis Beamer theme
+
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/pgfopts/pgfopts.sty
+Package: pgfopts 2014/07/10 v2.1a LaTeX package options with pgfkeys
+\pgfopts@list@add@a@toks=\toks46
+\pgfopts@list@add@b@toks=\toks47
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/beamertheme-metropolis/beamerinnerthememetropolis.sty
+Package: beamerinnerthememetropolis 2017/01/23 Metropolis inner theme
+
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/tools/calc.sty
+Package: calc 2025/03/01 v4.3b Infix arithmetic (KKT,FJ)
+\calc@Acount=\count358
+\calc@Bcount=\count359
+\calc@Adimen=\dimen302
+\calc@Bdimen=\dimen303
+\calc@Askip=\skip67
+\calc@Bskip=\skip68
+LaTeX Info: Redefining \setlength on input line 86.
+LaTeX Info: Redefining \addtolength on input line 87.
+\calc@Ccount=\count360
+\calc@Cskip=\skip69
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/pgf/frontendlayer/tikz.sty
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/pgf/basiclayer/pgf.sty
+Package: pgf 2025-08-29 v3.1.11a (3.1.11a)
+
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/generic/pgf/modules/pgfmoduleshapes.code.tex
+File: pgfmoduleshapes.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfnodeparttextbox=\box78
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/generic/pgf/modules/pgfmoduleplot.code.tex
+File: pgfmoduleplot.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/pgf/compatibility/pgfcomp-version-0-65.sty
+Package: pgfcomp-version-0-65 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@nodesepstart=\dimen304
+\pgf@nodesepend=\dimen305
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/pgf/compatibility/pgfcomp-version-1-18.sty
+Package: pgfcomp-version-1-18 2025-08-29 v3.1.11a (3.1.11a)
+))
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/pgf/utilities/pgffor.sty
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/generic/pgf/utilities/pgffor.code.tex
+Package: pgffor 2025-08-29 v3.1.11a (3.1.11a)
+\pgffor@iter=\dimen306
+\pgffor@skip=\dimen307
+\pgffor@stack=\toks48
+\pgffor@toks=\toks49
+))
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/generic/pgf/frontendlayer/tikz/tikz.code.tex
+Package: tikz 2025-08-29 v3.1.11a (3.1.11a)
+
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/generic/pgf/libraries/pgflibraryplothandlers.code.tex
+File: pgflibraryplothandlers.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@plot@mark@count=\count361
+\pgfplotmarksize=\dimen308
+)
+\tikz@lastx=\dimen309
+\tikz@lasty=\dimen310
+\tikz@lastxsaved=\dimen311
+\tikz@lastysaved=\dimen312
+\tikz@lastmovetox=\dimen313
+\tikz@lastmovetoy=\dimen314
+\tikzleveldistance=\dimen315
+\tikzsiblingdistance=\dimen316
+\tikz@figbox=\box79
+\tikz@figbox@bg=\box80
+\tikz@tempbox=\box81
+\tikz@tempbox@bg=\box82
+\tikztreelevel=\count362
+\tikznumberofchildren=\count363
+\tikznumberofcurrentchild=\count364
+\tikz@fig@count=\count365
+
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/generic/pgf/modules/pgfmodulematrix.code.tex
+File: pgfmodulematrix.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfmatrixcurrentrow=\count366
+\pgfmatrixcurrentcolumn=\count367
+\pgf@matrix@numberofcolumns=\count368
+)
+\tikz@expandcount=\count369
+
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarytopaths.code.tex
+File: tikzlibrarytopaths.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)))
+\metropolis@titleseparator@linewidth=\skip70
+\metropolis@progressonsectionpage=\skip71
+\metropolis@progressonsectionpage@linewidth=\skip72
+\metropolis@blocksep=\skip73
+\metropolis@blockadjust=\skip74
+\metropolis@parskip=\skip75
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/beamertheme-metropolis/beamerouterthememetropolis.sty
+Package: beamerouterthememetropolis 2017/01/23 Metropolis outer theme
+\metropolis@frametitle@padding=\skip76
+\metropolis@progressinheadfoot=\skip77
+\metropolis@progressinheadfoot@linewidth=\skip78
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/beamertheme-metropolis/beamercolorthememetropolis.sty
+Package: beamercolorthememetropolis 2017/01/23 Metropolis color theme
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/beamertheme-metropolis/beamerfontthememetropolis.sty
+Package: beamerfontthememetropolis 2017/01/23 Metropolis font theme
+
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/generic/iftex/ifxetex.sty
+Package: ifxetex 2019/10/25 v0.7 ifxetex legacy package. Use iftex instead.
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/generic/iftex/ifluatex.sty
+Package: ifluatex 2019/10/25 v1.5 ifluatex legacy package. Use iftex instead.
+)
+
+Package beamerthememetropolis Warning: You need to compile with XeLaTeX or LuaL
+aTeX to use the Fira fonts on input line 95.
+
+))
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/base/fontenc.sty
+Package: fontenc 2025/07/18 v2.1d Standard LaTeX package
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/base/inputenc.sty
+Package: inputenc 2024/02/08 v1.3d Input encoding file
+\inpenc@prehook=\toks50
+\inpenc@posthook=\toks51
+)
+\sympureletters=\mathgroup6
+LaTeX Font Info:    Overwriting symbol font `pureletters' in version `bold'
+(Font)                  OT1/mathkerncmss/m/sl --> OT1/mathkerncmss/bx/sl on inp
+ut line 20.
+
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/tools/bm.sty
+Package: bm 2025/10/21 v1.2g Bold Symbol Support (DPC/FMi)
+\symboldoperators=\mathgroup7
+\symboldletters=\mathgroup8
+\symboldsymbols=\mathgroup9
+Package bm Info: No bold for \OMX/cmex/m/n, using \pmb.
+Package bm Info: No bold for \U/msa/m/n, using \pmb.
+Package bm Info: No bold for \U/msb/m/n, using \pmb.
+\symboldpureletters=\mathgroup10
+LaTeX Font Info:    Redeclaring math alphabet \mathbf on input line 149.
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/stmaryrd/stmaryrd.sty
+Package: stmaryrd 1994/03/03 St Mary's Road symbol package
+\symstmry=\mathgroup11
+LaTeX Font Info:    Overwriting symbol font `stmry' in version `bold'
+(Font)                  U/stmry/m/n --> U/stmry/b/n on input line 89.
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/mathtools/mathtools.sty
+Package: mathtools 2024/10/04 v1.31 mathematical typesetting tools
+
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/mathtools/mhsetup.sty
+Package: mhsetup 2021/03/18 v1.4 programming setup (MH)
+)
+\g_MT_multlinerow_int=\count370
+\l_MT_multwidth_dim=\dimen317
+\origjot=\skip79
+\l_MT_shortvdotswithinadjustabove_dim=\dimen318
+\l_MT_shortvdotswithinadjustbelow_dim=\dimen319
+\l_MT_above_intertext_sep=\dimen320
+\l_MT_below_intertext_sep=\dimen321
+\l_MT_above_shortintertext_sep=\dimen322
+\l_MT_below_shortintertext_sep=\dimen323
+\xmathstrut@box=\box83
+\xmathstrut@dim=\dimen324
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/mathpartir/mathpartir.sty
+Package: mathpartir 2016/02/24 version 1.3.2 Math Paragraph for Typesetting Inf
+erence Rules
+\mpr@andskip=\skip80
+\mpr@lista=\toks52
+\mpr@listb=\toks53
+\mpr@hlist=\box84
+\mpr@vlist=\box85
+\mpr@right=\box86
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/listings/listings.sty
+\lst@mode=\count371
+\lst@gtempboxa=\box87
+\lst@token=\toks54
+\lst@length=\count372
+\lst@currlwidth=\dimen325
+\lst@column=\count373
+\lst@pos=\count374
+\lst@lostspace=\dimen326
+\lst@width=\dimen327
+\lst@newlines=\count375
+\lst@lineno=\count376
+\lst@maxwidth=\dimen328
+
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/listings/lstpatch.sty
+File: lstpatch.sty 2025/11/14 1.11b (Carsten Heinz)
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/listings/lstmisc.sty
+File: lstmisc.sty 2025/11/14 1.11b (Carsten Heinz)
+\c@lstnumber=\count377
+\lst@skipnumbers=\count378
+\lst@framebox=\box88
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/listings/listings.cfg
+File: listings.cfg 2025/11/14 1.11b listings configuration
+))
+Package: listings 2025/11/14 1.11b (Carsten Heinz)
+
+==> First Aid for listings.sty no longer applied!
+    Expected:
+        2024/09/23 1.10c (Carsten Heinz)
+    but found:
+        2025/11/14 1.11b (Carsten Heinz)
+    so I'm assuming it got fixed.
+
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/tcolorbox/tcolorbox.sty
+Package: tcolorbox 2025/11/28 version 6.9.0 text color boxes
+
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/tools/verbatim.sty
+Package: verbatim 2024-01-22 v1.5x LaTeX2e package for verbatim enhancements
+\every@verbatim=\toks55
+\verbatim@line=\toks56
+\verbatim@in@stream=\read3
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/environ/environ.sty
+Package: environ 2014/05/04 v0.3 A new way to define environments
+
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/trimspaces/trimspaces.sty
+Package: trimspaces 2009/09/17 v1.1 Trim spaces around a token list
+))
+\tcb@titlebox=\box89
+\tcb@upperbox=\box90
+\tcb@lowerbox=\box91
+\tcb@phantombox=\box92
+\c@tcbbreakpart=\count379
+\c@tcblayer=\count380
+\c@tcolorbox@number=\count381
+\l__tcobox_tmpa_box=\box93
+\l__tcobox_tmpa_dim=\dimen329
+\tcb@temp=\box94
+\tcb@temp=\box95
+\tcb@temp=\box96
+\tcb@temp=\box97
+
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/tcolorbox/tcbraster.code.tex
+Library (tcolorbox): 'tcbraster.code.tex' version '6.9.0'
+\c@tcbrastercolumn=\count382
+\c@tcbrasterrow=\count383
+\c@tcbrasternum=\count384
+\c@tcbraster=\count385
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/tcolorbox/tcbskins.code.tex
+Library (tcolorbox): 'tcbskins.code.tex' version '6.9.0'
+
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/tikzfill/tikzfill.image.sty
+Package: tikzfill.image 2023/08/08 v1.0.1 Image filling library for TikZ
+
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/tikzfill/tikzfill-common.sty
+Package: tikzfill-common 2023/08/08 v1.0.1 Auxiliary code for tikzfill
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/tikzfill/tikzlibraryfill.image.code.tex
+File: tikzlibraryfill.image.code.tex 2023/08/08 v1.0.1 Image filling library
+\l__tikzfill_img_box=\box98
+))
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/tcolorbox/tcbskinsjigsaw.code.tex
+Library (tcolorbox): 'tcbskinsjigsaw.code.tex' version '6.9.0'
+))
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/tcolorbox/tcbbreakable.code.tex
+Library (tcolorbox): 'tcbbreakable.code.tex' version '6.9.0'
+
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/pdfcol/pdfcol.sty
+Package: pdfcol 2022-09-21 v1.7 Handle new color stacks for pdfTeX (HO)
+)
+Package pdfcol Info: New color stack `tcb@breakable' = 1 on input line 23.
+\tcb@testbox=\box99
+\tcb@totalupperbox=\box100
+\tcb@totallowerbox=\box101
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/tcolorbox/tcbhooks.code.tex
+Library (tcolorbox): 'tcbhooks.code.tex' version '6.9.0'
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/tcolorbox/tcbtheorems.code.tex
+Library (tcolorbox): 'tcbtheorems.code.tex' version '6.9.0'
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/tcolorbox/tcbfitting.code.tex
+Library (tcolorbox): 'tcbfitting.code.tex' version '6.9.0'
+\tcbfitdim=\dimen330
+\tcb@lowerfitdim=\dimen331
+\tcb@upperfitdim=\dimen332
+\tcb@cur@hbadness=\count386
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/tcolorbox/tcblistingsutf8.code.tex
+Library (tcolorbox): 'tcblistingsutf8.code.tex' version '6.9.0'
+
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/tcolorbox/tcblistings.code.tex
+Library (tcolorbox): 'tcblistings.code.tex' version '6.9.0'
+
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/tcolorbox/tcblistingscore.code.tex
+Library (tcolorbox): 'tcblistingscore.code.tex' version '6.9.0'
+
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/tcolorbox/tcbprocessing.code.tex
+Library (tcolorbox): 'tcbprocessing.code.tex' version '6.9.0'
+)
+\c@tcblisting=\count387
+))
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/listingsutf8/listingsutf8.sty
+Package: listingsutf8 2019-12-10 v1.5 Allow UTF-8 in listings input (HO)
+))
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/tcolorbox/tcbexternal.code.tex
+Library (tcolorbox): 'tcbexternal.code.tex' version '6.9.0'
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/tcolorbox/tcbmagazine.code.tex
+Library (tcolorbox): 'tcbmagazine.code.tex' version '6.9.0'
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/tcolorbox/tcbvignette.code.tex
+Library (tcolorbox): 'tcbvignette.code.tex' version '6.9.0'
+
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryfadings.code.tex
+File: tikzlibraryfadings.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/generic/pgf/libraries/pgflibraryfadings.code.tex
+File: pgflibraryfadings.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)))
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/tcolorbox/tcbposter.code.tex
+Library (tcolorbox): 'tcbposter.code.tex' version '6.9.0'
+))
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/generic/pgf/libraries/pgflibraryarrows.meta.code.tex
+File: pgflibraryarrows.meta.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfarrowinset=\dimen333
+\pgfarrowlength=\dimen334
+\pgfarrowwidth=\dimen335
+\pgfarrowlinewidth=\dimen336
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarypositioning.code.
+tex
+File: tikzlibrarypositioning.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarydecorations.pathm
+orphing.code.tex
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarydecorations.code.
+tex
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/generic/pgf/modules/pgfmoduledecorations.code.tex
+\pgfdecoratedcompleteddistance=\dimen337
+\pgfdecoratedremainingdistance=\dimen338
+\pgfdecoratedinputsegmentcompleteddistance=\dimen339
+\pgfdecoratedinputsegmentremainingdistance=\dimen340
+\pgf@decorate@distancetomove=\dimen341
+\pgf@decorate@repeatstate=\count388
+\pgfdecorationsegmentamplitude=\dimen342
+\pgfdecorationsegmentlength=\dimen343
+)
+\tikz@lib@dec@box=\box102
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/generic/pgf/libraries/decorations/pgflibrarydecorations.pathmorphing.
+code.tex))
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/booktabs/booktabs.sty
+Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
+\heavyrulewidth=\dimen344
+\lightrulewidth=\dimen345
+\cmidrulewidth=\dimen346
+\belowrulesep=\dimen347
+\belowbottomsep=\dimen348
+\aboverulesep=\dimen349
+\abovetopsep=\dimen350
+\cmidrulesep=\dimen351
+\cmidrulekern=\dimen352
+\defaultaddspace=\dimen353
+\@cmidla=\count389
+\@cmidlb=\count390
+\@aboverulesep=\dimen354
+\@belowrulesep=\dimen355
+\@thisruleclass=\count391
+\@lastruleclass=\count392
+\@thisrulewidth=\dimen356
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/nicematrix/nicematrix.sty
+Package: nicematrix 2026/02/22 v7.7 Enhanced arrays with the help of PGF/TikZ
+
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/tools/array.sty
+Rollback for package 'array' requested -> date 2025/06/08.
+         Best approximation is the release introduced on 2024-06-01.
+Package: array 2025/09/25 v2.6n Tabular extension package (FMi)
+\col@sep=\dimen357
+\ar@mcellbox=\box103
+\extrarowheight=\dimen358
+\NC@list=\toks57
+\extratabsurround=\skip81
+\backup@length=\skip82
+\ar@cellbox=\box104
+)
+\l__nicematrix_tmpc_dim=\dimen359
+\l__nicematrix_tmpd_dim=\dimen360
+\l__nicematrix_tmpc_int=\count393
+\g__nicematrix_env_int=\count394
+\l__nicematrix_the_array_box=\box105
+\g__nicematrix_NiceMatrixBlock_int=\count395
+\g__nicematrix_notes_caption_int=\count396
+\l__nicematrix_columns_width_dim=\dimen361
+\l__nicematrix_col_width_dim=\dimen362
+\g__nicematrix_row_total_int=\count397
+\g__nicematrix_col_total_int=\count398
+\g__nicematrix_last_row_node_int=\count399
+\l__nicematrix_key_nb_rows_int=\count400
+\g__nicematrix_blocks_wd_dim=\dimen363
+\g__nicematrix_blocks_ht_dim=\dimen364
+\g__nicematrix_blocks_dp_dim=\dimen365
+\l__nicematrix_width_dim=\dimen366
+\l__nicematrix_tabular_width_dim=\dimen367
+\l__nicematrix_rule_width_dim=\dimen368
+\l__nicematrix_old_iRow_int=\count401
+\l__nicematrix_old_jCol_int=\count402
+\l__nicematrix_X_columns_dim=\dimen369
+\l__nicematrix_brace_shift_dim=\dimen370
+\l__nicematrix_x_initial_dim=\dimen371
+\l__nicematrix_y_initial_dim=\dimen372
+\l__nicematrix_x_final_dim=\dimen373
+\l__nicematrix_y_final_dim=\dimen374
+\g__nicematrix_dp_row_zero_dim=\dimen375
+\g__nicematrix_ht_row_zero_dim=\dimen376
+\g__nicematrix_ht_row_one_dim=\dimen377
+\g__nicematrix_dp_ante_last_row_dim=\dimen378
+\g__nicematrix_ht_last_row_dim=\dimen379
+\g__nicematrix_dp_last_row_dim=\dimen380
+\g__nicematrix_width_last_col_dim=\dimen381
+\g__nicematrix_width_first_col_dim=\dimen382
+\g__nicematrix_ddots_int=\count403
+\g__nicematrix_iddots_int=\count404
+\g__nicematrix_delta_x_one_dim=\dimen383
+\g__nicematrix_delta_y_one_dim=\dimen384
+\g__nicematrix_delta_x_two_dim=\dimen385
+\g__nicematrix_delta_y_two_dim=\dimen386
+\l__nicematrix_row_min_int=\count405
+\l__nicematrix_row_max_int=\count406
+\l__nicematrix_col_min_int=\count407
+\l__nicematrix_col_max_int=\count408
+\l__nicematrix_initial_i_int=\count409
+\l__nicematrix_initial_j_int=\count410
+\l__nicematrix_final_i_int=\count411
+\l__nicematrix_final_j_int=\count412
+\l__nicematrix_start_int=\count413
+\l__nicematrix_end_int=\count414
+\l__nicematrix_local_start_int=\count415
+\l__nicematrix_local_end_int=\count416
+\g__nicematrix_static_num_of_col_int=\count417
+\l__nicematrix_rounded_corners_dim=\dimen387
+\l__nicematrix_tab_rounded_corners_dim=\dimen388
+\l__nicematrix_offset_dim=\dimen389
+\l__nicematrix_line_width_dim=\dimen390
+\g__nicematrix_block_box_int=\count418
+\l__nicematrix_submatrix_extra_height_dim=\dimen391
+\l__nicematrix_submatrix_left_xshift_dim=\dimen392
+\l__nicematrix_submatrix_right_xshift_dim=\dimen393
+\l__nicematrix_first_row_int=\count419
+\l__nicematrix_first_col_int=\count420
+\l__nicematrix_last_row_int=\count421
+\l__nicematrix_last_col_int=\count422
+\c@tabularnote=\count423
+\g__nicematrix_tabularnote_int=\count424
+\c@nicematrix_draft=\count425
+\l__nicematrix_cell_space_top_limit_dim=\dimen394
+\l__nicematrix_cell_space_bottom_limit_dim=\dimen395
+\l__nicematrix_xdots_inter_dim=\dimen396
+\l__nicematrix_xdots_shorten_start_dim=\dimen397
+\l__nicematrix_xdots_shorten_end_dim=\dimen398
+\l__nicematrix_xdots_radius_dim=\dimen399
+\l__nicematrix_left_margin_dim=\dimen400
+\l__nicematrix_right_margin_dim=\dimen401
+\l__nicematrix_extra_left_margin_dim=\dimen402
+\l__nicematrix_extra_right_margin_dim=\dimen403
+\c__nicematrix_max_l_dim=\dimen404
+\l__nicematrix_position_int=\count426
+\l__nicematrix_multiplicity_int=\count427
+\l__nicematrix_brace_yshift_dim=\dimen405
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/appendixnumberbeamer/appendixnumberbeamer.sty) (./rocqstyle.tex
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/l3backend/l3backend-pdftex.def
+File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
+\l__color_backend_stack_int=\count428
+) (./presentation.aux)
+\openout1 = `presentation.aux'.
+
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 151.
+LaTeX Font Info:    ... okay on input line 151.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 151.
+LaTeX Font Info:    ... okay on input line 151.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 151.
+LaTeX Font Info:    ... okay on input line 151.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 151.
+LaTeX Font Info:    ... okay on input line 151.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 151.
+LaTeX Font Info:    ... okay on input line 151.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 151.
+LaTeX Font Info:    ... okay on input line 151.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 151.
+LaTeX Font Info:    ... okay on input line 151.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 151.
+LaTeX Font Info:    ... okay on input line 151.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 151.
+LaTeX Font Info:    ... okay on input line 151.
+
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+*geometry* verbose mode - [ preamble ] result:
+* driver: pdftex
+* paper: custom
+* layout: <same size as paper>
+* layoutoffset:(h,v)=(0.0pt,0.0pt)
+* modes: includehead includefoot 
+* h-part:(L,W,R)=(14.22636pt, 426.79135pt, 14.22636pt)
+* v-part:(T,H,B)=(0.0pt, 256.0748pt, 0.0pt)
+* \paperwidth=455.24408pt
+* \paperheight=256.0748pt
+* \textwidth=426.79135pt
+* \textheight=227.62207pt
+* \oddsidemargin=-58.04362pt
+* \evensidemargin=-58.04362pt
+* \topmargin=-72.26999pt
+* \headheight=14.22636pt
+* \headsep=0.0pt
+* \topskip=10.0pt
+* \footskip=14.22636pt
+* \marginparwidth=3.0pt
+* \marginparsep=11.0pt
+* \columnsep=10.0pt
+* \skip\footins=9.0pt plus 4.0pt minus 2.0pt
+* \hoffset=0.0pt
+* \voffset=0.0pt
+* \mag=1000
+* \@twocolumnfalse
+* \@twosidefalse
+* \@mparswitchfalse
+* \@reversemarginfalse
+* (1in=72.27pt=25.4mm, 1cm=28.453pt)
+
+
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+\scratchcounter=\count429
+\scratchdimen=\dimen406
+\scratchbox=\box106
+\nofMPsegments=\count430
+\nofMParguments=\count431
+\everyMPshowfont=\toks58
+\MPscratchCnt=\count432
+\MPscratchDim=\dimen407
+\MPnumerator=\count433
+\makeMPintoPDFobject=\count434
+\everyMPtoPDFconversion=\toks59
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
+Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
+85.
+
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/latexconfig/epstopdf-sys.cfg
+File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
+e
+))
+Package hyperref Info: Link coloring OFF on input line 151.
+ (./presentation.out)
+(./presentation.out)
+\@outlinefile=\write5
+\openout5 = `presentation.out'.
+
+LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
+(Font)                  OT1/cmr/m/n --> OT1/cmss/m/n on input line 151.
+LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
+(Font)                  OT1/cmr/bx/n --> OT1/cmss/b/n on input line 151.
+\symnumbers=\mathgroup12
+LaTeX Font Info:    Redeclaring symbol font `pureletters' on input line 151.
+LaTeX Font Info:    Encoding `OT1' has changed to `T1' for symbol font
+(Font)              `pureletters' in the math version `normal' on input line 15
+1.
+LaTeX Font Info:    Overwriting symbol font `pureletters' in version `normal'
+(Font)                  OT1/mathkerncmss/m/sl --> T1/cmss/m/it on input line 15
+1.
+LaTeX Font Info:    Encoding `OT1' has changed to `T1' for symbol font
+(Font)              `pureletters' in the math version `bold' on input line 151.
+
+LaTeX Font Info:    Overwriting symbol font `pureletters' in version `bold'
+(Font)                  OT1/mathkerncmss/bx/sl --> T1/cmss/m/it on input line 1
+51.
+LaTeX Font Info:    Overwriting math alphabet `\mathrm' in version `normal'
+(Font)                  OT1/cmss/m/n --> T1/cmr/m/n on input line 151.
+LaTeX Font Info:    Redeclaring math alphabet \mathbf on input line 151.
+LaTeX Font Info:    Redeclaring math alphabet \mathsf on input line 151.
+LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `normal'
+(Font)                  OT1/cmss/m/n --> T1/cmss/m/n on input line 151.
+LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
+(Font)                  OT1/cmss/bx/n --> T1/cmss/m/n on input line 151.
+LaTeX Font Info:    Redeclaring math alphabet \mathit on input line 151.
+LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `normal'
+(Font)                  OT1/cmr/m/it --> T1/cmss/m/it on input line 151.
+LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
+(Font)                  OT1/cmr/bx/it --> T1/cmss/m/it on input line 151.
+LaTeX Font Info:    Redeclaring math alphabet \mathtt on input line 151.
+LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `normal'
+(Font)                  OT1/cmtt/m/n --> T1/cmtt/m/n on input line 151.
+LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
+(Font)                  OT1/cmtt/m/n --> T1/cmtt/m/n on input line 151.
+LaTeX Font Info:    Overwriting symbol font `numbers' in version `bold'
+(Font)                  T1/cmss/m/n --> T1/cmss/b/n on input line 151.
+LaTeX Font Info:    Overwriting symbol font `pureletters' in version `bold'
+(Font)                  T1/cmss/m/it --> T1/cmss/b/it on input line 151.
+LaTeX Font Info:    Overwriting math alphabet `\mathrm' in version `bold'
+(Font)                  OT1/cmss/b/n --> T1/cmr/b/n on input line 151.
+LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `bold'
+(Font)                  T1/cmss/b/n --> T1/cmss/b/n on input line 151.
+LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
+(Font)                  T1/cmss/m/n --> T1/cmss/b/n on input line 151.
+LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
+(Font)                  T1/cmss/m/it --> T1/cmss/b/it on input line 151.
+LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
+(Font)                  T1/cmtt/m/n --> T1/cmtt/b/n on input line 151.
+LaTeX Font Info:    Redeclaring symbol font `pureletters' on input line 151.
+LaTeX Font Info:    Encoding `T1' has changed to `OT1' for symbol font
+(Font)              `pureletters' in the math version `normal' on input line 15
+1.
+LaTeX Font Info:    Overwriting symbol font `pureletters' in version `normal'
+(Font)                  T1/cmss/m/it --> OT1/mathkerncmss/m/sl on input line 15
+1.
+LaTeX Font Info:    Encoding `T1' has changed to `OT1' for symbol font
+(Font)              `pureletters' in the math version `bold' on input line 151.
+
+LaTeX Font Info:    Overwriting symbol font `pureletters' in version `bold'
+(Font)                  T1/cmss/b/it --> OT1/mathkerncmss/m/sl on input line 15
+1.
+LaTeX Font Info:    Overwriting symbol font `pureletters' in version `bold'
+(Font)                  OT1/mathkerncmss/m/sl --> OT1/mathkerncmss/bx/sl on inp
+ut line 151.
+
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/translator/translator-basic-dictionary-English.dict
+Dictionary: translator-basic-dictionary, Language: English 
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/translator/translator-bibliography-dictionary-English.dict
+Dictionary: translator-bibliography-dictionary, Language: English 
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/translator/translator-environment-dictionary-English.dict
+Dictionary: translator-environment-dictionary, Language: English 
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/translator/translator-months-dictionary-English.dict
+Dictionary: translator-months-dictionary, Language: English 
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/translator/translator-numbers-dictionary-English.dict
+Dictionary: translator-numbers-dictionary, Language: English 
+)
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/translator/translator-theorem-dictionary-English.dict
+Dictionary: translator-theorem-dictionary, Language: English 
+)
+\c@lstlisting=\count435
+\c__nicematrix_shift_Ldots_last_row_dim=\dimen408
+\c__nicematrix_innersep_middle_dim=\dimen409
+
+(./presentation.nav)
+Overfull \vbox (13.79993pt too high) detected at line 155
+ []
+
+[1
+
+{/nix/store/hzws0w5d1rlapxjk8dyksicn9cifanap-texlive-2025-r78234-final-env/shar
+e/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/nix/store/k2ky0xkabhmykhrvg5b5
+3zhrslhkcq98-texlive-2025-r78234-final-env-texmfdist/fonts/enc/dvips/cm-super/c
+m-super-t1.enc}{/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234
+-final-env-texmfdist/fonts/enc/dvips/cm-super/cm-super-ts1.enc}] [2
+
+]
+LaTeX Font Info:    Trying to load font information for U+msa on input line 193
+.
+
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/amsfonts/umsa.fd
+File: umsa.fd 2013/01/14 v3.01 AMS symbols A
+)
+LaTeX Font Info:    Trying to load font information for U+msb on input line 193
+.
+
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/amsfonts/umsb.fd
+File: umsb.fd 2013/01/14 v3.01 AMS symbols B
+)
+LaTeX Font Info:    Trying to load font information for OT1+mathkerncmss on inp
+ut line 193.
+
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/sansmathaccent/ot1mathkerncmss.fd
+File: ot1mathkerncmss.fd 2020/01/31 Fontinst v1.933 font definitions for OT1/ma
+thkerncmss.
+)
+LaTeX Font Info:    Trying to load font information for U+stmry on input line 1
+93.
+
+(/nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/tex/latex/stmaryrd/Ustmry.fd) [3
+
+] [4
+
+] [5
+
+]
+\openout4 = `presentation.vrb'.
+
+ (./presentation.vrb
+\g__tcobox_out_iow=\write6
+\openout6 = `presentation.listing'.
+
+
+(./presentation.listing
+LaTeX Font Info:    Calculating math sizes for size <6.6> on input line 3.
+
+
+LaTeX Font Warning: Font shape `OML/cmm/m/it' in size <3.3> not available
+(Font)              size <5> substituted on input line 3.
+
+
+LaTeX Font Warning: Font shape `OMS/cmsy/m/n' in size <3.3> not available
+(Font)              size <5> substituted on input line 3.
+
+
+LaTeX Font Warning: Font shape `OML/cmm/b/it' in size <3.3> not available
+(Font)              size <5> substituted on input line 3.
+
+
+LaTeX Font Warning: Font shape `OMS/cmsy/b/n' in size <3.3> not available
+(Font)              size <5> substituted on input line 3.
+
+
+LaTeX Font Warning: Font shape `U/stmry/m/n' in size <3.3> not available
+(Font)              size <5> substituted on input line 3.
+
+)) [6
+
+] [7
+
+] [8
+
+]
+\openout4 = `presentation.vrb'.
+
+ (./presentation.vrb
+\openout6 = `presentation.listing'.
+
+ (./presentation.listing))
+Overfull \vbox (2.7583pt too high) detected at line 295
+ []
+
+[9
+
+]
+LaTeX Font Info:    Freeze math alphabet allocation in version normal.
+(Font)              Allocated math groups: 14 (local: 2) on input line 318.
+
+
+LaTeX Font Warning: Font shape `T1/cmss/b/n' undefined
+(Font)              using `T1/cmss/m/n' instead on input line 318.
+
+LaTeX Font Info:    Undo math alphabet allocation in version normal on input li
+ne 318.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 318.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 318.
+[10
+
+]
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 350.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 350.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 350.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 350.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 350.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 350.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 350.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 350.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 350.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 350.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 350.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 350.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 350.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 350.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 350.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 350.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 350.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 350.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 350.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 350.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 350.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 350.
+ [11
+
+]
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 350.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 350.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 350.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 350.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 350.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 350.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 350.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 350.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 350.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 350.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 350.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 350.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 350.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 350.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 350.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 350.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 350.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 350.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 350.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 350.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 350.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 350.
+ [12
+
+]
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 371.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 371.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 371.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 371.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 371.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 371.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 371.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 371.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 371.
+ [13
+
+]
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 371.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 371.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 371.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 371.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 371.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 371.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 371.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 371.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 371.
+ [14
+
+]
+\openout4 = `presentation.vrb'.
+
+ (./presentation.vrb
+\openout6 = `presentation.listing'.
+
+ (./presentation.listing
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 3.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 3.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 4.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 4.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 8.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 9.
+)) [15
+
+]
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 414.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 414.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 414.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 414.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 414.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 414.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 414.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 414.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 414.
+
+[16
+
+]
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 414.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 414.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 414.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 414.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 414.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 414.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 414.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 414.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 414.
+ [17
+
+]
+\openout4 = `presentation.vrb'.
+
+ (./presentation.vrb
+\openout6 = `presentation.listing'.
+
+ (./presentation.listing
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 3.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 3.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 5.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 5.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 5.
+)
+\openout6 = `presentation.listing'.
+
+ (./presentation.listing
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 6.
+)
+\openout6 = `presentation.listing'.
+
+(./presentation.listing
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 2.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 5.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 6.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 6.
+)) [18
+
+]
+\openout4 = `presentation.vrb'.
+
+ (./presentation.vrb
+\openout6 = `presentation.listing'.
+
+ (./presentation.listing
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 5.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 6.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 7.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 11.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 15.
+)
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 20.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 21.
+)
+[19
+
+]
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 481.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 481.
+
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+\g__nicematrix_max_cell_width_dim=\dimen410
+\c@iRow=\count436
+\c@jCol=\count437
+\l__nicematrix_cell_box=\box107
+\l__nicematrix_left_delim_dim=\dimen411
+\l__nicematrix_right_delim_dim=\dimen412
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 513.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 513.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 513.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 513.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 513.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 513.
+[20
+
+]
+\openout4 = `presentation.vrb'.
+
+ (./presentation.vrb
+\openout6 = `presentation.listing'.
+
+ (./presentation.listing
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 6.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 8.
+)
+\openout6 = `presentation.listing'.
+
+ (./presentation.listing
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 2.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 6.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 6.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 6.
+)
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 23.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 23.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 23.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 23.
+)
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 539.
+
+[21
+
+]
+\openout4 = `presentation.vrb'.
+
+ (./presentation.vrb
+\openout6 = `presentation.listing'.
+
+ (./presentation.listing
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 15.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 15.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 15.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 15.
+))
+LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <10> not available
+(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 566.
+LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <9> not available
+(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 566.
+ [22
+
+]
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 614.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 614.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 614.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 614.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 614.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 614.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 614.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 614.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 614.
+ [23
+
+]
+\openout4 = `presentation.vrb'.
+
+
+(./presentation.vrb
+\openout6 = `presentation.listing'.
+
+ (./presentation.listing
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 9.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 9.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 13.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 13.
+)) [24
+
+]
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 661.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 661.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 661.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 661.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 661.
+ [25
+
+]
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 661.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 661.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 661.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 661.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 661.
+ [26
+
+]
+\openout4 = `presentation.vrb'.
+
+
+(./presentation.vrb
+\openout6 = `presentation.listing'.
+
+ (./presentation.listing
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 3.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 3.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 4.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 4.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 12.
+)
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 22.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 23.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 24.
+) [27
+
+]
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 718.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 718.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 718.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 718.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 718.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 718.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 718.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 718.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 718.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 718.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 718.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 718.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 718.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 718.
+ [28
+
+]
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 718.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 718.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 718.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 718.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 718.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 718.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 718.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 718.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 718.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 718.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 718.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 718.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 718.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 718.
+ [29
+
+]
+\openout4 = `presentation.vrb'.
+
+
+(./presentation.vrb
+\openout6 = `presentation.listing'.
+
+ (./presentation.listing)
+\openout6 = `presentation.listing'.
+
+ (./presentation.listing
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 2.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 2.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 2.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 10.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 10.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 11.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 11.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 11.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 13.
+)) [30
+
+]
+\openout4 = `presentation.vrb'.
+
+
+(./presentation.vrb
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 8.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 8.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 9.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 9.
+LaTeX Font Info:    Calculating math sizes for size <6.4> on input line 16.
+
+
+LaTeX Font Warning: Font shape `OT1/cmss/m/n' in size <4.47997> not available
+(Font)              size <4> substituted on input line 16.
+
+
+LaTeX Font Warning: Font shape `T1/cmr/m/n' in size <4.47997> not available
+(Font)              size <4> substituted on input line 16.
+
+
+LaTeX Font Warning: Font shape `OML/cmm/m/it' in size <4.47997> not available
+(Font)              size <5> substituted on input line 16.
+
+
+LaTeX Font Warning: Font shape `OML/cmm/m/it' in size <3.2> not available
+(Font)              size <5> substituted on input line 16.
+
+
+LaTeX Font Warning: Font shape `OMS/cmsy/m/n' in size <4.47997> not available
+(Font)              size <5> substituted on input line 16.
+
+
+LaTeX Font Warning: Font shape `OMS/cmsy/m/n' in size <3.2> not available
+(Font)              size <5> substituted on input line 16.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/bx/n' in size <4.47997> not available
+(Font)              size <4> substituted on input line 16.
+
+
+LaTeX Font Warning: Font shape `OML/cmm/b/it' in size <4.47997> not available
+(Font)              size <5> substituted on input line 16.
+
+
+LaTeX Font Warning: Font shape `OML/cmm/b/it' in size <3.2> not available
+(Font)              size <5> substituted on input line 16.
+
+
+LaTeX Font Warning: Font shape `OMS/cmsy/b/n' in size <4.47997> not available
+(Font)              size <5> substituted on input line 16.
+
+
+LaTeX Font Warning: Font shape `OMS/cmsy/b/n' in size <3.2> not available
+(Font)              size <5> substituted on input line 16.
+
+
+LaTeX Font Warning: Font shape `U/stmry/m/n' in size <4.47997> not available
+(Font)              size <5> substituted on input line 16.
+
+
+LaTeX Font Warning: Font shape `U/stmry/m/n' in size <3.2> not available
+(Font)              size <5> substituted on input line 16.
+
+
+LaTeX Font Warning: Font shape `T1/cmss/m/n' in size <4.47997> not available
+(Font)              size <4> substituted on input line 16.
+
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 16.
+) [31
+
+]
+\openout4 = `presentation.vrb'.
+
+ (./presentation.vrb
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 11.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 11.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 12.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 12.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 18.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 23.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 27.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 28.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 29.
+) [32
+
+]
+\openout4 = `presentation.vrb'.
+
+ (./presentation.vrb
+LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <7> not available
+(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 7.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 9.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 16.
+) [33
+
+]
+\openout4 = `presentation.vrb'.
+
+ (./presentation.vrb
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 10.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 17.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 21.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 21.
+) [34
+
+]
+\openout4 = `presentation.vrb'.
+
+ (./presentation.vrb
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 10.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 13.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 18.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 21.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 25.
+) [35
+
+]
+\openout4 = `presentation.vrb'.
+
+ (./presentation.vrb
+Underfull \hbox (badness 10000) in paragraph at lines 7--7
+[]\T1/cmss/bx/n/7 after \T1/cmtt/m/n/7 apply: (le_trans (interpretation_nexp rh
+o (inord 0)
+ []
+
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 9.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 9.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 15.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 16.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 16.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 16.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 17.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 17.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 17.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 18.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 19.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 23.
+) [36
+
+]
+\openout4 = `presentation.vrb'.
+
+ (./presentation.vrb
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 8.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 11.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 14.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 15.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 17.
+) [37
+
+]
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 991.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 991.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 991.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 991.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 991.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 991.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 991.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 991.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 991.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 991.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 991.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 991.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 991.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 991.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 991.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 991.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 991.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 991.
+LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
+rmal on input line 991.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 991.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 991.
+ [38
+
+]
+\openout4 = `presentation.vrb'.
+
+ (./presentation.vrb
+\openout6 = `presentation.listing'.
+
+
+(./presentation.listing
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 2.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 3.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 4.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 8.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 9.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 10.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 13.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 13.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 14.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 17.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 17.
+)
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 24.
+) [39
+
+]
+\openout4 = `presentation.vrb'.
+
+ (./presentation.vrb
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 8.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 16.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 16.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 18.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 19.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 20.
+)
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1057.
+
+Overfull \vbox (1.57681pt too high) detected at line 1057
+ []
+
+[40
+
+]
+\openout4 = `presentation.vrb'.
+
+ (./presentation.vrb
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 6.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 18.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 20.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 25.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 25.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 30.
+)
+Overfull \vbox (5.7934pt too high) detected at line 1093
+ []
+
+[41
+
+]
+\openout4 = `presentation.vrb'.
+
+ (./presentation.vrb
+\openout6 = `presentation.listing'.
+
+ (./presentation.listing
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 5.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 6.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 9.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 14.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 16.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 18.
+)) [42
+
+]
+\openout4 = `presentation.vrb'.
+
+ (./presentation.vrb
+\openout6 = `presentation.listing'.
+
+
+(./presentation.listing
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 8.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 8.
+)) [43
+
+]
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1246.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1246.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1246.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1246.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1246.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1246.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1246.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1246.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1246.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1246.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1246.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1246.
+ [44
+
+]
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1284.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1284.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1284.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1284.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1284.
+ [45
+
+]
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1307.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1307.
+ [46
+
+]
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1353.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1353.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1353.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1353.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1353.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1353.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1353.
+
+Overfull \vbox (4.56905pt too high) detected at line 1353
+ []
+
+[47
+
+]
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\translate ' on input line 1355.
+
+[48
+
+]
+\tf@nav=\write7
+\openout7 = `presentation.nav'.
+
+\tf@toc=\write8
+\openout8 = `presentation.toc'.
+
+\tf@snm=\write9
+\openout9 = `presentation.snm'.
+
+ (./presentation.aux)
+ ***********
+LaTeX2e <2025-11-01>
+L3 programming layer <2026-01-19>
+ ***********
+
+
+LaTeX Font Warning: Size substitutions with differences
+(Font)              up to 1.8pt have occurred.
+
+
+LaTeX Font Warning: Some font shapes were not available, defaults substituted.
+
+Package rerunfilecheck Info: File `presentation.out' has not changed.
+(rerunfilecheck)             Checksum: C94AC5E0B06DD9E731573CA908E076DC;1419.
+ ) 
+Here is how much of TeX's memory you used:
+ 39467 strings out of 467535
+ 886922 string characters out of 5388798
+ 1601483 words of memory out of 5000000
+ 67461 multiletter control sequences out of 15000+600000
+ 697918 words of font info for 222 fonts, out of 8000000 for 9000
+ 1141 hyphenation exceptions out of 8191
+ 128i,22n,123p,1914b,1947s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-te
+xmfdist/fonts/type1/public/amsfonts/cm/cmex10.pfb></nix/store/k2ky0xkabhmykhrvg
+5b53zhrslhkcq98-texlive-2025-r78234-final-env-texmfdist/fonts/type1/public/amsf
+onts/cm/cmmi10.pfb></nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r7
+8234-final-env-texmfdist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></nix/store/
+k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texmfdist/fonts/
+type1/public/amsfonts/cm/cmmi6.pfb></nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98
+-texlive-2025-r78234-final-env-texmfdist/fonts/type1/public/amsfonts/cm/cmmi7.p
+fb></nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-t
+exmfdist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></nix/store/k2ky0xkabhmykhrvg
+5b53zhrslhkcq98-texlive-2025-r78234-final-env-texmfdist/fonts/type1/public/amsf
+onts/cm/cmmi9.pfb></nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78
+234-final-env-texmfdist/fonts/type1/public/amsfonts/cm/cmss10.pfb></nix/store/k
+2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texmfdist/fonts/t
+ype1/public/amsfonts/cm/cmss17.pfb></nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98
+-texlive-2025-r78234-final-env-texmfdist/fonts/type1/public/amsfonts/cm/cmss8.p
+fb></nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-t
+exmfdist/fonts/type1/public/amsfonts/cm/cmss9.pfb></nix/store/k2ky0xkabhmykhrvg
+5b53zhrslhkcq98-texlive-2025-r78234-final-env-texmfdist/fonts/type1/public/amsf
+onts/cm/cmssi10.pfb></nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r
+78234-final-env-texmfdist/fonts/type1/public/amsfonts/cm/cmssi12.pfb></nix/stor
+e/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texmfdist/font
+s/type1/public/amsfonts/cm/cmssi17.pfb></nix/store/k2ky0xkabhmykhrvg5b53zhrslhk
+cq98-texlive-2025-r78234-final-env-texmfdist/fonts/type1/public/amsfonts/cm/cms
+si8.pfb></nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-
+env-texmfdist/fonts/type1/public/amsfonts/cm/cmssi9.pfb></nix/store/k2ky0xkabhm
+ykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texmfdist/fonts/type1/publi
+c/amsfonts/cm/cmsy10.pfb></nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2
+025-r78234-final-env-texmfdist/fonts/type1/public/amsfonts/cm/cmsy5.pfb></nix/s
+tore/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texmfdist/f
+onts/type1/public/amsfonts/cm/cmsy6.pfb></nix/store/k2ky0xkabhmykhrvg5b53zhrslh
+kcq98-texlive-2025-r78234-final-env-texmfdist/fonts/type1/public/amsfonts/cm/cm
+sy7.pfb></nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-
+env-texmfdist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></nix/store/k2ky0xkabhmy
+khrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texmfdist/fonts/type1/public
+/amsfonts/cm/cmsy9.pfb></nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-202
+5-r78234-final-env-texmfdist/fonts/type1/public/amsfonts/symbols/msbm10.pfb></n
+ix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texmfdi
+st/fonts/type1/public/amsfonts/symbols/msbm7.pfb></nix/store/k2ky0xkabhmykhrvg5
+b53zhrslhkcq98-texlive-2025-r78234-final-env-texmfdist/fonts/type1/public/cm-su
+per/sfit0800.pfb></nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r782
+34-final-env-texmfdist/fonts/type1/public/cm-super/sfrm0700.pfb></nix/store/k2k
+y0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texmfdist/fonts/typ
+e1/public/cm-super/sfso1000.pfb></nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-te
+xlive-2025-r78234-final-env-texmfdist/fonts/type1/public/cm-super/sfss0500.pfb>
+</nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texm
+fdist/fonts/type1/public/cm-super/sfss0700.pfb></nix/store/k2ky0xkabhmykhrvg5b5
+3zhrslhkcq98-texlive-2025-r78234-final-env-texmfdist/fonts/type1/public/cm-supe
+r/sfss0800.pfb></nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234
+-final-env-texmfdist/fonts/type1/public/cm-super/sfss0900.pfb></nix/store/k2ky0
+xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texmfdist/fonts/type1
+/public/cm-super/sfss1000.pfb></nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texl
+ive-2025-r78234-final-env-texmfdist/fonts/type1/public/cm-super/sfss1200.pfb></
+nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texmfd
+ist/fonts/type1/public/cm-super/sfsx0700.pfb></nix/store/k2ky0xkabhmykhrvg5b53z
+hrslhkcq98-texlive-2025-r78234-final-env-texmfdist/fonts/type1/public/cm-super/
+sfsx1000.pfb></nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-f
+inal-env-texmfdist/fonts/type1/public/cm-super/sfsx1440.pfb></nix/store/k2ky0xk
+abhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texmfdist/fonts/type1/p
+ublic/cm-super/sftt0800.pfb></nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texliv
+e-2025-r78234-final-env-texmfdist/fonts/type1/public/cm-super/sftt0900.pfb></ni
+x/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-final-env-texmfdis
+t/fonts/type1/public/cm-super/sftt1000.pfb></nix/store/k2ky0xkabhmykhrvg5b53zhr
+slhkcq98-texlive-2025-r78234-final-env-texmfdist/fonts/type1/public/stmaryrd/st
+mary10.pfb></nix/store/k2ky0xkabhmykhrvg5b53zhrslhkcq98-texlive-2025-r78234-fin
+al-env-texmfdist/fonts/type1/public/stmaryrd/stmary8.pfb>
+Output written on presentation.pdf (48 pages, 591514 bytes).
+PDF statistics:
+ 579 PDF objects out of 1000 (max. 8388607)
+ 410 compressed objects within 5 object streams
+ 106 named destinations out of 1000 (max. 500000)
+ 259 words of extra memory for PDF output out of 10000 (max. 10000000)
+
