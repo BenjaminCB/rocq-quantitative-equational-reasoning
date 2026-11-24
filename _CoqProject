@@ -5,10 +5,12 @@
 -arg -w -arg -redundant-canonical-projection
 
 src/Signature.v
+src/QuantitativeTheory.v
 src/ProbabilityDistribution.v
 src/FuzzyRelation.v
 src/FRelDeduction.v
 src/FRelCompleteness.v
+src/FRelInstance.v
 src/ICA.v
 src/KantorovichProperties.v
 src/KantorovichCompactness.v
@@ -21,3 +23,8 @@ src/DensitySoundness.v
 src/DensityCompleteness.v
 src/StabilisedCost.v
 src/DensityStabilised.v
+src/DensityContext.v
+src/DensityContextBasis.v
+src/DensityContextCompleteness.v
+src/DensityContextIncompleteness.v
+src/DensityContextSplit.v

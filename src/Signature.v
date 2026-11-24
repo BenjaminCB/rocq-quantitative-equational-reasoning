@@ -55,3 +55,40 @@ Proof.
   apply functional_extensionality => i.
   exact: IH.
 Qed.
+
+(** Evaluation of terms in a carrier with operations, and its interaction
+    with substitution. *)
+Fixpoint eval_term {sig X A} (ops : algebra_ops sig A) (rho : X -> A)
+    (t : term sig X) : A :=
+  match t with
+  | Var x => rho x
+  | App f args => ops f (fun i => eval_term ops rho (args i))
+  end.
+
+Lemma eval_term_subst {sig X Y A} (ops : algebra_ops sig A)
+    (rho : Y -> A) (sigma : X -> term sig Y) (t : term sig X) :
+  eval_term ops rho (subst_term sigma t) =
+  eval_term ops (fun x => eval_term ops rho (sigma x)) t.
+Proof.
+  elim: t => [x | f args IH] //=.
+  congr (ops f); apply functional_extensionality => i.
+  exact: IH.
+Qed.
+
+Lemma eq_eval_term {sig X A} (ops : algebra_ops sig A) (rho rho' : X -> A)
+    (t : term sig X) :
+  (forall x, rho x = rho' x) -> eval_term ops rho t = eval_term ops rho' t.
+Proof.
+  move=> eq_rho; elim: t => [x | f args IH] //=.
+  congr (ops f); apply functional_extensionality => i.
+  exact: IH.
+Qed.
+
+Lemma eq_subst_term {sig X Y} (sigma sigma' : X -> term sig Y)
+    (t : term sig X) :
+  (forall x, sigma x = sigma' x) -> subst_term sigma t = subst_term sigma' t.
+Proof.
+  move=> eq_sigma; elim: t => [x | f args IH] //=.
+  congr App; apply functional_extensionality => i.
+  exact: IH.
+Qed.
