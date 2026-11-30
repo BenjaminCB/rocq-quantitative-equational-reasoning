@@ -8,12 +8,9 @@
     (Mardare, Panangaden and Plotkin 2016).  This file fixes that pattern
     once, for an arbitrary kind of hypothesis.
 
-    - In the fuzzy setting of [FuzzyRelation.v] (Mio 2025) the hypotheses
-      are distances [d(x, y) = ε] between variables, and an assignment
-      satisfies them when it is non-expansive.  See [FRelInstance.v].
-    - In Section 9.10 of the notes the hypotheses are inner products
-      [<x|y> = c] between ket variables, and an assignment satisfies them
-      when it preserves them.  See [DensityContext.v].
+    In Section 9.9 of the notes the hypotheses are inner products
+    [<x|y> = c] between ket variables, and an assignment satisfies them
+    when it preserves them.  See [DensityContext.v].
 
     A [language] provides the syntax: the terms on which hypotheses are
     stated, with variables and substitution, and the judgments, with
@@ -206,8 +203,7 @@ Qed.
 
 (** *** Axioms
 
-    A set of axioms [Γ ⊢ φ], like [fuzzy_theory] in [FuzzyRelation.v],
-    gives the rules: from the images of the hypotheses of [Γ] under a
+    A set of axioms [Γ ⊢ φ] gives the rules: from the images of the hypotheses of [Γ] under a
     substitution, derive the image of [φ]. *)
 Definition axioms := forall G : context, judg (cvar G) -> Prop.
 

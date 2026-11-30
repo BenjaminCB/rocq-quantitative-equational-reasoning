@@ -29,9 +29,7 @@
     (completeness for contexts that give every inner product) is in
     [DensityContextCompleteness.v], and the failure of completeness on
     contexts that leave entries open is in
-    [DensityContextIncompleteness.v]. Rules that are sound and complete
-    for every context over finitely many variables, with conditional
-    judgments and reasoning by cases, are in [DensityContextSplit.v]. *)
+    [DensityContextIncompleteness.v]. *)
 
 From QOT Require Import Prelude Tensor QuantumStates PSD SymAsym Cost.
 From QOT Require Import QuantumOptimalTransport LayeredGraphs GraphOperations.
@@ -41,7 +39,7 @@ From mathcomp.algebra_tactics Require Import ring lra.
 From Stdlib Require Import Logic.FunctionalExtensionality.
 From Template Require Import Signature QuantitativeTheory.
 From Template Require Import DensityTerms DensityEquality DensityDeduction.
-From Template Require Import DensitySoundness DensityCompleteness DensityStabilised.
+From Template Require Import DensitySoundness DensityCompleteness.
 
 Set Implicit Arguments.
 Unset Strict Implicit.
@@ -612,6 +610,105 @@ Theorem ctx_subst (G D : ctx) (theta : cvar G -> kterm (cvar D))
   (forall x y c, chyp G x y c -> cderives D (IpJ (theta x) (theta y) c)) ->
   cderives G phi -> cderives D (jsubst theta phi).
 Proof. by move=> Htheta; apply: derives_subst crules_closed Htheta. Qed.
+
+(** ** The marginals of a coupling are density matrices *)
+
+Lemma ge0_real (z : C) : 0 <= z -> z = (complex.Re z)%:C.
+Proof. by case: z => x y; rewrite lecE /= => /andP[/eqP -> _]. Qed.
+
+Definition unpair (m n : nat) (p : 'I_(m * n)) : 'I_m * 'I_n :=
+  enum_val (cast_ord (esym (mxvec_cast m n)) p).
+
+Lemma unpair_mxvec (m n : nat) (i : 'I_m) (j : 'I_n) :
+  unpair (mxvec_index i j) = (i, j).
+Proof. by rewrite /unpair /mxvec_index cast_ordK enum_rankK. Qed.
+
+Lemma sum_pair (m n : nat) (F : 'I_(m * n) -> C) :
+  \sum_p F p = \sum_i \sum_j F (mxvec_index i j).
+Proof.
+rewrite (reindex (uncurry (@mxvec_index m n)) (curry_mxvec_bij m n)) /=.
+by rewrite pair_bigA /=; apply: eq_bigr => -[i j].
+Qed.
+
+Lemma sum_collapse (p : nat) (k : 'I_p) (F : 'I_p -> C) :
+  (forall l, l != k -> F l = 0) -> \sum_l F l = F k.
+Proof. by move=> F0; rewrite (bigD1 k) //= big1 ?addr0. Qed.
+
+Lemma quadE (p : nat) (v : 'rV[C]_p) (M : 'M[C]_p) :
+  (v *m M *m v^t*) ord0 ord0 =
+  \sum_i \sum_j v ord0 i * M i j * conjC (v ord0 j).
+Proof.
+rewrite mxE; under eq_bigr => j _ do rewrite !mxE mulr_suml.
+rewrite exchange_big /=; apply: eq_bigr => i _; apply: eq_bigr => j _.
+by [].
+Qed.
+
+(** [ptr] traces out the second factor of [ℂ^m ⊗ ℂ^n]. At [m = n] it is
+    [QOT]'s [ptraceR]. *)
+Section PartialTrace.
+
+Variables m n : nat.
+Implicit Types (A B : 'M[C]_(m * n)).
+
+Definition ptr A : 'M[C]_m :=
+  \matrix_(i, j) \sum_(k : 'I_n) A (mxvec_index i k) (mxvec_index j k).
+
+Lemma ptr_trace A : \tr (ptr A) = \tr A.
+Proof.
+rewrite /mxtrace sum_pair; apply: eq_bigr => i _; rewrite mxE.
+by [].
+Qed.
+
+Lemma ptr_adj A : ptr (A^t*) = (ptr A)^t*.
+Proof.
+apply/matrixP => i j; rewrite !mxE rmorph_sum; apply: eq_bigr => k _.
+by rewrite !mxE.
+Qed.
+
+(** The partial trace is a sum of congruences [(1 ⊗ <k|) A (1 ⊗ |k>)], so
+    it preserves positivity. *)
+Lemma ptr_psd A : psdmx A -> psdmx (ptr A).
+Proof.
+move=> A_psd v.
+pose w (k : 'I_n) : 'rV[C]_(m * n) :=
+  \row_p (v ord0 (unpair p).1 * ((unpair p).2 == k)%:R).
+have wE k i l : w k ord0 (mxvec_index i l) = v ord0 i * (l == k)%:R.
+  by rewrite mxE unpair_mxvec.
+have -> : (v *m ptr A *m v^t*) ord0 ord0 =
+          \sum_k (w k *m A *m (w k)^t*) ord0 ord0.
+  rewrite quadE; under eq_bigr => i _ do under eq_bigr => j _ do
+    rewrite mxE mulr_sumr mulr_suml.
+  under eq_bigr => i _ do rewrite exchange_big /=.
+  rewrite exchange_big /=; apply: eq_bigr => k _.
+  rewrite quadE sum_pair; apply: eq_bigr => i _.
+  rewrite (@sum_collapse _ k) => [|l lk]; last first.
+    by rewrite big1 // => q _; rewrite wE (negbTE lk) mulr0 !mul0r.
+  rewrite sum_pair; apply: eq_bigr => j _.
+  rewrite (@sum_collapse _ k) => [|l lk]; last first.
+    by rewrite (wE k j l) (negbTE lk) mulr0 conjC0 mulr0.
+  by rewrite !wE eqxx !mulr1.
+by apply: sumr_ge0 => k _; exact: A_psd.
+Qed.
+
+End PartialTrace.
+
+Lemma ptraceR_ptr (d : nat) (A : 'M[C]_(d * d)) : ptraceR A = ptr A.
+Proof. by []. Qed.
+
+Lemma marg_density (n : nat) (tau : 'M[C]_(n * n)) :
+  is_density tau -> is_density (ptraceR tau).
+Proof.
+case=> [th [tp ttr]]; rewrite ptraceR_ptr; split.
+  by rewrite herm_eq -ptr_adj; move: th; rewrite herm_eq => /eqP <-.
+by split; [exact: ptr_psd | rewrite ptr_trace].
+Qed.
+
+Lemma coupling_marg_density (n : nat) (rho sigma : 'M[C]_n) tau :
+  QCouplings rho sigma tau -> is_density rho /\ is_density sigma.
+Proof.
+case=> [td [<- <-]]; split; first exact: marg_density.
+by rewrite -ptraceR_flip; apply: marg_density; exact: flip_is_density.
+Qed.
 
 (** ** Soundness *)
 

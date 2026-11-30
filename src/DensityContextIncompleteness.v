@@ -7,8 +7,7 @@
     index. So the rules in context are not complete on contexts that leave
     entries open ([ctx_incomplete]), as the end of Section 9.10 says: a
     derivation names one coupling, built from ket terms, for all models at
-    once. [DensityContextSplit.v] adds reasoning by cases on inner
-    products, which restores completeness.
+    once.
 
     The proof is an invariant of derivations. Read ket terms in the model
     [x ↦ e_0, y ↦ e_1] of [ℂ^2], where a ket term is its coefficient
