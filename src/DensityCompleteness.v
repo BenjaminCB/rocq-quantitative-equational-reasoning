@@ -13,7 +13,7 @@ From QOT Require Import QuantumOptimalTransport LayeredGraphs GraphOperations.
 From QOT Require Import GraphCost GraphOptimality.
 From mathcomp.algebra_tactics Require Import ring lra.
 From Template Require Import DensityTerms DensityEquality DensityDeduction.
-From Template Require Import DensityLayers DensitySoundness.
+From Template Require Import DensitySoundness.
 
 Set Implicit Arguments.
 Unset Strict Implicit.

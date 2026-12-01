@@ -40,7 +40,7 @@ From mathcomp.algebra_tactics Require Import ring lra.
 From Stdlib Require Import Logic.FunctionalExtensionality.
 From Template Require Import Signature QuantitativeTheory.
 From Template Require Import DensityTerms DensityEquality DensityDeduction.
-From Template Require Import DensityLayers DensitySoundness DensityCompleteness.
+From Template Require Import DensitySoundness DensityCompleteness.
 From Template Require Import DensityContext DensityContextBasis.
 
 Set Implicit Arguments.

@@ -26,7 +26,7 @@ From mathcomp Require Import boolp classical_sets.
 From mathcomp.algebra_tactics Require Import ring lra.
 From Stdlib Require Import Logic.FunctionalExtensionality.
 From Template Require Import Signature QuantitativeTheory.
-From Template Require Import DensityTerms DensityLayers DensitySoundness.
+From Template Require Import DensityTerms DensitySoundness.
 From Template Require Import DensityContext DensityContextBasis.
 From Template Require Import DensityContextCompleteness.
 

@@ -7,7 +7,6 @@
 src/Signature.v
 src/QuantitativeTheory.v
 src/DensityTerms.v
-src/DensityLayers.v
 src/DensityEquality.v
 src/DensityDeduction.v
 src/DensitySoundness.v
