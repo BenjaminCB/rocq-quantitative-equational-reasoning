@@ -16,8 +16,8 @@ From QOT Require Import GraphCost GraphOptimality.
 From mathcomp.algebra_tactics Require Import ring lra.
 From Stdlib Require Import Logic.FunctionalExtensionality.
 From Template Require Import Signature QuantitativeTheory.
-From Template Require Import DensityTerms DensityEquality DensityDeduction.
-From Template Require Import DensitySoundness DensityCompleteness.
+From Template Require Import DensityTerms DensityLayers DensityEquality.
+From Template Require Import DensityDeduction DensitySoundness DensityCompleteness.
 From Template Require Import DensityContext.
 
 Set Implicit Arguments.
@@ -25,6 +25,39 @@ Unset Strict Implicit.
 Unset Printing Implicit Defensive.
 
 Local Open Scope ring_scope.
+
+(** ** Terms over the basis of [ℂ^n]
+
+    Under an assignment [ι : X -> ℂ^n], a term over the variables has a
+    term over the basis of [ℂ^n] with the same matrix: replace the ket in
+    each bracket by the ket term of its vector. By Theorem 5, a bound on
+    [T] is then a derivation over that basis. Corollary 5 and Theorem 7
+    use this; soundness in context does not. *)
+Section OverBasis.
+
+Variable n : nat.
+
+Definition old_ops : algebra_ops state_sig (DensityTerms.term n) :=
+  fun _ args => TAdd (args ord0) (args ord_max).
+
+Definition oterm X (rho : X -> 'cV[C]_n) (s : sterm X) : DensityTerms.term n :=
+  eval_term old_ops (fun a => TKet (kvec (kev rho a))) s.
+
+Lemma tden_oterm X (rho : X -> 'cV[C]_n) (s : sterm X) :
+  tden (oterm rho s) = sev rho s.
+Proof.
+elim: s => [a | [] args IH] /=; first by rewrite kden_kvec.
+by rewrite IH IH.
+Qed.
+
+Lemma qeq_of_T (s t : DensityTerms.term n) (e : R) :
+  (T (tden s) (tden t) <= e%:E)%E -> qeq e s t.
+Proof.
+move=> HT; have [[_ [_ Hs]] [_ [_ Ht]]] := T_fin_density HT.
+by apply: qeq_complete HT; rewrite /state_term tmass_tr.
+Qed.
+
+End OverBasis.
 
 (** ** Derived rules for inner products *)
 

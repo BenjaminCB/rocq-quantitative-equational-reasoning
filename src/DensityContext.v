@@ -24,7 +24,10 @@
       rule [D_Hyp], the only rule that reads [Γ].
 
     Theorem 7 (soundness in context) is [ctx_sound] and [ctx_sound_graph],
-    and Proposition 4 (substitution) is [ctx_subst]. The basis as a
+    and Proposition 4 (substitution) is [ctx_subst]. Soundness is proved
+    directly on the vectors of a model, from the facts about layers in
+    [DensityLayers.v]; it does not pass through the rules over a basis,
+    and this file does not import them. The basis as a
     context and Corollary 5 are in [DensityContextBasis.v], Theorem 8
     (completeness for contexts that give every inner product) is in
     [DensityContextCompleteness.v], and the failure of completeness on
@@ -38,8 +41,7 @@ From mathcomp Require Import boolp classical_sets.
 From mathcomp.algebra_tactics Require Import ring lra.
 From Stdlib Require Import Logic.FunctionalExtensionality.
 From Template Require Import Signature QuantitativeTheory.
-From Template Require Import DensityTerms DensityEquality DensityDeduction.
-From Template Require Import DensitySoundness DensityCompleteness.
+From Template Require Import DensityTerms DensityLayers.
 
 Set Implicit Arguments.
 Unset Strict Implicit.
@@ -719,10 +721,7 @@ Variable n : nat.
 Implicit Types (u v w : 'cV[C]_n).
 
 Lemma cdotE u v : cdot u v = kdot (kvec u) (kvec v).
-Proof. by rewrite -cdot_kden !kden_kvec. Qed.
-
-Lemma cdot_conj u v : cdot v u = conjC (cdot u v).
-Proof. by rewrite !cdotE kdot_conj. Qed.
+Proof. by rewrite /kdot !kden_kvec. Qed.
 
 Lemma cdot_lin u v w (beta gamma : C) :
   cdot u (beta *: v + gamma *: w) = beta * cdot u v + gamma * cdot u w.
@@ -751,39 +750,15 @@ have -> : QCouplings rho sigma = set0.
 by rewrite image_set0 ereal_inf0.
 Qed.
 
-(** The old term of a term under an assignment: the ket term of the
-    vector of each bracket. *)
-Definition old_ops : algebra_ops state_sig (DensityTerms.term n) :=
-  fun _ args => TAdd (args ord0) (args ord_max).
-
-Definition oterm X (rho : X -> 'cV[C]_n) (s : sterm X) : DensityTerms.term n :=
-  eval_term old_ops (fun a => TKet (kvec (kev rho a))) s.
-
-Lemma tden_oterm X (rho : X -> 'cV[C]_n) (s : sterm X) :
-  tden (oterm rho s) = sev rho s.
-Proof.
-elim: s => [a | [] args IH] /=; first by rewrite kden_kvec.
-by rewrite IH IH.
-Qed.
-
-(** By the completeness of the rules over the basis of [ℂ^n] (Theorem
-    5), a bound on [T] is a derivation over that basis. *)
-Lemma qeq_of_T (s t : DensityTerms.term n) (e : R) :
-  (T (tden s) (tden t) <= e%:E)%E -> qeq e s t.
-Proof.
-move=> HT; have [[_ [_ Hs]] [_ [_ Ht]]] := T_fin_density HT.
-by apply: qeq_complete HT; rewrite /state_term tmass_tr.
-Qed.
-
-Lemma kunit_kvec v : cdot v v = 1 -> kunit (kvec v).
-Proof. by rewrite /kunit -cdot_kden kden_kvec. Qed.
-
 End RuleSoundness.
 
 (** Each rule is sound under every assignment, in every dimension. The
-    quantitative rules reduce to the rules over the basis of [ℂ^n]: the
-    vectors of the ket terms are the ket terms of that basis, and a bound
-    on [T] is a derivation there. *)
+    proof works with the vectors [ι a] directly, as the proof of Theorem 4
+    works with the vectors of ket terms over a basis, and uses only the
+    facts about layers in [DensityLayers.v]: ENS by [proj_ens], DIRAC by
+    [T_pure], MIX by the joint convexity [T_mix], and COH by the layer of
+    Lemma 8 ([vlayer]), whose edges cost at most the indices of the
+    premises by [T_pure]. *)
 Lemma crule_sound_at n X (rho : X -> 'cV[C]_n) P phi :
   crule P phi -> (forall psi, P psi -> dsat rho psi) -> dsat rho phi.
 Proof.
@@ -814,13 +789,10 @@ case=> {P phi} /=.
   exact: H _ (or_intror erefl).
 - by move=> a b /(_ _ erefl) /= Hab; rewrite !sev_ket Hab.
 - by move=> s _; rewrite sev_add sev_ket kev_zero proj0 addr0.
-- move=> m U a HU _.
-  have := laeq_sound (la_ens (fun k => kvec (kev rho (a k))) HU).
-  rewrite !tden_tsum !sev_sum => H.
-  transitivity (\sum_k proj (kden (kvec (kev rho (a k))))).
-    by apply: eq_bigr => k _; rewrite kden_kvec.
-  rewrite H; apply: eq_bigr => l _; rewrite kden_klin kev_lin; congr proj.
-  by apply: eq_bigr => k _; rewrite kden_kvec.
+- (* ENS: a unitary on the ensemble of the vectors leaves the mixture *)
+  move=> m U a HU _.
+  rewrite !sev_sum -(proj_ens (fun k => kev rho (a k)) HU).
+  by apply: eq_bigr => l _; rewrite kev_lin.
 - by move=> s t u _; rewrite !sev_add addrA.
 - move=> s s' t t' H; rewrite !sev_add; have /= -> := H _ (or_introl erefl).
   by have /= -> := H _ (or_intror erefl).
@@ -828,47 +800,50 @@ case=> {P phi} /=.
 - by move=> s t /(_ _ erefl) /= ->.
 - move=> s t u H; have /= -> := H _ (or_introl erefl).
   by have /= -> := H _ (or_intror erefl).
-- (* DIRAC: the atom of the edge from the vector of [a] to that of [b] *)
+- (* DIRAC: two pure states cost the index of DIRAC *)
   move=> a b c H.
-  have /= Ha := H _ (Or31 _ _ erefl); have /= Hb := H _ (Or32 _ _ erefl).
-  have /= Hab := H _ (Or33 _ _ erefl).
-  have := qeq_T (q_dirac (kunit_kvec Ha) (kunit_kvec Hb)).
-  by rewrite /= !kden_kvec /dirac_index -cdot_kden !kden_kvec Hab.
-- (* MIX: the layered graphs of the premises side by side *)
+  have Ha : cdot (kev rho a) (kev rho a) = 1 by exact: (H _ (Or31 _ _ erefl)).
+  have Hb : cdot (kev rho b) (kev rho b) = 1 by exact: (H _ (Or32 _ _ erefl)).
+  have Hab : cdot (kev rho a) (kev rho b) = c by exact: (H _ (Or33 _ _ erefl)).
+  by rewrite !sev_ket (T_pure Ha Hb) /vdirac Hab.
+- (* MIX: T is jointly convex *)
   move=> p e e' s t s' t' p01 H.
-  have /= Hst := H _ (or_introl erefl).
-  have /= Hst' := H _ (or_intror erefl).
-  rewrite -!tden_oterm in Hst Hst'.
-  have := qeq_T (q_mix p01 (qeq_of_T Hst) (qeq_of_T Hst')).
-  by rewrite !tden_mix // !tden_oterm -!sev_mix.
+  rewrite !sev_mix //.
+  exact: T_mix p01 (H _ (or_introl erefl)) (H _ (or_intror erefl)).
 - (* COH: the layer of Lemma 8 built from the vectors of [f] and [g], whose
      mirror overlaps are [ω_kl = c_kl conj(c_lk)] *)
   move=> m f g w e c w_gt0 w_sum H.
-  pose F k := kvec (kev rho (f k)); pose G k := kvec (kev rho (g k)).
-  have HF : orthonormal F.
-    move=> k l; rewrite /F -cdot_kden !kden_kvec.
+  pose F k := kev rho (f k); pose G k := kev rho (g k).
+  have w_ge0 k : 0 <= w k by exact: ltW.
+  have HF k l : cdot (F k) (F l) = (k == l)%:R.
     by apply: (H (IpJ (f k) (f l) _)); apply: Or42; exists k, l.
-  have HG : orthonormal G.
-    move=> k l; rewrite /G -cdot_kden !kden_kvec.
+  have HG k l : cdot (G k) (G l) = (k == l)%:R.
     by apply: (H (IpJ (g k) (g l) _)); apply: Or43; exists k, l.
-  have He k : qeq (e k) (TKet (F k)) (TKet (G k)).
-    apply: qeq_of_T; rewrite /= /F /G !kden_kvec.
-    by apply: (H (SQEqJ (e k) (sket (f k)) (sket (g k)))); apply: Or41; exists k.
-  have := qeq_T (q_coh He HF HG w_gt0 w_sum).
-  rewrite !tden_tsum !sev_sum /= /F /G => HT.
-  have -> : \sum_k proj (kev rho (kscale (amp (w k)) (f k))) =
-            \sum_k proj (amp (w k) *: kden (kvec (kev rho (f k)))).
-    by apply: eq_bigr => k _; rewrite kden_kvec.
-  have -> : \sum_k proj (kev rho (kscale (amp (w k)) (g k))) =
-            \sum_k proj (amp (w k) *: kden (kvec (kev rho (g k)))).
-    by apply: eq_bigr => k _; rewrite kden_kvec.
-  suff -> : coh_idx w e c = coh_index w e F G by [].
-  rewrite /coh_index /coh_idx; congr (_ - 2^-1 * _).
+  (* each edge costs at most the index of its premise *)
+  have He k : vdirac (F k) (G k) <= e k.
+    have HT : (T (sev rho (sket (f k))) (sev rho (sket (g k))) <= (e k)%:E)%E.
+      by apply: (H (SQEqJ (e k) (sket (f k)) (sket (g k)))); apply: Or41; exists k.
+    have Fk : cdot (F k) (F k) = 1 by rewrite HF eqxx.
+    have Gk : cdot (G k) (G k) = 1 by rewrite HG eqxx.
+    by move: HT; rewrite !sev_ket (T_pure Fk Gk) lee_fin.
+  (* the layer transports the two sides *)
+  have HL : transports (atom (vlayer F G w))
+              (sev rho (ssum (fun k => kscale (amp (w k)) (f k))))
+              (sev rho (ssum (fun k => kscale (amp (w k)) (g k)))).
+    split.
+    + by rewrite /is_lgraph gmass_atom vlayer_mass.
+    + by rewrite margL_mx big_seq1 vlayer_margL // sev_sum.
+    + by rewrite margR_mx big_seq1 vlayer_margR // sev_sum.
+  apply: le_trans (Tc_le_qcost Pasym (transports_coupling HL)) _.
+  rewrite /qcost ginterp_atom vlayer_cost // lee_fin.
+  apply: le_trans (vcoh_index_le F G w_ge0 He) _.
+  suff -> : vcoh_index w e F G = coh_idx w e c by [].
+  rewrite /vcoh_index /coh_idx; congr (_ - 2^-1 * _).
   apply: eq_bigr => k _; apply: eq_bigr => l lk; congr (_ * complex.Re _).
-  rewrite /mirror /F /G -!cdot_kden !kden_kvec (cdot_conj (kev rho (f l))).
-  have Hkl : cdot (kev rho (f k)) (kev rho (g l)) = c k l.
+  rewrite /vmirror (cdot_conj (F l)).
+  have Hkl : cdot (F k) (G l) = c k l.
     by apply: (H (IpJ (f k) (g l) _)); apply: Or44; exists k, l; rewrite eq_sym.
-  have Hlk : cdot (kev rho (f l)) (kev rho (g k)) = c l k.
+  have Hlk : cdot (F l) (G k) = c l k.
     by apply: (H (IpJ (f l) (g k) _)); apply: Or44; exists l, k.
   by rewrite Hkl Hlk.
 - move=> e s s' t t' H.
@@ -911,7 +886,9 @@ Corollary ctx_sound_graph (G : ctx) e s t :
     exists2 L : lgraph n, transports L (sev iota s) (sev iota t) &
       gcost Pasym L <= e.
 Proof.
-move=> /ctx_sound H n iota; have /= HT := H n iota.
-rewrite -!tden_oterm in HT *.
-exact: qeq_sound (qeq_of_T HT).
+move=> /ctx_sound H n iota.
+have HT : (T (sev iota s) (sev iota t) <= e%:E)%E by exact: H n iota.
+have [tau Htau HTtau] := T_attained HT.
+have [L [HLtau HL _ _]] := graph_completeness Htau.
+by exists L => //; move: HT; rewrite HTtau lee_fin /gcost HLtau.
 Qed.
