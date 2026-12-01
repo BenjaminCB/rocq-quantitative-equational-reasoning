@@ -22,12 +22,8 @@
     # graphs). Taken as plain sources, not as a flake: the library is rebuilt
     # below against this flake's own MathComp, since its own flake pins a
     # different one and the compiled files of the two would not load together.
-    #
-    # The branch mathcomp-2.6 holds the port to MathComp 2.6. It is read from
-    # the local checkout until it is pushed; after that the url should be
-    # git+ssh://git@github.com/BenjaminCB/mechanizing-quantum-optimal-transport.git?ref=mathcomp-2.6
     qot-src = {
-      url = "git+file:///home/bcb/mechanizing-quantum-optimal-transport?ref=mathcomp-2.6";
+      url = "git+ssh://git@github.com/BenjaminCB/mechanizing-quantum-optimal-transport.git?ref=main";
       flake = false;
     };
   };

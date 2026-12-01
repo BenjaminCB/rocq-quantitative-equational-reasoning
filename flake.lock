@@ -61,18 +61,18 @@
     "qot-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1794865030,
-        "narHash": "sha256-61Q3XMrW4OrLcaw7wiwyJznLArTlK3ItGD1AB8p8w2E=",
-        "ref": "mathcomp-2.6",
-        "rev": "55ca8347bc2ce9a6d74414fdb2162e9278b4c48b",
+        "lastModified": 1796114613,
+        "narHash": "sha256-UMncbZf9MxS0hVqE6NQe6za7HZdks7aINn+HZx3+heQ=",
+        "ref": "main",
+        "rev": "be07284117bdd834c88c7cebea2aa60f94491b4e",
         "revCount": 22,
         "type": "git",
-        "url": "file:///home/bcb/mechanizing-quantum-optimal-transport"
+        "url": "ssh://git@github.com/BenjaminCB/mechanizing-quantum-optimal-transport.git"
       },
       "original": {
-        "ref": "mathcomp-2.6",
+        "ref": "main",
         "type": "git",
-        "url": "file:///home/bcb/mechanizing-quantum-optimal-transport"
+        "url": "ssh://git@github.com/BenjaminCB/mechanizing-quantum-optimal-transport.git"
       }
     },
     "root": {
