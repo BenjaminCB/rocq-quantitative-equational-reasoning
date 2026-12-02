@@ -58,8 +58,15 @@
         "type": "github"
       }
     },
-    "qot-src": {
-      "flake": false,
+    "qot": {
+      "inputs": {
+        "flake-utils": [
+          "flake-utils"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
       "locked": {
         "lastModified": 1796114613,
         "narHash": "sha256-UMncbZf9MxS0hVqE6NQe6za7HZdks7aINn+HZx3+heQ=",
@@ -80,7 +87,7 @@
         "codex": "codex",
         "flake-utils": "flake-utils",
         "nixpkgs": "nixpkgs",
-        "qot-src": "qot-src",
+        "qot": "qot",
         "rust-overlay": "rust-overlay"
       }
     },
