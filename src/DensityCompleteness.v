@@ -123,6 +123,7 @@ have m_gt0 : 0 < m.
   by apply/hasP; exists (Ordinal n_gt0); rewrite ?mem_index_enum ?sv_gt0.
 pose w k := sv k / m.
 have w_gt0 k : 0 < w k by rewrite divr_gt0.
+have w_ge0 k : 0 <= w k by exact: ltW.
 have w_sum : \sum_k w k = 1 by rewrite -mulr_suml divff // gt_eqF.
 pose f k := kvec (F k); pose g k := kvec (G k).
 have f_orth : orthonormal f.

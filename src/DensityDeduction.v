@@ -60,7 +60,7 @@ Inductive qeq : R -> term d -> term d -> Prop :=
 | q_coh n (f g : 'I_n -> ket d) (w e : 'I_n -> R) :
     (forall k, qeq (e k) (TKet (f k)) (TKet (g k))) ->
     orthonormal f -> orthonormal g ->
-    (forall k, 0 < w k) -> \sum_k w k = 1 ->
+    (forall k, 0 <= w k) -> \sum_k w k = 1 ->
     qeq (coh_index w e f g)
       (tsum (fun k => KScale (amp (w k)) (f k)))
       (tsum (fun k => KScale (amp (w k)) (g k)))

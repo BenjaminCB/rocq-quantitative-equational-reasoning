@@ -188,12 +188,10 @@ Section CohLayer.
 
 Variables (n : nat) (f g : 'I_n -> ket d) (w : 'I_n -> R).
 Hypotheses (f_orth : orthonormal f) (g_orth : orthonormal g).
-Hypotheses (w_gt0 : forall k, 0 < w k) (w_sum : \sum_k w k = 1).
+Hypotheses (w_ge0 : forall k, 0 <= w k) (w_sum : \sum_k w k = 1).
 
 Definition coh_layer : 'M[C]_d :=
   \sum_k amp (w k) *: edge (kden (f k)) (kden (g k)).
-
-Let w_ge0 k : 0 <= w k. Proof. exact: ltW. Qed.
 
 Lemma coh_layer_adj :
   coh_layer^t* = \sum_k amp (w k) *: (edge (kden (f k)) (kden (g k)))^t*.
@@ -298,7 +296,7 @@ elim=> {e s t}.
   rewrite /gcost ginterp_csum // qcost_convex ?subr_ge0 //.
   rewrite -(rmorph1 (real_complex R)) -rmorphB /=.
   by rewrite lerD // ler_wpM2l // subr_ge0.
-- move=> n f g w e _ IH f_orth g_orth w_gt0 w_sum.
+- move=> n f g w e _ IH f_orth g_orth w_ge0 w_sum.
   have f_unit k : kunit (f k) by rewrite /kunit f_orth eqxx.
   exists (atom (coh_layer f g w)).
     split.
@@ -306,7 +304,7 @@ elim=> {e s t}.
     + by rewrite margL_mx big_seq1 coh_layer_margL.
     + by rewrite margR_mx big_seq1 coh_layer_margR.
   rewrite /gcost /qcost ginterp_atom coh_layer_cost //.
-  apply: coh_index_le => k; first exact: ltW.
+  apply: coh_index_le => k; first exact: w_ge0.
   by have [G HG] := IH k; rewrite (gcost_pure (f_unit k) HG).
 - move=> e s s' t t' /laeq_sound -> _ [G HG leG] /laeq_sound <-.
   by exists G.

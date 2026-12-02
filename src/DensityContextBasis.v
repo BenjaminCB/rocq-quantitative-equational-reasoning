@@ -290,13 +290,13 @@ elim=> {e s t}.
 - move=> p e e' s t s' t' p01 _ H _ H'; rewrite !up_mix.
   apply: (cd_rule basis_ctx (CR_Mix e e' (up s) (up t) (up s') (up t') p01)).
   by move=> _ [-> | ->].
-- move=> m f g w e _ IH Hf Hg w_gt0 w_sum; rewrite !up_tsum.
+- move=> m f g w e _ IH Hf Hg w_ge0 w_sum; rewrite !up_tsum.
   have -> : coh_index w e f g = coh_idx w e (fun k l => kdot (f k) (g l)).
     rewrite /coh_index /coh_idx; congr (_ - 2^-1 * _).
     apply: eq_bigr => k _; apply: eq_bigr => l _; congr (_ * complex.Re _).
     by rewrite /mirror [kdot (g k) _]kdot_conj.
   apply: (cd_rule basis_ctx (CR_Coh (up_ket \o f) (up_ket \o g) e
-            (fun k l => kdot (f k) (g l)) w_gt0 w_sum)).
+            (fun k l => kdot (f k) (g l)) w_ge0 w_sum)).
   move=> _ [[k ->] | [k [l ->]] | [k [l ->]] | [k [l [_ ->]]]].
   + exact: IH.
   + by apply: cd_ip_eq (basis_ip (f k) (f l)) _; rewrite Hf.

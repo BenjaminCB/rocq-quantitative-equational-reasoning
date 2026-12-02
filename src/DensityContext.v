@@ -463,7 +463,7 @@ Inductive crule (X : Type) : (judg X -> Prop) -> judg X -> Prop :=
     crule (fun psi => psi = SQEqJ e s t \/ psi = SQEqJ e' s' t')
       (SQEqJ (p * e + (1 - p) * e') (smix p s s') (smix p t t'))
 | CR_Coh m (f g : 'I_m -> kterm X) (w e : 'I_m -> R) (c : 'I_m -> 'I_m -> C) :
-    (forall k, 0 < w k) -> \sum_k w k = 1 ->
+    (forall k, 0 <= w k) -> \sum_k w k = 1 ->
     crule (coh_prem f g e c)
       (SQEqJ (coh_idx w e c)
         (ssum (fun k => kscale (amp (w k)) (f k)))
@@ -574,7 +574,7 @@ case=> {P phi}; rewrite ?jsubst_keq ?jsubst_ip ?jsubst_eq ?jsubst_qeq.
                      psi = SQEqJ e' (ssubst theta s') (ssubst theta t')).
     by rewrite jsubst_qeq !ssubst_mix; exact: CR_Mix.
   by move=> _ [-> | ->]; [exists (SQEqJ e s t); first left | exists (SQEqJ e' s' t'); first right].
-- move=> m f g w e c w_gt0 w_sum.
+- move=> m f g w e c w_ge0 w_sum.
   exists (coh_prem (subst_term theta \o f) (subst_term theta \o g) e c).
     by rewrite jsubst_qeq !ssubst_sum; exact: CR_Coh.
   move=> _ [[k ->] | [k [l ->]] | [k [l ->]] | [k [l [kl ->]]]].
@@ -843,7 +843,7 @@ case=> {P phi} /=.
   by rewrite !tden_mix // !tden_oterm -!sev_mix.
 - (* COH: the layer of Lemma 8 built from the vectors of [f] and [g], whose
      mirror overlaps are [ω_kl = c_kl conj(c_lk)] *)
-  move=> m f g w e c w_gt0 w_sum H.
+  move=> m f g w e c w_ge0 w_sum H.
   pose F k := kvec (kev rho (f k)); pose G k := kvec (kev rho (g k)).
   have HF : orthonormal F.
     move=> k l; rewrite /F -cdot_kden !kden_kvec.
@@ -854,7 +854,7 @@ case=> {P phi} /=.
   have He k : qeq (e k) (TKet (F k)) (TKet (G k)).
     apply: qeq_of_T; rewrite /= /F /G !kden_kvec.
     by apply: (H (SQEqJ (e k) (sket (f k)) (sket (g k)))); apply: Or41; exists k.
-  have := qeq_T (q_coh He HF HG w_gt0 w_sum).
+  have := qeq_T (q_coh He HF HG w_ge0 w_sum).
   rewrite !tden_tsum !sev_sum /= /F /G => HT.
   have -> : \sum_k proj (kev rho (kscale (amp (w k)) (f k))) =
             \sum_k proj (amp (w k) *: kden (kvec (kev rho (f k)))).
