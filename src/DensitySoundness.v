@@ -175,7 +175,7 @@ Lemma gcost_pure a b (G : lgraph d) :
   gcost Pasym G = dirac_index a b.
 Proof.
 move=> a_unit /transports_coupling /(tr_pure_coupling a_unit).
-by rewrite /gcost /qcost => ->.
+by rewrite gcostRe => ->.
 Qed.
 
 (** ** Lemma 8 (The layer of COH)
@@ -293,7 +293,8 @@ elim=> {e s t}.
   have pC_le1 : p%:C <= 1 :> C by rewrite -(rmorph1 (real_complex R)) lecR.
   exists (csum p%:C G G').
     by rewrite !tden_mix //; exact: transports_csum.
-  rewrite /gcost ginterp_csum // qcost_convex ?subr_ge0 //.
+  have E := ginterp_csum G G' pC_ge0 pC_le1.
+  rewrite (gcost_convex _ (ginterp_herm G) (ginterp_herm G') _ _ E) ?subr_ge0 //.
   rewrite -(rmorph1 (real_complex R)) -rmorphB /=.
   by rewrite lerD // ler_wpM2l // subr_ge0.
 - move=> n f g w e _ IH f_orth g_orth w_ge0 w_sum.
@@ -303,7 +304,7 @@ elim=> {e s t}.
     + by rewrite /is_lgraph gmass_atom coh_layer_mass.
     + by rewrite margL_mx big_seq1 coh_layer_margL.
     + by rewrite margR_mx big_seq1 coh_layer_margR.
-  rewrite /gcost /qcost ginterp_atom coh_layer_cost //.
+  rewrite gcostRe ginterp_atom coh_layer_cost //.
   apply: coh_index_le => k; first exact: w_ge0.
   by have [G HG] := IH k; rewrite (gcost_pure (f_unit k) HG).
 - move=> e s s' t t' /laeq_sound -> _ [G HG leG] /laeq_sound <-.
@@ -316,7 +317,7 @@ Qed.
 Corollary qeq_T e s t : qeq e s t -> (T (tden s) (tden t) <= e%:E)%E.
 Proof.
 move=> /qeq_sound [G /transports_coupling HG leG].
-apply: le_trans (Tc_le_qcost Pasym HG) _.
+apply: le_trans (Tc_le_qcost Pasym_scheme (ginterp_herm G) HG) _.
 by rewrite lee_fin.
 Qed.
 

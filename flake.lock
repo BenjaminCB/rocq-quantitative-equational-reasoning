@@ -68,11 +68,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796657520,
-        "narHash": "sha256-QUPVkxjA3hlL/K6zClYpCy0htSPu8PTiwhHMDLqEHmg=",
+        "lastModified": 1796749317,
+        "narHash": "sha256-kXRc9k7DM4On2LLJoZL45ef49Z3sUJir9b/RVQUAzBk=",
         "ref": "main",
-        "rev": "e1b16066e250867a63e79e8abecabf00cff8378b",
-        "revCount": 25,
+        "rev": "48e04e9db43014facbf4230855cd1d1d3c5cabe6",
+        "revCount": 29,
         "type": "git",
         "url": "ssh://git@github.com/BenjaminCB/mechanizing-quantum-optimal-transport.git"
       },

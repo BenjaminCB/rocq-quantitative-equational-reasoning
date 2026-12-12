@@ -745,7 +745,7 @@ Lemma T_fin_density (rho sigma : 'M[C]_n) (e : R) :
 Proof.
 have [[tau Htau] _|Hnone] := pselect (exists tau, QCouplings rho sigma tau).
   exact: coupling_marg_density Htau.
-rewrite /T /Tc.
+rewrite /T TcE.
 have -> : QCouplings rho sigma = set0.
   by apply/seteqP; split=> tau // Htau; apply: Hnone; exists tau.
 by rewrite image_set0 ereal_inf0.

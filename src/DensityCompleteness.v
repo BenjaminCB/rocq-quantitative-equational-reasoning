@@ -168,7 +168,7 @@ elim: G => // L G IH _ /= /andP[L_neq0 G_neq0].
 have [s1 [t1 [e1 [m1 [m1_gt0 H1 HL1 HR1 Hc1]]]]] := layer_derivable L_neq0.
 case: G IH G_neq0 => [_ _|L' G IH G_neq0].
   exists s1, t1, e1, m1; rewrite !big_seq1; split=> //.
-  by rewrite /gcost /qcost (ginterp_atom L).
+  by rewrite gcostRe (ginterp_atom L).
 have [//|s2 [t2 [e2 [m2 [m2_gt0 H2 HL2 HR2 Hc2]]]]] := IH _ G_neq0.
 pose m := m1 + m2; pose p := m1 / m.
 have m_gt0 : 0 < m by rewrite addr_gt0.
@@ -184,8 +184,8 @@ exists (tmix p s1 s2), (tmix p t1 t2), (p * e1 + (1 - p) * e2), m; split=> //.
 - exact: q_mix.
 - by rewrite big_cons HL1 HL2 tden_mix // mix_den.
 - by rewrite tden_mix // -mix_den big_cons linearD /= HR1 HR2.
-- rewrite /gcost /qcost ginterp_cons mulmxDl linearD /= Re_D Hc1.
-  rewrite -/(qcost _ _) -/(gcost _ _) Hc2.
+- rewrite gcostRe ginterp_cons mulmxDl linearD /= Re_D Hc1.
+  rewrite -gcostRe Hc2.
   by rewrite -[in LHS]mp -[in LHS]mq -2!mulrA -mulrDr.
 Qed.
 
@@ -211,7 +211,7 @@ have m1 : m = 1.
   apply: complexI; rewrite rmorph1 -[LHS]mulr1 -[X in _ * X]s'_state tmass_tr.
   by rewrite -mxtraceZ -HL -margL_mx HmL -tmass_tr.
 exists e; last first.
-  by rewrite /T HT -HG -/(qcost _ _) -/(gcost _ _) Hc m1 mul1r.
+  by rewrite /T HT -HG -gcostRe Hc m1 mul1r.
 apply: q_la Hq _; apply: laeq_complete.
   by rewrite -HmL margL_mx HL m1 rmorph1 scale1r.
 by rewrite -HmR margR_mx HR m1 rmorph1 scale1r.
