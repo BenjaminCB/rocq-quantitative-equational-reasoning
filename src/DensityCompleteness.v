@@ -246,4 +246,39 @@ have [e He ->] := qeq_attained s_state t_state.
 by apply: ge_ereal_inf; exists e%:E => //; exists e.
 Qed.
 
+(** ** Every density matrix is the value of a term
+
+    The spectral decomposition [ρ = Σ_i p_i v_i v_i^*], with [v_i] the
+    conjugate transpose of the [i]-th row of a unitary and [p_i >= 0],
+    makes [ρ] the value of [Σ_i [√p_i v_i]]. *)
+Lemma term_of_psd (rho : 'M[C]_d) :
+  rho \is hermsymmx -> psdmx rho -> exists s, tden s = rho.
+Proof.
+move=> rho_herm rho_psd.
+pose P := spectralmx rho; pose sp := spectral_diag rho.
+exists (tsum (fun i => kvec (amp (complex.Re (sp ord0 i)) *: (row i P)^t*))).
+rewrite tden_tsum [RHS](spectral_decomp rho_herm) spectral_sum_eq.
+apply: eq_bigr => i _; rewrite kden_kvec projZ amp_conj.
+have := spectral_diag_nonneg rho_herm rho_psd i; rewrite -/sp.
+case: (sp ord0 i) => x y; rewrite lecE /= => /andP[/eqP -> x_ge0].
+by rewrite amp_sq // /proj trmxCK.
+Qed.
+
+Corollary term_of_density (rho : 'M[C]_d) :
+  is_density rho -> exists2 s, state_term s & tden s = rho.
+Proof.
+case=> rho_herm [rho_psd rho_tr]; have [s Hs] := term_of_psd rho_herm rho_psd.
+by exists s; rewrite // /state_term tmass_tr Hs.
+Qed.
+
+(** Theorem 5 stated on density matrices: [T(ρ, σ) <= ε] is the index of
+    a derivation between terms with values [ρ] and [σ]. *)
+Corollary qeq_of_density (rho sigma : 'M[C]_d) (e : R) :
+  is_density rho -> is_density sigma -> (T rho sigma <= e%:E)%E ->
+  exists s t, [/\ tden s = rho, tden t = sigma & qeq e s t].
+Proof.
+move=> /term_of_density[s s_state <-] /term_of_density[t t_state <-] HT.
+by exists s, t; split=> //; exact: qeq_complete.
+Qed.
+
 End Completeness.

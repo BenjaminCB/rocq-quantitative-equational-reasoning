@@ -322,4 +322,33 @@ split; first by move=> /ctx_sound /(_ r gmodel).
 by move=> H; apply: gram_complete_at.
 Qed.
 
+(** *** Every density matrix is the value of a term *)
+
+(** The vectors of the spanning model span [ℂ^r], so every matrix of
+    [ℂ^r] that is a term over the basis is a term over [X]: move it along
+    [e_j ↦ u_j]. *)
+Lemma gram_term_of_psd (rho : 'M[C]_r) :
+  rho \is hermsymmx -> psdmx rho -> exists s : sterm X, sev gvec s = rho.
+Proof.
+move=> rho_herm rho_psd; have [s0 <-] := term_of_psd rho_herm rho_psd.
+exists (ssubst gu (up s0)); rewrite sev_subst.
+have -> : (fun j => kev gvec (gu j)) = @std_vec r.
+  by apply: functional_extensionality => j; rewrite gu_val.
+exact: sev_std.
+Qed.
+
+(** [T(ρ, σ) <= ε] for density matrices of [ℂ^r] is the index of a
+    derivation from [Γ] between terms with values [ρ] and [σ] in the
+    spanning model. *)
+Corollary gram_qeq_of_density (rho sigma : 'M[C]_r) (e : R) :
+  is_density rho -> is_density sigma -> (T rho sigma <= e%:E)%E ->
+  exists s t : sterm X,
+    [/\ sev gvec s = rho, sev gvec t = sigma & cderives gram_ctx (SQEqJ e s t)].
+Proof.
+case=> rho_herm [rho_psd _] [sigma_herm [sigma_psd _]].
+have [s <-] := gram_term_of_psd rho_herm rho_psd.
+have [t <-] := gram_term_of_psd sigma_herm sigma_psd.
+by move=> HT; exists s, t; split=> //; apply/gram_T_min.
+Qed.
+
 End Gram.
