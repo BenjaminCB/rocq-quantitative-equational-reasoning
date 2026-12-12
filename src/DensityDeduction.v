@@ -45,6 +45,26 @@ Definition coh_index (n : nat) (w e : 'I_n -> R) (f g : 'I_n -> ket d) : R :=
   2^-1 * \sum_k \sum_(l | l != k)
            Num.sqrt (w k * w l) * complex.Re (mirror f g k l).
 
+(** The same index computed in [C]: the off-diagonal sum is self-conjugate
+    by [mirror_conj], so taking real parts changes nothing. *)
+Lemma coh_indexC n (w e : 'I_n -> R) (f g : 'I_n -> ket d) :
+  (coh_index w e f g)%:C =
+  (\sum_k w k * e k)%:C -
+  2^-1 * \sum_k \sum_(l | l != k) (Num.sqrt (w k * w l))%:C * mirror f g k l.
+Proof.
+set S := \sum_k _.
+have S_real : conjC S = S.
+  rewrite /S rmorph_sum (exchange_big_dep xpredT) //=.
+  apply: eq_bigr => k _; rewrite rmorph_sum /=.
+  apply: eq_big => [l | l _]; first by rewrite eq_sym.
+  by rewrite rmorphM /= conjC_real -mirror_conj [w l * _]mulrC.
+rewrite -(Cost.Re_real_id S_real) /S Cost.Re_sum /coh_index rmorphB rmorphM /=.
+rewrite fmorphV /= rmorph_nat; congr (_ - _ * _%:C).
+apply: eq_bigr => k _; rewrite big_mkcond [in RHS]big_mkcond Cost.Re_sum.
+apply: eq_bigr => l _; case: ifP => // _.
+by case: (mirror f g k l) => u v /=; rewrite mul0r subr0.
+Qed.
+
 (** A family of ket terms is orthonormal. *)
 Definition orthonormal (n : nat) (f : 'I_n -> ket d) : Prop :=
   forall k l, kdot (f k) (f l) = (k == l)%:R.
