@@ -15,3 +15,4 @@ src/DensityContext.v
 src/DensityContextBasis.v
 src/DensityContextCompleteness.v
 src/DensityContextIncompleteness.v
+src/HilbertSchmidt.v
