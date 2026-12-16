@@ -24,11 +24,12 @@
       rule [D_Hyp], the only rule that reads [Γ].
 
     Theorem 7 (soundness in context) is [ctx_sound] and [ctx_sound_graph],
-    and Proposition 4 (substitution) is [ctx_subst]. The basis as a
-    context and Corollary 5 are in [DensityContextBasis.v], Theorem 8
-    (completeness for contexts that give every inner product) is in
-    [DensityContextCompleteness.v], and the failure of completeness on
-    contexts that leave entries open is in
+    and Proposition 4 (substitution) is [ctx_subst]. Each quantitative
+    rule is sound because it describes a layered graph
+    ([DensityGraphs.v]). Derived rules and examples are in
+    [DensityContextDerived.v], Theorem 8 (completeness for contexts that
+    give every inner product) is in [DensityContextCompleteness.v], and
+    the failure of completeness on contexts that leave entries open is in
     [DensityContextIncompleteness.v]. *)
 
 From QOT Require Import Prelude Tensor QuantumStates PSD SymAsym Cost.
@@ -38,8 +39,7 @@ From mathcomp Require Import boolp classical_sets.
 From mathcomp.algebra_tactics Require Import ring lra.
 From Stdlib Require Import Logic.FunctionalExtensionality.
 From Template Require Import Signature QuantitativeTheory.
-From Template Require Import DensityTerms DensityEquality DensityDeduction.
-From Template Require Import DensitySoundness DensityCompleteness.
+From Template Require Import DensityVectors DensityGraphs.
 
 Set Implicit Arguments.
 Unset Strict Implicit.
@@ -88,8 +88,7 @@ Definition ksub a b : kterm X := kadd a (kscale (-1) b).
 Definition sket a : sterm X := Var a.
 Definition sadd s t : sterm X := App (sig := state_sig) ss_add (two_args s t).
 
-(** The linear combination [Σ_k c_k a_k], and sums of brackets, as in
-    [DensityTerms.v] and [DensityEquality.v]. *)
+(** The linear combination [Σ_k c_k a_k], and sums of brackets. *)
 Definition ksum (l : seq (kterm X)) : kterm X := foldr kadd kzero l.
 
 Definition klin (m : nat) (c : 'I_m -> C) (a : 'I_m -> kterm X) : kterm X :=
@@ -372,18 +371,8 @@ Arguments dconsequence : clear implicits.
 
 (** ** The rules in context *)
 
-(** The index of DIRAC, [1/2 (1 - |c|^2)], and the index of COH, computed
-    from the crossed overlaps [c_kl = <f_k|g_l>], [k != l], since the
-    mirror overlap is [ω_kl = c_kl conj(c_lk)]. *)
-Definition dirac_idx (c : C) : R := 2^-1 * (1 - nsq c).
-
-Lemma dirac_idxE c : dirac_idx c = (2^-1 * (1 - nsq c))%R.
-Proof. by []. Qed.
-
-Definition coh_idx (m : nat) (w e : 'I_m -> R) (c : 'I_m -> 'I_m -> C) : R :=
-  \sum_k w k * e k -
-  2^-1 * \sum_k \sum_(l | l != k)
-           Num.sqrt (w k * w l) * complex.Re (c k l * conjC (c l k)).
+(** The indices [dirac_idx] and [coh_idx] of DIRAC and COH are in
+    [DensityGraphs.v]. *)
 
 (** The premises of COH. *)
 Definition coh_prem X (m : nat) (f g : 'I_m -> kterm X) (e : 'I_m -> R)
@@ -611,179 +600,39 @@ Theorem ctx_subst (G D : ctx) (theta : cvar G -> kterm (cvar D))
   cderives G phi -> cderives D (jsubst theta phi).
 Proof. by move=> Htheta; apply: derives_subst crules_closed Htheta. Qed.
 
-(** ** The marginals of a coupling are density matrices *)
-
-Lemma ge0_real (z : C) : 0 <= z -> z = (complex.Re z)%:C.
-Proof. by case: z => x y; rewrite lecE /= => /andP[/eqP -> _]. Qed.
-
-Definition unpair (m n : nat) (p : 'I_(m * n)) : 'I_m * 'I_n :=
-  enum_val (cast_ord (esym (mxvec_cast m n)) p).
-
-Lemma unpair_mxvec (m n : nat) (i : 'I_m) (j : 'I_n) :
-  unpair (mxvec_index i j) = (i, j).
-Proof. by rewrite /unpair /mxvec_index cast_ordK enum_rankK. Qed.
-
-Lemma sum_pair (m n : nat) (F : 'I_(m * n) -> C) :
-  \sum_p F p = \sum_i \sum_j F (mxvec_index i j).
-Proof.
-rewrite (reindex (uncurry (@mxvec_index m n)) (curry_mxvec_bij m n)) /=.
-by rewrite pair_bigA /=; apply: eq_bigr => -[i j].
-Qed.
-
-Lemma sum_collapse (p : nat) (k : 'I_p) (F : 'I_p -> C) :
-  (forall l, l != k -> F l = 0) -> \sum_l F l = F k.
-Proof. by move=> F0; rewrite (bigD1 k) //= big1 ?addr0. Qed.
-
-Lemma quadE (p : nat) (v : 'rV[C]_p) (M : 'M[C]_p) :
-  (v *m M *m v^t*) ord0 ord0 =
-  \sum_i \sum_j v ord0 i * M i j * conjC (v ord0 j).
-Proof.
-rewrite mxE; under eq_bigr => j _ do rewrite !mxE mulr_suml.
-rewrite exchange_big /=; apply: eq_bigr => i _; apply: eq_bigr => j _.
-by [].
-Qed.
-
-(** [ptr] traces out the second factor of [ℂ^m ⊗ ℂ^n]. At [m = n] it is
-    [QOT]'s [ptraceR]. *)
-Section PartialTrace.
-
-Variables m n : nat.
-Implicit Types (A B : 'M[C]_(m * n)).
-
-Definition ptr A : 'M[C]_m :=
-  \matrix_(i, j) \sum_(k : 'I_n) A (mxvec_index i k) (mxvec_index j k).
-
-Lemma ptr_trace A : \tr (ptr A) = \tr A.
-Proof.
-rewrite /mxtrace sum_pair; apply: eq_bigr => i _; rewrite mxE.
-by [].
-Qed.
-
-Lemma ptr_adj A : ptr (A^t*) = (ptr A)^t*.
-Proof.
-apply/matrixP => i j; rewrite !mxE rmorph_sum; apply: eq_bigr => k _.
-by rewrite !mxE.
-Qed.
-
-(** The partial trace is a sum of congruences [(1 ⊗ <k|) A (1 ⊗ |k>)], so
-    it preserves positivity. *)
-Lemma ptr_psd A : psdmx A -> psdmx (ptr A).
-Proof.
-move=> A_psd v.
-pose w (k : 'I_n) : 'rV[C]_(m * n) :=
-  \row_p (v ord0 (unpair p).1 * ((unpair p).2 == k)%:R).
-have wE k i l : w k ord0 (mxvec_index i l) = v ord0 i * (l == k)%:R.
-  by rewrite mxE unpair_mxvec.
-have -> : (v *m ptr A *m v^t*) ord0 ord0 =
-          \sum_k (w k *m A *m (w k)^t*) ord0 ord0.
-  rewrite quadE; under eq_bigr => i _ do under eq_bigr => j _ do
-    rewrite mxE mulr_sumr mulr_suml.
-  under eq_bigr => i _ do rewrite exchange_big /=.
-  rewrite exchange_big /=; apply: eq_bigr => k _.
-  rewrite quadE sum_pair; apply: eq_bigr => i _.
-  rewrite (@sum_collapse _ k) => [|l lk]; last first.
-    by rewrite big1 // => q _; rewrite wE (negbTE lk) mulr0 !mul0r.
-  rewrite sum_pair; apply: eq_bigr => j _.
-  rewrite (@sum_collapse _ k) => [|l lk]; last first.
-    by rewrite (wE k j l) (negbTE lk) mulr0 conjC0 mulr0.
-  by rewrite !wE eqxx !mulr1.
-by apply: sumr_ge0 => k _; exact: A_psd.
-Qed.
-
-End PartialTrace.
-
-Lemma ptraceR_ptr (d : nat) (A : 'M[C]_(d * d)) : ptraceR A = ptr A.
-Proof. by []. Qed.
-
-Lemma marg_density (n : nat) (tau : 'M[C]_(n * n)) :
-  is_density tau -> is_density (ptraceR tau).
-Proof.
-case=> [th [tp ttr]]; rewrite ptraceR_ptr; split.
-  by rewrite herm_eq -ptr_adj; move: th; rewrite herm_eq => /eqP <-.
-by split; [exact: ptr_psd | rewrite ptr_trace].
-Qed.
-
-Lemma coupling_marg_density (n : nat) (rho sigma : 'M[C]_n) tau :
-  QCouplings rho sigma tau -> is_density rho /\ is_density sigma.
-Proof.
-case=> [td [<- <-]]; split; first exact: marg_density.
-by rewrite -ptraceR_flip; apply: marg_density; exact: flip_is_density.
-Qed.
-
 (** ** Soundness *)
 
-Section RuleSoundness.
+(** ENS: a unitary combination of an ensemble mixes to the same matrix.
+    The ensemble of [m] vectors is the matrix with these rows. *)
+Definition ensv n m (v : 'I_m -> 'cV[C]_n) : 'M[C]_(m, n) :=
+  \matrix_(k, j) v k j ord0.
 
-Variable n : nat.
-
-Implicit Types (u v w : 'cV[C]_n).
-
-Lemma cdotE u v : cdot u v = kdot (kvec u) (kvec v).
-Proof. by rewrite -cdot_kden !kden_kvec. Qed.
-
-Lemma cdot_conj u v : cdot v u = conjC (cdot u v).
-Proof. by rewrite !cdotE kdot_conj. Qed.
-
-Lemma cdot_lin u v w (beta gamma : C) :
-  cdot u (beta *: v + gamma *: w) = beta * cdot u v + gamma * cdot u w.
-Proof. by rewrite /cdot mulmxDr -!scalemxAr !mxE. Qed.
-
-Lemma cdot0r u : cdot u 0 = 0.
-Proof. by rewrite /cdot mulmx0 mxE. Qed.
-
-Lemma cdot_eq0 v : cdot v v = 0 -> v = 0.
+Lemma sum_proj_ens n m (v : 'I_m -> 'cV[C]_n) :
+  \sum_k proj (v k) = ((ensv v)^t* *m ensv v)^T.
 Proof.
-rewrite cdotE kdotE kden_kvec => /eqP; rewrite psumr_eq0 => [/allP Hv|i _].
-  apply/colP => i; rewrite mxE; have /implyP /(_ isT) := Hv i (mem_index_enum _).
-  by rewrite mulrC -normCK expf_eq0 /= normr_eq0 => /eqP.
-by rewrite mulrC -normCK exprn_ge0.
+apply/matrixP => i j; rewrite summxE !mxE.
+by apply: eq_bigr => k _; rewrite !mxE big_ord1 !mxE mulrC.
 Qed.
 
-(** A finite cost forces both sides to be density matrices. *)
-Lemma T_fin_density (rho sigma : 'M[C]_n) (e : R) :
-  (T rho sigma <= e%:E)%E -> is_density rho /\ is_density sigma.
+Lemma ensv_lin n m (U : 'M[C]_m) (v : 'I_m -> 'cV[C]_n) :
+  ensv (fun l => \sum_k U l k *: v k) = U *m ensv v.
 Proof.
-have [[tau Htau] _|Hnone] := pselect (exists tau, QCouplings rho sigma tau).
-  exact: coupling_marg_density Htau.
-rewrite /T TcE.
-have -> : QCouplings rho sigma = set0.
-  by apply/seteqP; split=> tau // Htau; apply: Hnone; exists tau.
-by rewrite image_set0 ereal_inf0.
+apply/matrixP => l j; rewrite !mxE summxE.
+by apply: eq_bigr => k _; rewrite !mxE.
 Qed.
 
-(** The old term of a term under an assignment: the ket term of the
-    vector of each bracket. *)
-Definition old_ops : algebra_ops state_sig (DensityTerms.term n) :=
-  fun _ args => TAdd (args ord0) (args ord_max).
-
-Definition oterm X (rho : X -> 'cV[C]_n) (s : sterm X) : DensityTerms.term n :=
-  eval_term old_ops (fun a => TKet (kvec (kev rho a))) s.
-
-Lemma tden_oterm X (rho : X -> 'cV[C]_n) (s : sterm X) :
-  tden (oterm rho s) = sev rho s.
+Lemma sum_proj_unitary n m (U : 'M[C]_m) (v : 'I_m -> 'cV[C]_n) :
+  U \is unitarymx -> \sum_l proj (\sum_k U l k *: v k) = \sum_k proj (v k).
 Proof.
-elim: s => [a | [] args IH] /=; first by rewrite kden_kvec.
-by rewrite IH IH.
+move=> HU; rewrite (sum_proj_ens (fun l => \sum_k U l k *: v k)) sum_proj_ens.
+rewrite ensv_lin trmxC_mul mulmxA -[_ *m U^t* *m U]mulmxA.
+by rewrite unitary_trmxCV ?mulmx1.
 Qed.
 
-(** By the completeness of the rules over the basis of [ℂ^n] (Theorem
-    5), a bound on [T] is a derivation over that basis. *)
-Lemma qeq_of_T (s t : DensityTerms.term n) (e : R) :
-  (T (tden s) (tden t) <= e%:E)%E -> qeq e s t.
-Proof.
-move=> HT; have [[_ [_ Hs]] [_ [_ Ht]]] := T_fin_density HT.
-by apply: qeq_complete HT; rewrite /state_term tmass_tr.
-Qed.
-
-Lemma kunit_kvec v : cdot v v = 1 -> kunit (kvec v).
-Proof. by rewrite /kunit -cdot_kden kden_kvec. Qed.
-
-End RuleSoundness.
-
-(** Each rule is sound under every assignment, in every dimension. The
-    quantitative rules reduce to the rules over the basis of [ℂ^n]: the
-    vectors of the ket terms are the ket terms of that basis, and a bound
-    on [T] is a derivation there. *)
+(** Each rule is sound under every assignment, in every dimension. A
+    quantitative rule builds a layered graph from the graphs of its
+    premises ([graph_of_T]) whose cost is at most its index, and the
+    graph bounds [T] ([T_le_graph]). *)
 Lemma crule_sound_at n X (rho : X -> 'cV[C]_n) P phi :
   crule P phi -> (forall psi, P psi -> dsat rho psi) -> dsat rho phi.
 Proof.
@@ -814,13 +663,11 @@ case=> {P phi} /=.
   exact: H _ (or_intror erefl).
 - by move=> a b /(_ _ erefl) /= Hab; rewrite !sev_ket Hab.
 - by move=> s _; rewrite sev_add sev_ket kev_zero proj0 addr0.
-- move=> m U a HU _.
-  have := laeq_sound (la_ens (fun k => kvec (kev rho (a k))) HU).
-  rewrite !tden_tsum !sev_sum => H.
-  transitivity (\sum_k proj (kden (kvec (kev rho (a k))))).
-    by apply: eq_bigr => k _; rewrite kden_kvec.
-  rewrite H; apply: eq_bigr => l _; rewrite kden_klin kev_lin; congr proj.
-  by apply: eq_bigr => k _; rewrite kden_kvec.
+- move=> m U a HU _; rewrite !sev_sum.
+  have -> : \sum_l proj (kev rho (klin (U l) a)) =
+            \sum_l proj (\sum_k U l k *: kev rho (a k)).
+    by apply: eq_bigr => l _; rewrite kev_lin.
+  by rewrite sum_proj_unitary.
 - by move=> s t u _; rewrite !sev_add addrA.
 - move=> s s' t t' H; rewrite !sev_add; have /= -> := H _ (or_introl erefl).
   by have /= -> := H _ (or_intror erefl).
@@ -832,45 +679,50 @@ case=> {P phi} /=.
   move=> a b c H.
   have /= Ha := H _ (Or31 _ _ erefl); have /= Hb := H _ (Or32 _ _ erefl).
   have /= Hab := H _ (Or33 _ _ erefl).
-  have := qeq_T (q_dirac (kunit_kvec Ha) (kunit_kvec Hb)).
-  by rewrite /= !kden_kvec /dirac_index -cdot_kden !kden_kvec Hab.
+  have HG := edge_transports Ha Hb.
+  by apply: le_trans (T_le_graph HG) _; rewrite lee_fin (gcost_pure Ha HG) Hab.
 - (* MIX: the layered graphs of the premises side by side *)
   move=> p e e' s t s' t' p01 H.
-  have /= Hst := H _ (or_introl erefl).
-  have /= Hst' := H _ (or_intror erefl).
-  rewrite -!tden_oterm in Hst Hst'.
-  have := qeq_T (q_mix p01 (qeq_of_T Hst) (qeq_of_T Hst')).
-  by rewrite !tden_mix // !tden_oterm -!sev_mix.
+  have /= /graph_of_T [G HG leG] := H _ (or_introl erefl).
+  have /= /graph_of_T [G' HG' leG'] := H _ (or_intror erefl).
+  have /andP[p_ge0 p_le1] := p01.
+  have pC_ge0 : 0 <= p%:C :> C by rewrite ler0c.
+  have pC_le1 : p%:C <= 1 :> C by rewrite -(rmorph1 (real_complex R)) lecR.
+  have Htr : transports (csum p%:C G G') (sev rho (smix p s s')) (sev rho (smix p t t')).
+    by rewrite !sev_mix //; exact: transports_csum.
+  apply: le_trans (T_le_graph Htr) _.
+  have E := ginterp_csum G G' pC_ge0 pC_le1.
+  rewrite lee_fin (gcost_convex _ (ginterp_herm G) (ginterp_herm G') _ _ E) ?subr_ge0 //.
+  rewrite -(rmorph1 (real_complex R)) -rmorphB /=.
+  by rewrite lerD // ler_wpM2l // subr_ge0.
 - (* COH: the layer of Lemma 8 built from the vectors of [f] and [g], whose
      mirror overlaps are [ω_kl = c_kl conj(c_lk)] *)
   move=> m f g w e c w_ge0 w_sum H.
-  pose F k := kvec (kev rho (f k)); pose G k := kvec (kev rho (g k)).
-  have HF : orthonormal F.
-    move=> k l; rewrite /F -cdot_kden !kden_kvec.
+  have Fo k l : cdot (kev rho (f k)) (kev rho (f l)) = (k == l)%:R.
     by apply: (H (IpJ (f k) (f l) _)); apply: Or42; exists k, l.
-  have HG : orthonormal G.
-    move=> k l; rewrite /G -cdot_kden !kden_kvec.
+  have Go k l : cdot (kev rho (g k)) (kev rho (g l)) = (k == l)%:R.
     by apply: (H (IpJ (g k) (g l) _)); apply: Or43; exists k, l.
-  have He k : qeq (e k) (TKet (F k)) (TKet (G k)).
-    apply: qeq_of_T; rewrite /= /F /G !kden_kvec.
-    by apply: (H (SQEqJ (e k) (sket (f k)) (sket (g k)))); apply: Or41; exists k.
-  have := qeq_T (q_coh He HF HG w_ge0 w_sum).
-  rewrite !tden_tsum !sev_sum /= /F /G => HT.
-  have -> : \sum_k proj (kev rho (kscale (amp (w k)) (f k))) =
-            \sum_k proj (amp (w k) *: kden (kvec (kev rho (f k)))).
-    by apply: eq_bigr => k _; rewrite kden_kvec.
-  have -> : \sum_k proj (kev rho (kscale (amp (w k)) (g k))) =
-            \sum_k proj (amp (w k) *: kden (kvec (kev rho (g k)))).
-    by apply: eq_bigr => k _; rewrite kden_kvec.
-  suff -> : coh_idx w e c = coh_index w e F G by [].
-  rewrite /coh_index /coh_idx; congr (_ - 2^-1 * _).
-  apply: eq_bigr => k _; apply: eq_bigr => l lk; congr (_ * complex.Re _).
-  rewrite /mirror /F /G -!cdot_kden !kden_kvec (cdot_conj (kev rho (f l))).
-  have Hkl : cdot (kev rho (f k)) (kev rho (g l)) = c k l.
-    by apply: (H (IpJ (f k) (g l) _)); apply: Or44; exists k, l; rewrite eq_sym.
-  have Hlk : cdot (kev rho (f l)) (kev rho (g k)) = c l k.
-    by apply: (H (IpJ (f l) (g k) _)); apply: Or44; exists l, k.
-  by rewrite Hkl Hlk.
+  have He k : dirac_idx (cdot (kev rho (f k)) (kev rho (g k))) <= e k.
+    have /= /graph_of_T [Gk HGk leGk] :
+        dsat rho (SQEqJ (e k) (sket (f k)) (sket (g k))).
+      by apply: H; apply: Or41; exists k.
+    by rewrite -(gcost_pure _ HGk) // Fo eqxx.
+  have Hc : coh_idx w e c =
+            coh_idx w e (fun k l => cdot (kev rho (f k)) (kev rho (g l))).
+    apply: eq_coh_idx => k l kl.
+    have /= -> // : dsat rho (IpJ (f k) (g l) (c k l)).
+    by apply: H; apply: Or44; exists k, l.
+  have Htr : transports
+      (atom (coh_layer (fun k => kev rho (f k)) (fun k => kev rho (g k)) w))
+      (sev rho (ssum (fun k => kscale (amp (w k)) (f k))))
+      (sev rho (ssum (fun k => kscale (amp (w k)) (g k)))).
+    rewrite !sev_sum; split.
+    + by rewrite /is_lgraph gmass_atom coh_layer_mass.
+    + by rewrite margL_mx big_seq1 coh_layer_margL.
+    + by rewrite margR_mx big_seq1 coh_layer_margR.
+  apply: le_trans (T_le_graph Htr) _.
+  rewrite lee_fin gcostRe ginterp_atom coh_layer_cost // Hc.
+  exact: coh_idx_le w_ge0 He.
 - move=> e s s' t t' H.
   have /= -> := H _ (Or31 _ _ erefl); have /= <- := H _ (Or33 _ _ erefl).
   exact: (H _ (Or32 _ _ erefl)).
@@ -912,6 +764,5 @@ Corollary ctx_sound_graph (G : ctx) e s t :
       gcost Pasym L <= e.
 Proof.
 move=> /ctx_sound H n iota; have /= HT := H n iota.
-rewrite -!tden_oterm in HT *.
-exact: qeq_sound (qeq_of_T HT).
+exact: graph_of_T HT.
 Qed.

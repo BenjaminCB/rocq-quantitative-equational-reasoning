@@ -6,13 +6,11 @@
 
 src/Signature.v
 src/QuantitativeTheory.v
-src/DensityTerms.v
-src/DensityEquality.v
-src/DensityDeduction.v
-src/DensitySoundness.v
-src/DensityCompleteness.v
+src/DensityVectors.v
+src/GramDilation.v
+src/DensityGraphs.v
 src/DensityContext.v
-src/DensityContextBasis.v
+src/DensityContextDerived.v
 src/DensityContextCompleteness.v
 src/DensityContextIncompleteness.v
 src/HilbertSchmidt.v
