@@ -7,7 +7,6 @@
 src/Signature.v
 src/QuantitativeTheory.v
 src/DensityVectors.v
-src/GramDilation.v
 src/DensityGraphs.v
 src/DensityContext.v
 src/DensityContextDerived.v

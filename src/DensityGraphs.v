@@ -86,29 +86,27 @@ End PureCoupling.
 
 (** ** The indices of DIRAC and COH
 
-    DIRAC has index [1/2 (1 - |c|^2)] for [<a|b> = c], the probability
-    that the SWAP test reports "different" on [|a> ⊗ |b>]. COH has an
-    index computed from the crossed overlaps [c_kl = <f_k|g_l>],
-    [k != l], since the mirror overlap (47) is
-    [ω_kl = <f_k|g_l> <g_k|f_l> = c_kl conj(c_lk)]. The sum over [k != l]
-    runs over ordered pairs. *)
-Definition dirac_idx (c : C) : R := 2^-1 * (1 - nsq c).
+    DIRAC has index [1/2 (1 - c)] for [<[a], [b]> = |<a|b>|^2 = c], the
+    probability that the SWAP test reports "different" on [|a> ⊗ |b>].
+    COH has an index computed from the Hilbert–Schmidt products
+    [c_kl = <f_k f_l^†, g_l g_k^†> = <f_k|g_l> <g_k|f_l>], [k != l], which
+    are the mirror overlaps (47). The sum over [k != l] runs over ordered
+    pairs. *)
+Definition dirac_idx (c : R) : R := 2^-1 * (1 - c).
 
-Lemma dirac_idxE c : dirac_idx c = (2^-1 * (1 - nsq c))%R.
+Lemma dirac_idxE c : dirac_idx c = (2^-1 * (1 - c))%R.
 Proof. by []. Qed.
 
 Definition coh_idx (m : nat) (w e : 'I_m -> R) (c : 'I_m -> 'I_m -> C) : R :=
   \sum_k w k * e k -
-  2^-1 * \sum_k \sum_(l | l != k)
-           Num.sqrt (w k * w l) * complex.Re (c k l * conjC (c l k)).
+  2^-1 * \sum_k \sum_(l | l != k) Num.sqrt (w k * w l) * complex.Re (c k l).
 
 (** Only the [c_kl] with [k != l] count. *)
 Lemma eq_coh_idx m (w e : 'I_m -> R) (c c' : 'I_m -> 'I_m -> C) :
   (forall k l, k != l -> c k l = c' k l) -> coh_idx w e c = coh_idx w e c'.
 Proof.
 move=> Hc; rewrite /coh_idx; congr (_ - 2^-1 * _).
-apply: eq_bigr => k _; apply: eq_bigr => l lk.
-by rewrite Hc 1?eq_sym // Hc.
+by apply: eq_bigr => k _; apply: eq_bigr => l lk; rewrite Hc // eq_sym.
 Qed.
 
 Lemma coh_idx_le m (w e e' : 'I_m -> R) (c : 'I_m -> 'I_m -> C) :
@@ -290,7 +288,7 @@ Qed.
 (** The cost of a coupling of two pure states. *)
 Lemma tr_pure_coupling u v tau :
   cdot u u = 1 -> QCouplings (proj u) (proj v) tau ->
-  \tr (tau *m Pasym d) = (dirac_idx (cdot u v))%:C.
+  \tr (tau *m Pasym d) = (dirac_idx (nsq (cdot u v)))%:C.
 Proof.
 move=> u_unit /(coupling_pure_cost u_unit) ->.
 rewrite /dirac_idx /proj mulmxA -mulmxA !cdot_mx -scalar_mxM mxE eqxx.
@@ -300,7 +298,7 @@ Qed.
 
 Lemma gcost_pure u v G :
   cdot u u = 1 -> transports G (proj u) (proj v) ->
-  gcost Pasym G = dirac_idx (cdot u v).
+  gcost Pasym G = dirac_idx (nsq (cdot u v)).
 Proof.
 move=> u_unit /transports_coupling /(tr_pure_coupling u_unit).
 by rewrite gcostRe => ->.
@@ -379,7 +377,8 @@ Qed.
 (** The index COH assigns when its premises are closed by DIRAC. *)
 Lemma coh_layer_cost :
   complex.Re (\tr (linterp coh_layer *m Pasym d)) =
-  coh_idx w (fun k => dirac_idx (cdot (f k) (g k))) (fun k l => cdot (f k) (g l)).
+  coh_idx w (fun k => dirac_idx (nsq (cdot (f k) (g k))))
+    (fun k l => cdot (f k) (g l) * conjC (cdot (f l) (g k))).
 Proof.
 rewrite cost_layer_overlap coh_layer_mass coh_layer_overlap half_real.
 rewrite Re_scale Re_B Re_sum /coh_idx /=.

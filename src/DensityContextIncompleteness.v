@@ -13,11 +13,11 @@
     [x ↦ e_0, y ↦ e_1] of [ℂ^2], where a ket term is its coefficient
     vector ([ufree]). Then every derivable [s =_ε t] has [⟦s⟧ = ⟦t⟧]
     there ([qeq_free]). The only rule that can break this is DIRAC, from
-    [<a|a> = <b|b> = 1] and [<a|b> = c]. These are derivable, so they hold
-    in every model, in particular in [x, y ↦ e_0] and in
-    [x ↦ e_0, y ↦ i e_0] ([ugen]). Comparing the three models gives
-    [conj a_0 a_1 = conj b_0 b_1 = conj a_0 b_1 = conj a_1 b_0 = 0] for
-    the coefficients, and then [a a^* = b b^*] ([proj_dirac]). *)
+    [<[a], [a]> = <[b], [b]> = 1] and [<[a], [b]> = c]. These are
+    derivable, so they hold in every model, in particular in
+    [x, y ↦ e_0] ([ugen]), where [a] and [b] are multiples of [e_0]; so
+    [c = 1], and [|<a|b>|^2 = 1] in the first model makes
+    [a a^* = b b^*] there ([proj_dirac]). *)
 
 From QOT Require Import Prelude Tensor QuantumStates PSD SymAsym Cost.
 From QOT Require Import QuantumOptimalTransport LayeredGraphs GraphOperations.
@@ -36,7 +36,7 @@ Unset Printing Implicit Defensive.
 
 Local Open Scope ring_scope.
 
-(** ** Three models of [<x|x> = 1, <y|y> = 1] in [ℂ^2] *)
+(** ** Models of [<x|x> = 1, <y|y> = 1] in [ℂ^2] *)
 
 Definition e0 : 'cV[C]_2 := delta_mx (ord0 : 'I_2) ord0.
 Definition e1 : 'cV[C]_2 := delta_mx (ord_max : 'I_2) ord0.
@@ -72,10 +72,6 @@ Lemma cdot_ugen g (a b : kterm xy) :
   conjC (a0 a + g * a1 a) * (a0 b + g * a1 b).
 Proof. by rewrite !kev_ugen cdot2 !mxE /= !mulr1 !mulr0 addr0. Qed.
 
-Lemma cdot_ufree (a b : kterm xy) :
-  cdot (kev ufree a) (kev ufree b) = conjC (a0 a) * a0 b + conjC (a1 a) * a1 b.
-Proof. exact: cdot2. Qed.
-
 Lemma ufree_preserves : preserves (G := ctx_units) (M := dmodel 2) ufree.
 Proof.
 by move=> [] [] c [//= _ ->]; rewrite cdot2 !mxE /= !mulr0 ?addr0 ?add0r mulr1 rmorph1.
@@ -91,98 +87,47 @@ Qed.
 
 Definition ifree := Interpretation ufree_preserves.
 
-Lemma conji_i : conjC ('i : C) * 'i = 1.
-Proof. by rewrite /= -[RHS]/(Complex 1 0); congr Complex; simpc. Qed.
-
 Lemma conj1_1 : conjC (1 : C) * 1 = 1.
 Proof. by rewrite mulr1 rmorph1. Qed.
 
 Definition ione := Interpretation (ugen_preserves conj1_1).
-Definition ii := Interpretation (ugen_preserves conji_i).
 
-(** An inner product that is the same in the three models is the same
-    for the mixed coefficients: [conj a_0 b_1 = conj a_1 b_0 = 0]. *)
-Lemma ip_three (a b : kterm xy) c :
-  dconsequence ctx_units (IpJ a b c) ->
-  conjC (a0 a) * a1 b = 0 /\ conjC (a1 a) * a0 b = 0.
+(** Two units with [|<u|v>|^2 = 1] have the same projector: [v - <u|v> u]
+    has norm [1 - |<u|v>|^2 = 0], so [v = <u|v> u]. *)
+Lemma proj_overlap n (u v : 'cV[C]_n) :
+  cdot u u = 1 -> cdot v v = 1 -> cdot u v * conjC (cdot u v) = 1 ->
+  proj u = proj v.
 Proof.
-move=> H.
-have /= H0 := H 2 ifree; have /= H1 := H 2 ione; have /= Hi := H 2 ii.
-rewrite cdot_ufree in H0; rewrite cdot_ugen in H1; rewrite cdot_ugen in Hi.
-have ci : conjC ('i : C) = - 'i by apply/eqP; rewrite eq_complex /=; simpc.
-rewrite -H0 !rmorphD !rmorphM /= rmorph1 in H1.
-rewrite -H0 !rmorphD !rmorphM /= ci in Hi.
-move: (a0 a) (a1 a) (a0 b) (a1 b) H1 Hi => A0 A1 B0 B1 H1 Hi.
-(* the model [y ↦ e_0] gives [p + q = 0], the model [y ↦ i e_0] gives
-   [i (p - q) = 0] *)
-have E1 : conjC A0 * B1 + conjC A1 * B0 = 0.
-  by rewrite -(subrr (conjC A0 * B0 + conjC A1 * B1)) -{1}H1; ring.
-have Ei : 'i * (conjC A0 * B1 - conjC A1 * B0) = 0.
-  rewrite -(subrr (conjC A0 * B0 + conjC A1 * B1)) -{1}Hi.
-  have ii1 : ('i : C) * 'i = -1 by apply/eqP; rewrite eq_complex /=; simpc.
-  have -> : forall z : C,
-      (conjC A0 + - z * conjC A1) * (B0 + z * B1) - (conjC A0 * B0 + conjC A1 * B1) =
-      z * (conjC A0 * B1 - conjC A1 * B0) - (z * z + 1) * (conjC A1 * B1).
-    by move=> z; ring.
-  by rewrite ii1 addNr mul0r subr0.
-have i0 : ('i : C) != 0 by rewrite eq_complex /= negb_and oner_eq0 orbT.
-move: Ei => /eqP; rewrite mulf_eq0 (negPf i0) /= subr_eq0 => /eqP Epq.
-rewrite Epq in E1 *.
-have E2 : 2%:R * (conjC A1 * B0) = 0 by rewrite mulr2n mulrDl !mul1r.
-by move: E2 => /eqP; rewrite mulf_eq0 pnatr_eq0 /= => /eqP ->.
+move=> Hu Hv Huv; set l := cdot u v in Huv.
+have Hw : cdot (v - l *: u) (v - l *: u) = 0.
+  rewrite -scaleNr cdotDl !cdotDr !cdotZl !cdotZr Hu Hv (cdot_conj u v) -/l rmorphN /=.
+  by transitivity (1 - l * conjC l); [ring | rewrite Huv subrr].
+move/eqP: (cdot_eq0 Hw); rewrite subr_eq0 => /eqP ->.
+by rewrite projZ Huv scale1r.
 Qed.
 
-(** Two units [a, b] of [ℂ^2] with [conj a_0 a_1 = conj b_0 b_1 = 0] and
-    [conj a_0 b_1 = conj a_1 b_0 = 0] have the same projector: from
-    [|a_0|^2 |b_1|^2 = |a_1|^2 |b_0|^2 = 0] follows
-    [|a_0|^2 = |a_0|^2 |b_0|^2 = |b_0|^2], and so [|a_1|^2 = |b_1|^2]. *)
-Lemma coeff_proj (A0 A1 B0 B1 : C) :
-  conjC A0 * A1 = 0 -> conjC B0 * B1 = 0 ->
-  conjC A0 * B1 = 0 -> conjC A1 * B0 = 0 ->
-  conjC A0 * A0 + conjC A1 * A1 = 1 -> conjC B0 * B0 + conjC B1 * B1 = 1 ->
-  [/\ A0 * conjC A0 = B0 * conjC B0, A0 * conjC A1 = B0 * conjC B1,
-      A1 * conjC A0 = B1 * conjC B0 & A1 * conjC A1 = B1 * conjC B1].
-Proof.
-move=> Ha01 Hb01 Hab01 Hab10 Na Nb.
-have Z1 : conjC A0 * A0 * (conjC B1 * B1) = 0.
-  have := congr1 (fun z => z * conjC z) Hab01.
-  by rewrite /= mul0r rmorphM /= conjCK => <-; ring.
-have Z2 : conjC A1 * A1 * (conjC B0 * B0) = 0.
-  have := congr1 (fun z => z * conjC z) Hab10.
-  by rewrite /= mul0r rmorphM /= conjCK => <-; ring.
-have E : conjC A0 * A0 = conjC B0 * B0.
-  transitivity (conjC A0 * A0 * (conjC B0 * B0 + conjC B1 * B1)).
-    by rewrite Nb mulr1.
-  transitivity (conjC B0 * B0 * (conjC A0 * A0 + conjC A1 * A1)); last first.
-    by rewrite Na mulr1.
-  by rewrite mulrDr Z1 mulrDr [_ * (conjC A1 * A1)]mulrC Z2 !addr0 mulrC.
-have E' : conjC A1 * A1 = conjC B1 * B1.
-  by apply: (@addrI _ (conjC A0 * A0)); rewrite Na E Nb.
-have Ha01' : A0 * conjC A1 = 0 by rewrite -[A0]conjCK -rmorphM /= Ha01 rmorph0.
-have Hb01' : B0 * conjC B1 = 0 by rewrite -[B0]conjCK -rmorphM /= Hb01 rmorph0.
-split.
-- by rewrite mulrC E mulrC.
-- by rewrite Ha01' Hb01'.
-- by rewrite mulrC Ha01 mulrC Hb01.
-- by rewrite mulrC E' mulrC.
-Qed.
-
-(** The coefficient matrices of the two kets of a derivable DIRAC agree. *)
-Lemma proj_dirac (a b : kterm xy) c :
-  dconsequence ctx_units (IpJ a a 1) -> dconsequence ctx_units (IpJ b b 1) ->
-  dconsequence ctx_units (IpJ a b c) ->
+(** The two kets of a derivable DIRAC have the same projector in [ufree].
+    In [x, y ↦ e_0] every ket is a multiple of [e_0], so the premises
+    force [c = 1], and then [|<a|b>|^2 = 1] in [ufree]. *)
+Lemma proj_dirac (a b : kterm xy) (c : R) :
+  dconsequence ctx_units (HsJ (sket a) (sket a) 1) ->
+  dconsequence ctx_units (HsJ (sket b) (sket b) 1) ->
+  dconsequence ctx_units (HsJ (sket a) (sket b) c%:C) ->
   proj (kev ufree a) = proj (kev ufree b).
 Proof.
 move=> Ha Hb Hab.
-have [Ha01 _] := ip_three Ha; have [Hb01 _] := ip_three Hb.
-have [Hab01 Hab10] := ip_three Hab.
-have /= Na := Ha 2 ifree; have /= Nb := Hb 2 ifree.
-rewrite cdot_ufree in Na; rewrite cdot_ufree in Nb.
-have [E00 E01 E10 E11] := coeff_proj Ha01 Hb01 Hab01 Hab10 Na Nb.
-have I2 (i : 'I_2) : i = ord0 \/ i = ord_max.
-  by case: i => -[|[|//]] Hi; [left | right]; apply: val_inj.
-apply/matrixP => i j; rewrite /proj !mxE !big_ord1 !mxE.
-by case: (I2 i) => ->; case: (I2 j) => ->.
+have unit (s : kterm xy) n (iota : interpretation ctx_units (dmodel n)) :
+    dconsequence ctx_units (HsJ (sket s) (sket s) 1) ->
+    cdot (kev iota s) (kev iota s) = 1.
+  by move=> H; apply: unit_of_hs; exact: H n iota.
+have Hc : c%:C = 1.
+  have Ua := unit a 2 ione Ha; have Ub := unit b 2 ione Hb.
+  rewrite cdot_ugen in Ua; rewrite cdot_ugen in Ub.
+  have /= <- := Hab 2 ione; rewrite hs_proj cdot_ugen rmorphM /= conjCK.
+  move: (a0 a + 1 * a1 a) (a0 b + 1 * a1 b) Ua Ub => A B Ua Ub.
+  by transitivity ((conjC A * A) * (conjC B * B)); [ring | rewrite Ua Ub mulr1].
+apply: proj_overlap; [exact: unit a 2 ifree Ha | exact: unit b 2 ifree Hb |].
+by rewrite -hs_proj -Hc; exact: Hab 2 ifree.
 Qed.
 
 (** ** The invariant *)
@@ -195,7 +140,7 @@ Proof.
 elim=> [x0 y0 l _ | P psi0 HR Hder IH] //.
 have Hc psi : P psi -> dconsequence ctx_units psi.
   by move=> /Hder; exact: ctx_sound.
-case: HR Hder IH Hc => //=.
+case: HR Hder IH Hc => //=; try by case.
 - (* DIRAC *)
   move=> a b c _ _ Hc; rewrite !sev_ket.
   exact: proj_dirac (Hc _ (Or31 _ _ erefl)) (Hc _ (Or32 _ _ erefl)) (Hc _ (Or33 _ _ erefl)).

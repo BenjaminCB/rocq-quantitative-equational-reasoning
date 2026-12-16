@@ -31,9 +31,6 @@ Proof.
 by rewrite -(inj_eq (@complexI _)) nsqE mulf_eq0 conjC_eq0 orbb.
 Qed.
 
-Lemma nsq0 : nsq 0 = 0.
-Proof. by apply: complexI; rewrite nsqE mul0r. Qed.
-
 Lemma conjC_real (x : R) : conjC (x%:C) = x%:C.
 Proof. exact: conjc_real. Qed.
 
@@ -90,6 +87,12 @@ Proof. by rewrite /cdot mulmx0 mxE. Qed.
 Lemma cdot0l v : cdot 0 v = 0.
 Proof. by rewrite cdot_conj cdot0r conjC0. Qed.
 
+Lemma cdot_ge0 v : 0 <= cdot v v.
+Proof.
+rewrite cdotE sumr_ge0 // => i _.
+by rewrite mulrC -normCK exprn_ge0.
+Qed.
+
 Lemma cdot_eq0 v : cdot v v = 0 -> v = 0.
 Proof.
 rewrite cdotE => /eqP; rewrite psumr_eq0 => [/allP Hv|i _].
@@ -119,5 +122,76 @@ Proof. by rewrite /proj trmxC_scale -scalemxAl -scalemxAr scalerA. Qed.
 
 Lemma proj0 : proj 0 = 0.
 Proof. by rewrite /proj mul0mx. Qed.
+
+(** ** The Hilbert–Schmidt inner product [<A, B> = Tr(A^† B)]
+
+    The lift of [<u|v>] to the outer products [u v^†] (see
+    [HilbertSchmidt.v]). *)
+Definition hs (A B : 'M[C]_d) : C := \tr (A^t* *m B).
+
+Implicit Types (A B : 'M[C]_d).
+
+Lemma hs_conj A B : hs B A = conjC (hs A B).
+Proof. by rewrite /hs trace_conjC trmxC_mul trmxCK. Qed.
+
+Lemma hs_lin A B B' (beta gamma : C) :
+  hs A (beta *: B + gamma *: B') = beta * hs A B + gamma * hs A B'.
+Proof. by rewrite /hs mulmxDr -!scalemxAr mxtraceD !mxtraceZ. Qed.
+
+Lemma hsDr A B B' : hs A (B + B') = hs A B + hs A B'.
+Proof. by rewrite /hs mulmxDr mxtraceD. Qed.
+
+Lemma hsDl A A' B : hs (A + A') B = hs A B + hs A' B.
+Proof. by rewrite /hs trmxC_add mulmxDl mxtraceD. Qed.
+
+Lemma hs0r A : hs A 0 = 0.
+Proof. by rewrite /hs mulmx0 mxtrace0. Qed.
+
+(** [<A, A> = Σ_ij |A_ij|^2]. *)
+Lemma hs_eq0 A : hs A A = 0 -> A = 0.
+Proof.
+have -> : hs A A = \sum_j \sum_i `|A i j| ^+ 2.
+  rewrite /hs /mxtrace; apply: eq_bigr => j _; rewrite mxE.
+  by apply: eq_bigr => i _; rewrite !mxE normCK mulrC.
+have sq_ge0 i j : 0 <= `|A i j| ^+ 2 by exact: exprn_ge0.
+move=> /eqP; rewrite psumr_eq0 => [/allP HA | j _]; last exact: sumr_ge0.
+apply/matrixP => i j; rewrite mxE.
+move: (HA j (mem_index_enum _)) => /implyP /(_ isT) /eqP.
+move=> /eqP; rewrite psumr_eq0 // => /allP /(_ i (mem_index_enum _)) /implyP /(_ isT).
+by rewrite expf_eq0 /= normr_eq0 => /eqP.
+Qed.
+
+(** LIFT: [<u u'^†, v v'^†> = <u|v> conj <u'|v'>]. *)
+Lemma hs_outer u u' v v' :
+  hs (u *m u'^t*) (v *m v'^t*) = cdot u v * conjC (cdot u' v').
+Proof.
+rewrite /hs trmxC_mul trmxCK mulmxA -[u' *m _ *m v]mulmxA cdot_mx.
+rewrite mul_mx_scalar -scalemxAl mxtraceZ -cdot_conj.
+by rewrite mxtrace_mulC trace_mx11.
+Qed.
+
+Lemma hs_proj u v : hs (proj u) (proj v) = cdot u v * conjC (cdot u v).
+Proof. exact: hs_outer. Qed.
+
+(** [<[u], [u]> = <u|u>^2], so [<[u], [u]> = 1] makes [u] a unit, and
+    [<[u], [v]> = |<u|v>|^2], so [<[u], [v]> = 0] makes [u] and [v]
+    orthogonal. *)
+Lemma unit_of_hs u : hs (proj u) (proj u) = 1 -> cdot u u = 1.
+Proof.
+have u_real : conjC (cdot u u) = cdot u u by exact/conj_Creal/ger0_real/cdot_ge0.
+rewrite hs_proj u_real -expr2 => /eqP.
+by rewrite sqrp_eq1 ?cdot_ge0 // => /eqP.
+Qed.
+
+Lemma orth_of_hs u v : hs (proj u) (proj v) = 0 -> cdot u v = 0.
+Proof. by rewrite hs_proj => /eqP; rewrite mulf_eq0 conjC_eq0 orbb => /eqP. Qed.
+
+Lemma orthonormal_of_hs m (F : 'I_m -> 'cV[C]_d) :
+  (forall k l, hs (proj (F k)) (proj (F l)) = (k == l)%:R) ->
+  forall k l, cdot (F k) (F l) = (k == l)%:R.
+Proof.
+move=> H k l; have := H k l.
+by case: eqVneq => [<- | _]; [exact: unit_of_hs | exact: orth_of_hs].
+Qed.
 
 End Vectors.

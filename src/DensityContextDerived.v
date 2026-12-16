@@ -1,8 +1,9 @@
 (** * Derived rules and examples (Section 9.10)
 
-    Derived rules for inner products and ket equations, and the examples
-    of the section: an orthonormal pair of variables, two variables that
-    the context forces to be equal, and two units at an open angle. *)
+    Derived rules for inner products, the Hilbert–Schmidt product and ket
+    equations, and the examples of the section: an orthonormal pair of
+    variables, two variables that the context forces to be equal, and two
+    units at an open angle. *)
 
 From QOT Require Import Prelude Tensor QuantumStates PSD SymAsym Cost.
 From QOT Require Import QuantumOptimalTransport LayeredGraphs GraphOperations.
@@ -40,7 +41,7 @@ Lemma cd_ip_eq a b c c' :
 Proof. by move=> H <-. Qed.
 
 Lemma cd_conj a b c : cderives G (IpJ a b c) -> cderives G (IpJ b a (conjC c)).
-Proof. by move=> H; apply: cd_rule (CR_Conj a b c) _ => _ <-. Qed.
+Proof. by move=> H; apply: cd_rule (CR_Conj sKet a b c) _ => _ <-. Qed.
 
 Lemma cd_noprem (phi : judg X) :
   crule (fun _ => False) phi -> cderives G phi.
@@ -66,31 +67,36 @@ Lemma cd_kcongZ c a a' :
   cderives G (KEqJ a a') -> cderives G (KEqJ (kscale c a) (kscale c a')).
 Proof. by move=> H; apply: cd_rule (CR_KCongZ c a a') _ => _ <-. Qed.
 
-(** A derived ket equation rewrites inside an inner product and a
-    bracket. *)
+(** A derived ket equation rewrites inside an inner product and an
+    outer product. *)
 Lemma cd_ip_keq a b b' c :
   cderives G (KEqJ b b') -> cderives G (IpJ a b c) -> cderives G (IpJ a b' c).
-Proof. by move=> Hb H; apply: cd_rule (CR_IpKeq a b b' c) _ => _ [-> | ->]. Qed.
+Proof. by move=> Hb H; apply: cd_rule (CR_IpKeq sKet a b b' c) _ => _ [-> | ->]. Qed.
+
+Lemma cd_out_keq a a' b b' :
+  cderives G (KEqJ a a') -> cderives G (KEqJ b b') ->
+  cderives G (SEqJ (sout a b) (sout a' b')).
+Proof. by move=> Ha Hb; apply: cd_rule (CR_OutKeq a a' b b') _ => _ [-> | ->]. Qed.
 
 Lemma cd_ket_keq a b :
   cderives G (KEqJ a b) -> cderives G (SEqJ (sket a) (sket b)).
-Proof. by move=> H; apply: cd_rule (CR_KetKeq a b) _ => _ <-. Qed.
+Proof. by move=> H; exact: cd_out_keq. Qed.
 
-(** KET: a vanishing norm gives [[a] = [b]], by KNULL and KET_KEQ. *)
+(** KET: a vanishing norm gives [[a] = [b]], by KNULL and OUT_KEQ. *)
 Lemma cd_ket a b :
   cderives G (IpJ (ksub a b) (ksub a b) 0) -> cderives G (SEqJ (sket a) (sket b)).
-Proof. by move=> H; apply: cd_ket_keq; apply: cd_rule (CR_KNull a b) _ => _ <-. Qed.
+Proof. by move=> H; apply: cd_ket_keq; apply: cd_rule (CR_KNull sKet a b) _ => _ <-. Qed.
 
 Lemma cd_lin a b b' c c' (beta gamma : C) :
   cderives G (IpJ a b c) -> cderives G (IpJ a b' c') ->
   cderives G (IpJ a (kadd (kscale beta b) (kscale gamma b'))
                     (beta * c + gamma * c')).
 Proof.
-by move=> H H'; apply: cd_rule (CR_Lin a b b' c c' beta gamma) _ => _ [-> | ->].
+by move=> H H'; apply: cd_rule (CR_Lin sKet a b b' c c' beta gamma) _ => _ [-> | ->].
 Qed.
 
 Lemma cd_lin0 a : cderives G (IpJ a kzero 0).
-Proof. by apply: cd_rule (CR_Lin0 a) _. Qed.
+Proof. by apply: cd_rule (CR_Lin0 sKet a) _. Qed.
 
 Lemma cd_scale a b c (beta : C) :
   cderives G (IpJ a b c) -> cderives G (IpJ a (kscale beta b) (beta * c)).
@@ -117,6 +123,43 @@ Proof.
 by move=> H H'; apply: cd_ip_eq (cd_add H (cd_scale (-1) H')) _; rewrite mulN1r.
 Qed.
 
+(** The same rules for the Hilbert–Schmidt product, and LIFT. *)
+Lemma cd_hs_eq s t c c' :
+  cderives G (HsJ s t c) -> c = c' -> cderives G (HsJ s t c').
+Proof. by move=> H <-. Qed.
+
+Lemma cd_hconj s t c : cderives G (HsJ s t c) -> cderives G (HsJ t s (conjC c)).
+Proof. by move=> H; apply: cd_rule (CR_Conj sOp s t c) _ => _ <-. Qed.
+
+Lemma cd_hip_seq r s s' c :
+  cderives G (SEqJ s s') -> cderives G (HsJ r s c) -> cderives G (HsJ r s' c).
+Proof. by move=> Hs H; apply: cd_rule (CR_IpKeq sOp r s s' c) _ => _ [-> | ->]. Qed.
+
+Lemma cd_lift a a' b b' c c' :
+  cderives G (IpJ a b c) -> cderives G (IpJ a' b' c') ->
+  cderives G (HsJ (sout a a') (sout b b') (c * conjC c')).
+Proof. by move=> H H'; apply: cd_rule (CR_Lift a a' b b' c c') _ => _ [-> | ->]. Qed.
+
+(** [1 s = s], factor by factor. *)
+Lemma cd_scalec1 s : cderives G (SEqJ (sscalec 1 s) s).
+Proof.
+elim: s => [[a b] | [] args IH].
+  exact: cd_out_keq (cd_noprem (CR_KScale1 a)) (cd_krefl b).
+rewrite /sscalec /= !sapp_add.
+by apply: cd_rule (CR_Cong _ _ _ _) _ => _ [-> | ->]; exact: IH.
+Qed.
+
+Lemma cd_hadd r s s' c c' :
+  cderives G (HsJ r s c) -> cderives G (HsJ r s' c') ->
+  cderives G (HsJ r (sadd s s') (c + c')).
+Proof.
+move=> H H'.
+have Hl : cderives G (HsJ r (sadd (sscalec 1 s) (sscalec 1 s')) (1 * c + 1 * c')).
+  by apply: cd_rule (CR_Lin sOp r s s' c c' 1 1) _ => _ [-> | ->].
+rewrite -[c]mul1r -[c']mul1r; apply: cd_hip_seq Hl.
+by apply: cd_rule (CR_Cong _ _ _ _) _ => _ [-> | ->]; exact: cd_scalec1.
+Qed.
+
 End Derived.
 
 Arguments cd_rule G {P phi}.
@@ -137,11 +180,14 @@ Definition ctx_orth : ctx :=
 
 Example orth_half : cderives ctx_orth (SQEqJ (2^-1)%R (sket x) (sket y)).
 Proof.
-have -> : (2^-1 : R)%R = dirac_idx 0 by rewrite dirac_idxE nsq0 subr0 mulr1.
-apply: (cd_rule ctx_orth (CR_Dirac x y 0)) => _ [-> | -> | ->]; apply: cd_hyp.
-- exact: Or31.
-- exact: Or32.
-- exact: Or33.
+have -> : (2^-1 : R)%R = dirac_idx 0 by rewrite dirac_idxE subr0 mulr1.
+have Hxx : cderives ctx_orth (IpJ x x 1) by apply: cd_hyp; exact: Or31.
+have Hyy : cderives ctx_orth (IpJ y y 1) by apply: cd_hyp; exact: Or32.
+have Hxy : cderives ctx_orth (IpJ x y 0) by apply: cd_hyp; exact: Or33.
+apply: (cd_rule ctx_orth (CR_Dirac x y 0)) => _ [-> | -> | ->].
+- by apply: cd_hs_eq (cd_lift Hxx Hxx) _; rewrite conjC1 mulr1.
+- by apply: cd_hs_eq (cd_lift Hyy Hyy) _; rewrite conjC1 mulr1.
+- by apply: cd_hs_eq (cd_lift Hxy Hxy) _; rewrite mul0r.
 Qed.
 
 (** [<x|x> = 1, <y|y> = 1, <x|y> = 1 ⊢ x ≡ y] and [⊢ [x] = [y]]: the
@@ -159,7 +205,7 @@ have Hx : cderives ctx_same (IpJ (ksub x y) x 0).
 have Hy : cderives ctx_same (IpJ (ksub x y) y 0).
   apply: cd_ip_eq (cd_conj (cd_sub (Hh vy vx) (Hh vy vy))) _.
   by rewrite subrr conjC0.
-apply: (cd_rule ctx_same (CR_KNull x y)) => _ <-.
+apply: (cd_rule ctx_same (CR_KNull sKet x y)) => _ <-.
 by apply: cd_ip_eq (cd_sub Hx Hy) _; rewrite subrr.
 Qed.
 
@@ -191,11 +237,14 @@ pose G' : ctx := @Context dlang xy (fun a b c' =>
 have Hpres : preserves (G := G') (M := dmodel n) iota.
   move=> a b c' [[-> ->] | [-> -> ->]] //=.
   exact: (@interp_preserves _ ctx_units (dmodel n) iota b b 1 (conj erefl erefl)).
-have HD : cderives G' (SQEqJ (dirac_idx c) (sket x) (sket y)).
-  apply: (cd_rule G' (CR_Dirac x y c)) => _ [-> | -> | ->]; apply: cd_hyp.
-  - by left.
-  - by left.
-  - by right.
+have HD : cderives G' (SQEqJ (dirac_idx (nsq c)) (sket x) (sket y)).
+  have Hxx : cderives G' (IpJ x x 1) by apply: cd_hyp; left.
+  have Hyy : cderives G' (IpJ y y 1) by apply: cd_hyp; left.
+  have Hxy : cderives G' (IpJ x y c) by apply: cd_hyp; right.
+  apply: (cd_rule G' (CR_Dirac x y (nsq c))) => _ [-> | -> | ->].
+  - by apply: cd_hs_eq (cd_lift Hxx Hxx) _; rewrite conjC1 mulr1.
+  - by apply: cd_hs_eq (cd_lift Hyy Hyy) _; rewrite conjC1 mulr1.
+  - by apply: cd_hs_eq (cd_lift Hxy Hxy) _; rewrite nsqE.
 have /= HT := ctx_sound HD (Interpretation Hpres).
 apply: le_trans HT _; rewrite lee_fin dirac_idxE.
 rewrite -[X in (_ <= X)%R]mulr1 ler_wpM2l ?invr_ge0 ?ler0n //.

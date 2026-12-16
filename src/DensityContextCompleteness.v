@@ -15,19 +15,17 @@
     [Σ_j v_j u_j] ([kof]). So
 
     - the inner products of ket terms are derivable from [Γ] with the
-      values they take in any model ([gram_ip]), and so are ket equations
-      that hold in a model, by KNULL ([gram_keq]);
-    - an equation of terms that holds in a model is derivable
-      ([gram_seq], by the argument of Lemma 7): both sides are flattened
-      and padded to sums of the same number of brackets, whose ensembles
-      have the same Gram matrix and so are related by a unitary
-      ([gram_dilation]), which is ENS;
+      values they take in any model ([gram_ip]), and LIFT and
+      sesquilinearity give the Hilbert–Schmidt products of terms
+      ([gram_hs]);
+    - so ket equations and equations of terms that hold in a model are
+      derivable by KNULL ([gram_keq], [gram_seq]);
     - a quantitative equation that holds in the spanning model is
       derivable ([gram_T_complete], by the argument of Theorem 5): an
       optimal coupling is a layered graph, every layer is a COH layer in
       the bases of its Schmidt decomposition, whose vectors are values of
-      ket terms, with every edge closed by DIRAC, and MIX puts the layers
-      side by side.
+      ket terms, with the premises of COH and of the DIRAC that closes
+      every edge given by LIFT, and MIX puts the layers side by side.
 
     Only the model [ι] is used, so a judgment that holds in [ι] is
     derivable ([gram_complete_at]), and by soundness the cost in [ι]
@@ -43,7 +41,7 @@ From mathcomp Require Import boolp classical_sets.
 From mathcomp.algebra_tactics Require Import ring lra.
 From Stdlib Require Import Logic.FunctionalExtensionality.
 From Template Require Import Signature QuantitativeTheory.
-From Template Require Import DensityVectors GramDilation DensityGraphs.
+From Template Require Import DensityVectors DensityGraphs.
 From Template Require Import DensityContext DensityContextDerived.
 
 Set Implicit Arguments.
@@ -65,21 +63,10 @@ rewrite /kscale; congr App; apply: functional_extensionality => i.
 by rewrite (ord1 i).
 Qed.
 
-Lemma two_argsE (T : Type) (args : 'I_2 -> T) :
-  two_args (args ord0) (args ord_max) = args.
-Proof.
-apply: functional_extensionality => -[[|[|k]] Hi] //=; rewrite /two_args /=.
-- by congr args; apply: val_inj.
-- by congr args; apply: val_inj.
-Qed.
-
 Lemma kapp_add X (args : 'I_2 -> kterm X) :
   App (sig := ket_sig) ks_add args = kadd (args ord0) (args ord_max).
 Proof. by rewrite /kadd two_argsE. Qed.
 
-Lemma sapp_add X (args : 'I_2 -> sterm X) :
-  App (sig := state_sig) ss_add args = sadd (args ord0) (args ord_max).
-Proof. by rewrite /sadd two_argsE. Qed.
 
 (** ** Contexts that give every inner product *)
 
@@ -121,29 +108,12 @@ Qed.
 Lemma gram_keq n (iota : interpretation gram_ctx (dmodel n)) (a b : kterm X) :
   kev iota a = kev iota b -> cderives gram_ctx (KEqJ a b).
 Proof.
-move=> Hab; apply: (cd_rule gram_ctx (CR_KNull a b)) => _ <-.
+move=> Hab; apply: (cd_rule gram_ctx (CR_KNull sKet a b)) => _ <-.
 apply: cd_ip_eq (gram_ip iota _ _) _.
 by rewrite kev_sub Hab subrr cdot0r.
 Qed.
 
-(** Equational logic for equations of terms, and LA. *)
-Lemma cd_seq_refl (s : sterm X) : cderives gram_ctx (SEqJ s s).
-Proof. exact: @cd_noprem gram_ctx _ (CR_Refl s). Qed.
-
-Lemma cd_seq_sym (s t : sterm X) :
-  cderives gram_ctx (SEqJ s t) -> cderives gram_ctx (SEqJ t s).
-Proof. by move=> H; apply: (cd_rule gram_ctx (CR_Sym s t)) => _ <-. Qed.
-
-Lemma cd_seq_trans (s t u : sterm X) :
-  cderives gram_ctx (SEqJ s t) -> cderives gram_ctx (SEqJ t u) ->
-  cderives gram_ctx (SEqJ s u).
-Proof. by move=> H H'; apply: (cd_rule gram_ctx (CR_Trans s t u)) => _ [-> | ->]. Qed.
-
-Lemma cd_seq_cong (s s' t t' : sterm X) :
-  cderives gram_ctx (SEqJ s s') -> cderives gram_ctx (SEqJ t t') ->
-  cderives gram_ctx (SEqJ (sadd s t) (sadd s' t')).
-Proof. by move=> H H'; apply: (cd_rule gram_ctx (CR_Cong s s' t t')) => _ [-> | ->]. Qed.
-
+(** LA. *)
 Lemma cd_la e (s s' t t' : sterm X) :
   cderives gram_ctx (SEqJ s s') -> cderives gram_ctx (SQEqJ e s' t') ->
   cderives gram_ctx (SEqJ t' t) -> cderives gram_ctx (SQEqJ e s t).
@@ -151,150 +121,34 @@ Proof.
 by move=> H1 H2 H3; apply: (cd_rule gram_ctx (CR_LA e s s' t t')) => _ [-> | -> | ->].
 Qed.
 
-(** *** Equations, by the argument of Lemma 7
+(** *** Hilbert–Schmidt products and equations
 
-    A term is derivably equal to the sum of its brackets from left to
-    right ([cd_sflat]), padded with [[0]] ([cd_sbig_pad]). Two such sums
-    of the same length that agree in a model have ensembles with the same
-    Gram matrix, and so are related by ENS. *)
-
-Fixpoint sflat (s : sterm X) : kterm X * seq (kterm X) :=
-  match s with
-  | Var a => (a, [::])
-  | App _ args =>
-      ((sflat (args ord0)).1,
-       (sflat (args ord0)).2 ++ (sflat (args ord_max)).1 :: (sflat (args ord_max)).2)
-  end.
-
-Lemma cd_sbig_cat a l b l' :
-  cderives gram_ctx (SEqJ (sadd (sbig a l) (sbig b l')) (sbig a (l ++ b :: l'))).
+    LIFT and sesquilinearity compute the Hilbert–Schmidt products of
+    terms, and so an equation of terms that holds in a model is
+    derivable by KNULL. *)
+Lemma gram_hs n (iota : interpretation gram_ctx (dmodel n)) (s t : sterm X) :
+  cderives gram_ctx (HsJ s t (hs (sev iota s) (sev iota t))).
 Proof.
-elim: l a => [|c l IHl] a /=; first exact: cd_seq_refl.
-apply: cd_seq_trans (@cd_noprem gram_ctx _ (CR_Assoc _ _ _)) _.
-exact: cd_seq_cong (cd_seq_refl _) (IHl c).
+have Hout a a' : forall t,
+    cderives gram_ctx (HsJ (sout a a') t (hs (sev iota (sout a a')) (sev iota t))).
+  elim=> [[b b'] | [] args IH].
+    apply: cd_hs_eq (cd_lift (gram_ip iota a b) (gram_ip iota a' b')) _.
+    by rewrite !sev_out hs_outer.
+  rewrite sapp_add sev_add hsDr.
+  exact: cd_hadd (IH ord0) (IH ord_max).
+elim: s t => [[a a'] | [] args IH] t; first exact: Hout.
+rewrite sapp_add sev_add.
+apply: cd_hs_eq (cd_hconj (cd_hadd (cd_hconj (IH ord0 t)) (cd_hconj (IH ord_max t)))) _.
+by rewrite rmorphD /= !conjCK hsDl.
 Qed.
 
-Lemma cd_sflat s : cderives gram_ctx (SEqJ s (sbig (sflat s).1 (sflat s).2)).
-Proof.
-elim: s => [a | [] args IH]; first exact: cd_seq_refl.
-rewrite [sflat _]/= sapp_add.
-exact: cd_seq_trans (cd_seq_cong (IH ord0) (IH ord_max)) (cd_sbig_cat _ _ _ _).
-Qed.
-
-Lemma cd_sbig_rcons0 a l :
-  cderives gram_ctx (SEqJ (sbig a (rcons l kzero)) (sbig a l)).
-Proof.
-elim: l a => [|b l IHl] a /=; first exact: @cd_noprem gram_ctx _ (CR_Zero _).
-exact: cd_seq_cong (cd_seq_refl _) (IHl b).
-Qed.
-
-Lemma cd_sbig_pad a l k :
-  cderives gram_ctx (SEqJ (sbig a (l ++ nseq k kzero)) (sbig a l)).
-Proof.
-elim: k => [|k IHk]; first by rewrite cats0; exact: cd_seq_refl.
-rewrite -addn1 nseqD catA cats1.
-exact: cd_seq_trans (cd_sbig_rcons0 _ _) IHk.
-Qed.
-
-(** The family of the first [N] brackets of a list, padded with [[0]]. *)
-Definition kfam (l : seq (kterm X)) (N : nat) (k : 'I_N) : kterm X :=
-  nth kzero l k.
-
-Arguments kfam : clear implicits.
-
-Lemma map_kfam l N :
-  (size l <= N)%N ->
-  [seq kfam l N k | k <- enum 'I_N] = l ++ nseq (N - size l) kzero.
-Proof.
-move=> le_lN; apply: (@eq_from_nth _ kzero).
-  by rewrite size_map size_enum_ord size_cat size_nseq subnKC.
-move=> i; rewrite size_map size_enum_ord => lt_iN.
-rewrite (nth_map (Ordinal lt_iN)) ?size_enum_ord // /kfam nth_enum_ord //.
-rewrite nth_cat nth_nseq; case: ltnP => // le_li.
-by rewrite nth_default //; case: ifP.
-Qed.
-
-Lemma cd_ssum_kfam s N :
-  let l := (sflat s).1 :: (sflat s).2 in
-  (size l <= N)%N -> cderives gram_ctx (SEqJ s (ssum (kfam l N))).
-Proof.
-move=> l le_lN; rewrite /ssum map_kfam //=.
-exact: cd_seq_trans (cd_sflat s) (cd_seq_sym (cd_sbig_pad _ _ _)).
-Qed.
-
-Section Ensembles.
-
-Variables (n : nat) (iota : interpretation gram_ctx (dmodel n)).
-
-(** The ensemble of a family of ket terms in the model. *)
-Definition kens N (a : 'I_N -> kterm X) : 'M[C]_(N, n) :=
-  ensv (fun k => kev iota (a k)).
-
-Lemma sev_ssum_mx N (a : 'I_N -> kterm X) :
-  sev iota (ssum a) = ((kens a)^t* *m kens a)^T.
-Proof. by rewrite sev_sum sum_proj_ens. Qed.
-
-Lemma kens_klin N (U : 'M[C]_N) (a : 'I_N -> kterm X) :
-  kens (fun l => klin (U l) a) = U *m kens a.
-Proof.
-rewrite /kens -ensv_lin; congr ensv.
-by apply: functional_extensionality => l; rewrite kev_lin.
-Qed.
-
-Lemma kens_kfam_pad l N M :
-  (size l <= N)%N -> kens (kfam l (N + M)) = col_mx (kens (kfam l N)) 0.
-Proof.
-move=> le_lN; apply/matrixP => k j; rewrite /kens /ensv !mxE.
-case: (split_ordP k) => k' ->; rewrite ?col_mxEu ?col_mxEd !mxE //.
-rewrite /kfam /= nth_default ?kev_zero ?mxE //.
-by rewrite (leq_trans le_lN) // leq_addr.
-Qed.
-
-(** A sum of brackets may be rewritten bracket by bracket. *)
-Lemma cd_ssum_eq N (f g : 'I_N -> kterm X) :
-  (forall k, kev iota (f k) = kev iota (g k)) ->
-  cderives gram_ctx (SEqJ (ssum f) (ssum g)).
-Proof.
-move=> eq_fg; rewrite /ssum; case: (enum 'I_N) => [|i r] /=.
-  exact: cd_seq_refl.
-elim: r i => [|j r IHr] i /=; first exact: cd_ket_keq (gram_keq (eq_fg i)).
-exact: cd_seq_cong (cd_ket_keq (gram_keq (eq_fg i))) (IHr j).
-Qed.
-
-(** ENS in matrix form. *)
-Lemma cd_ens_mx N (U : 'M[C]_N) (a b : 'I_N -> kterm X) :
-  U \is unitarymx -> kens b = U *m kens a ->
-  cderives gram_ctx (SEqJ (ssum a) (ssum b)).
-Proof.
-move=> HU Hb; apply: cd_seq_trans (@cd_noprem gram_ctx _ (CR_Ens a HU)) _.
-apply: cd_ssum_eq => l; apply/colP => j.
-by have /matrixP /(_ l j) := Hb; rewrite -kens_klin /kens /ensv !mxE => ->.
-Qed.
-
-Theorem gram_seq (s t : sterm X) :
+Lemma gram_seq n (iota : interpretation gram_ctx (dmodel n)) (s t : sterm X) :
   sev iota s = sev iota t -> cderives gram_ctx (SEqJ s t).
 Proof.
-move=> eq_st.
-pose ls := (sflat s).1 :: (sflat s).2; pose lt := (sflat t).1 :: (sflat t).2.
-pose N := (size ls + size lt)%N.
-have le_s : (size ls <= N)%N by exact: leq_addr.
-have le_t : (size lt <= N)%N by exact: leq_addl.
-have Hs : cderives gram_ctx (SEqJ s (ssum (kfam ls (N + N)))).
-  by apply: cd_ssum_kfam; exact: leq_trans le_s (leq_addr _ _).
-have Ht : cderives gram_ctx (SEqJ t (ssum (kfam lt (N + N)))).
-  by apply: cd_ssum_kfam; exact: leq_trans le_t (leq_addr _ _).
-have H : sev iota (ssum (kfam ls (N + N))) = sev iota (ssum (kfam lt (N + N))).
-  by rewrite -(ctx_sound_eq Hs iota) -(ctx_sound_eq Ht iota).
-apply: cd_seq_trans Hs (cd_seq_trans _ (cd_seq_sym Ht)).
-have pad_s := @kens_kfam_pad ls N N le_s.
-have pad_t := @kens_kfam_pad lt N N le_t.
-move: H; rewrite !sev_ssum_mx pad_s pad_t => /trmx_inj.
-rewrite !tr_col_mx !map_row_mx !mul_row_col !trmx0 !map_mx0 !mul0mx !addr0.
-case/gram_dilation=> U U_unitary HU.
-by apply: (cd_ens_mx U_unitary); rewrite pad_s pad_t.
+move=> Hst; apply: (cd_rule gram_ctx (CR_KNull sOp s t)) => _ <-.
+apply: cd_hs_eq (gram_hs iota _ _) _.
+by rewrite /= sev_sub Hst subrr hs0r.
 Qed.
-
-End Ensembles.
 
 (** *** The spanning model *)
 
@@ -429,21 +283,27 @@ have Hsev (h : 'I_n -> 'cV[C]_r) :
   by rewrite sev_sum; apply: eq_bigr => k _; rewrite kev_scale kev_kof.
 exists (ssum (fun k => kscale (amp (w k)) (kof (F k)))),
        (ssum (fun k => kscale (amp (w k)) (kof (G k)))),
-       (coh_idx w (fun k => dirac_idx (cdot (F k) (G k)))
-                (fun k l => cdot (F k) (G l))), mu.
+       (coh_idx w (fun k => dirac_idx (nsq (cdot (F k) (G k))))
+                (fun k l => cdot (F k) (G l) * conjC (cdot (F l) (G k)))), mu.
 split=> //.
-- apply: (cd_rule gram_ctx (CR_Coh (fun k => kof (F k)) (fun k => kof (G k))
-            (fun k => dirac_idx (cdot (F k) (G k))) (fun k l => cdot (F k) (G l))
-            w_ge0 w_sum)).
+- have Hd (h : 'I_n -> 'cV[C]_r) (h_orth : forall k l, cdot (h k) (h l) = (k == l)%:R) k l :
+      cderives gram_ctx (HsJ (sket (kof (h k))) (sket (kof (h l))) (k == l)%:R).
+    apply: cd_hs_eq (cd_lift (kof_ip (h k) (h l)) (kof_ip (h k) (h l))) _.
+    by rewrite h_orth conjC_nat; case: (k == l); rewrite ?mulr1 ?mulr0.
+  apply: (cd_rule gram_ctx (CR_Coh (fun k => kof (F k)) (fun k => kof (G k))
+            (fun k => dirac_idx (nsq (cdot (F k) (G k))))
+            (fun k l => cdot (F k) (G l) * conjC (cdot (F l) (G k))) w_ge0 w_sum)).
   move=> _ [[k ->] | [k [l ->]] | [k [l ->]] | [k [l [_ ->]]]].
-  + apply: (cd_rule gram_ctx (CR_Dirac (kof (F k)) (kof (G k)) (cdot (F k) (G k)))).
+  + apply: (cd_rule gram_ctx
+              (CR_Dirac (kof (F k)) (kof (G k)) (nsq (cdot (F k) (G k))))).
     move=> _ [-> | -> | ->].
-    * by apply: cd_ip_eq (kof_ip _ _) _; rewrite F_orth eqxx.
-    * by apply: cd_ip_eq (kof_ip _ _) _; rewrite G_orth eqxx.
-    * exact: kof_ip.
-  + by apply: cd_ip_eq (kof_ip _ _) _; rewrite F_orth.
-  + by apply: cd_ip_eq (kof_ip _ _) _; rewrite G_orth.
-  + exact: kof_ip.
+    * by apply: cd_hs_eq (Hd F F_orth k k) _; rewrite eqxx.
+    * by apply: cd_hs_eq (Hd G G_orth k k) _; rewrite eqxx.
+    * apply: cd_hs_eq (cd_lift (kof_ip (F k) (G k)) (kof_ip (F k) (G k))) _.
+      by rewrite nsqE.
+  + exact: Hd.
+  + exact: Hd.
+  + exact: cd_lift (kof_ip (F k) (G l)) (kof_ip (F l) (G k)).
 - rewrite LE' trmxC_scale -scalemxAl -scalemxAr scalerA csq.
   by rewrite Hsev coh_layer_margL.
 - rewrite LE' trmxC_scale -scalemxAl -scalemxAr scalerA csq' linearZ /=.
@@ -522,9 +382,10 @@ Qed.
 Theorem gram_complete_at (phi : judg X) :
   dsat gvec phi -> cderives gram_ctx phi.
 Proof.
-case: phi => [a b | a b c | s t | e s t] /=.
+case: phi => [a b | a b c | s t c | s t | e s t] /=.
 - exact: (gram_keq (iota := gmodel)).
 - by move=> <-; exact: (gram_ip gmodel).
+- by move=> <-; exact: (gram_hs gmodel).
 - exact: (gram_seq (iota := gmodel)).
 - exact: gram_T_complete.
 Qed.
