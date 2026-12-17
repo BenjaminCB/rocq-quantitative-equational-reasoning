@@ -244,56 +244,56 @@ Section Sorts.
 
 Variable X : Type.
 
-Definition gzero k : tm k X :=
+Definition tzero k : tm k X :=
   match k as k0 return tm k0 X with sKet => kzero | sOp => szero end.
 
-Definition gadd k : tm k X -> tm k X -> tm k X :=
+Definition tadd k : tm k X -> tm k X -> tm k X :=
   match k as k0 return tm k0 X -> tm k0 X -> tm k0 X with
   | sKet => @kadd X
   | sOp => @sadd X
   end.
 
-Definition gscale k (c : C) : tm k X -> tm k X :=
+Definition tscale k (c : C) : tm k X -> tm k X :=
   match k as k0 return tm k0 X -> tm k0 X with
   | sKet => kscale c
   | sOp => sscalec c
   end.
 
-Definition gsub k (a b : tm k X) : tm k X := gadd a (gscale (-1) b).
+Definition tsub k (a b : tm k X) : tm k X := tadd a (tscale (-1) b).
 
 End Sorts.
 
-Arguments gzero {X}.
-Arguments gadd {X k}.
-Arguments gscale {X k}.
-Arguments gsub {X k}.
+Arguments tzero {X}.
+Arguments tadd {X k}.
+Arguments tscale {X k}.
+Arguments tsub {X k}.
 
-Definition gsubst X Y (theta : X -> kterm Y) k : tm k X -> tm k Y :=
+Definition tsubst X Y (theta : X -> kterm Y) k : tm k X -> tm k Y :=
   match k as k0 return tm k0 X -> tm k0 Y with
   | sKet => subst_term theta
   | sOp => ssubst theta
   end.
 
-Arguments gsubst {X Y} theta {k}.
+Arguments tsubst {X Y} theta {k}.
 
 Section SortSubst.
 
 Variables (X Y : Type) (theta : X -> kterm Y) (k : sort).
 
-Lemma gsubst_zero : gsubst theta (gzero k) = gzero k.
+Lemma tsubst_zero : tsubst theta (tzero k) = tzero k.
 Proof. by case: k; [exact: ksubst_zero | exact: ssubst_zero]. Qed.
 
-Lemma gsubst_add (a b : tm k X) :
-  gsubst theta (gadd a b) = gadd (gsubst theta a) (gsubst theta b).
+Lemma tsubst_add (a b : tm k X) :
+  tsubst theta (tadd a b) = tadd (tsubst theta a) (tsubst theta b).
 Proof. by case: k a b; [exact: ksubst_add | exact: ssubst_add]. Qed.
 
-Lemma gsubst_scale c (a : tm k X) :
-  gsubst theta (gscale c a) = gscale c (gsubst theta a).
+Lemma tsubst_scale c (a : tm k X) :
+  tsubst theta (tscale c a) = tscale c (tsubst theta a).
 Proof. by case: k a; [exact: ksubst_scale | exact: ssubst_scalec]. Qed.
 
-Lemma gsubst_sub (a b : tm k X) :
-  gsubst theta (gsub a b) = gsub (gsubst theta a) (gsubst theta b).
-Proof. by rewrite /gsub gsubst_add gsubst_scale. Qed.
+Lemma tsubst_sub (a b : tm k X) :
+  tsubst theta (tsub a b) = tsub (tsubst theta a) (tsubst theta b).
+Proof. by rewrite /tsub tsubst_add tsubst_scale. Qed.
 
 End SortSubst.
 
@@ -316,17 +316,17 @@ Notation HsJ := (@IpJ _ sOp).
 
 Definition jsubst (X Y : Type) (theta : X -> kterm Y) (phi : judg X) : judg Y :=
   match phi with
-  | @EqJ _ k a b => EqJ (gsubst theta a) (gsubst theta b)
-  | @IpJ _ k a b c => IpJ (gsubst theta a) (gsubst theta b) c
+  | @EqJ _ k a b => EqJ (tsubst theta a) (tsubst theta b)
+  | @IpJ _ k a b c => IpJ (tsubst theta a) (tsubst theta b) c
   | SQEqJ e s t => SQEqJ e (ssubst theta s) (ssubst theta t)
   end.
 
 Lemma jsubst_eqJ X Y (theta : X -> kterm Y) k (a b : tm k X) :
-  jsubst theta (EqJ a b) = EqJ (gsubst theta a) (gsubst theta b).
+  jsubst theta (EqJ a b) = EqJ (tsubst theta a) (tsubst theta b).
 Proof. by []. Qed.
 
 Lemma jsubst_ipJ X Y (theta : X -> kterm Y) k (a b : tm k X) c :
-  jsubst theta (IpJ a b c) = IpJ (gsubst theta a) (gsubst theta b) c.
+  jsubst theta (IpJ a b c) = IpJ (tsubst theta a) (tsubst theta b) c.
 Proof. by []. Qed.
 
 Lemma jsubst_keq X Y (theta : X -> kterm Y) a b :
@@ -498,17 +498,17 @@ Definition gip k : HilbertSchmidt.inner_product (val k) :=
   | sOp => @hsl_ip n
   end.
 
-Lemma gev_zero rho k : gev rho (gzero k) = 0.
+Lemma gev_zero rho k : gev rho (tzero k) = 0.
 Proof. by case: k; [exact: kev_zero | exact: sev_zero]. Qed.
 
-Lemma gev_add rho k (a b : tm k X) : gev rho (gadd a b) = gev rho a + gev rho b.
+Lemma gev_add rho k (a b : tm k X) : gev rho (tadd a b) = gev rho a + gev rho b.
 Proof. by case: k a b. Qed.
 
-Lemma gev_scale rho k c (a : tm k X) : gev rho (gscale c a) = c *: gev rho a.
+Lemma gev_scale rho k c (a : tm k X) : gev rho (tscale c a) = c *: gev rho a.
 Proof. by case: k a => a; [exact: kev_scale | exact: sev_scalec]. Qed.
 
-Lemma gev_sub rho k (a b : tm k X) : gev rho (gsub a b) = gev rho a - gev rho b.
-Proof. by rewrite /gsub gev_add gev_scale scaleN1r. Qed.
+Lemma gev_sub rho k (a b : tm k X) : gev rho (tsub a b) = gev rho a - gev rho b.
+Proof. by rewrite /tsub gev_add gev_scale scaleN1r. Qed.
 
 (** The judgments under an assignment. A quantitative equation asks for
     [T(⟦s⟧, ⟦t⟧) <= ε], which fails when [⟦s⟧] or [⟦t⟧] is not a
@@ -616,13 +616,13 @@ Inductive crule (X : Type) : (judg X -> Prop) -> judg X -> Prop :=
       (KEqJ (kadd a b) (kadd a' b'))
 | CR_KCongZ c a a' : crule (eq (KEqJ a a')) (KEqJ (kscale c a) (kscale c a'))
 (* a term of norm zero is zero, so the context can force an equation *)
-| CR_KNull k (a b : tm k X) : crule (eq (IpJ (gsub a b) (gsub a b) 0)) (EqJ a b)
+| CR_KNull k (a b : tm k X) : crule (eq (IpJ (tsub a b) (tsub a b) 0)) (EqJ a b)
 (* inner products, of either sort *)
 | CR_Conj k (a b : tm k X) c : crule (eq (IpJ a b c)) (IpJ b a (conjC c))
 | CR_Lin k (a b b' : tm k X) c c' (beta gamma : C) :
     crule (fun psi => psi = IpJ a b c \/ psi = IpJ a b' c')
-      (IpJ a (gadd (gscale beta b) (gscale gamma b')) (beta * c + gamma * c'))
-| CR_Lin0 k (a : tm k X) : crule (fun _ => False) (IpJ a (gzero k) 0)
+      (IpJ a (tadd (tscale beta b) (tscale gamma b')) (beta * c + gamma * c'))
+| CR_Lin0 k (a : tm k X) : crule (fun _ => False) (IpJ a (tzero k) 0)
 | CR_IpKeq k (a b b' : tm k X) c :
     crule (fun psi => psi = EqJ b b' \/ psi = IpJ a b c) (IpJ a b' c)
 (* the lifted inner product of outer products *)
@@ -717,22 +717,22 @@ case=> {P phi}; rewrite ?jsubst_keq ?jsubst_ip ?jsubst_eq ?jsubst_qeq.
 - move=> c a a'; eexists; first exact: CR_KCongZ.
   by move=> _ <-; exists (KEqJ a a').
 - move=> k a b; eexists.
-    by rewrite jsubst_eqJ; exact: (CR_KNull k (gsubst theta a) (gsubst theta b)).
-  by move=> _ <-; exists (IpJ (gsub a b) (gsub a b) 0) => //; rewrite jsubst_ipJ gsubst_sub.
+    by rewrite jsubst_eqJ; exact: (CR_KNull k (tsubst theta a) (tsubst theta b)).
+  by move=> _ <-; exists (IpJ (tsub a b) (tsub a b) 0) => //; rewrite jsubst_ipJ tsubst_sub.
 - move=> k a b c; eexists; first by rewrite jsubst_ipJ; exact: CR_Conj.
   by move=> _ <-; exists (IpJ a b c); last rewrite jsubst_ipJ.
 - move=> k a b b' c c' beta gamma.
-  exists (fun psi => psi = IpJ (gsubst theta a) (gsubst theta b) c \/
-                     psi = IpJ (gsubst theta a) (gsubst theta b') c').
-    by rewrite jsubst_ipJ gsubst_add !gsubst_scale; exact: CR_Lin.
+  exists (fun psi => psi = IpJ (tsubst theta a) (tsubst theta b) c \/
+                     psi = IpJ (tsubst theta a) (tsubst theta b') c').
+    by rewrite jsubst_ipJ tsubst_add !tsubst_scale; exact: CR_Lin.
   move=> _ [-> | ->]; [exists (IpJ a b c); first by left | exists (IpJ a b' c'); first by right].
   + by rewrite jsubst_ipJ.
   + by rewrite jsubst_ipJ.
 - move=> k a; exists (fun _ => False) => //.
-  by rewrite jsubst_ipJ gsubst_zero; exact: CR_Lin0.
+  by rewrite jsubst_ipJ tsubst_zero; exact: CR_Lin0.
 - move=> k a b b' c.
-  exists (fun psi => psi = EqJ (gsubst theta b) (gsubst theta b') \/
-                     psi = IpJ (gsubst theta a) (gsubst theta b) c).
+  exists (fun psi => psi = EqJ (tsubst theta b) (tsubst theta b') \/
+                     psi = IpJ (tsubst theta a) (tsubst theta b) c).
     by rewrite jsubst_ipJ; exact: CR_IpKeq.
   move=> _ [-> | ->]; [exists (EqJ b b'); first by left | exists (IpJ a b c); first by right].
   + by rewrite jsubst_eqJ.
