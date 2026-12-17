@@ -82,10 +82,10 @@ Definition gram_ctx : ctx := @Context dlang 'I_m (fun x y c => c = Gm x y).
 Local Notation X := 'I_m.
 
 Lemma gram_ip n (iota : interpretation gram_ctx (dmodel n)) (a b : kterm X) :
-  cderives gram_ctx (IpJ a b (cdot (kev iota a) (kev iota b))).
+  cderives gram_ctx (KIpJ a b (cdot (kev iota a) (kev iota b))).
 Proof.
 have Hvar x : forall b,
-    cderives gram_ctx (IpJ (kvar x) b (cdot (iota x) (kev iota b))).
+    cderives gram_ctx (KIpJ (kvar x) b (cdot (iota x) (kev iota b))).
   elim=> [y | [|c|] args IH].
   - apply: cd_hyp => /=.
     exact: (@interp_preserves _ gram_ctx (dmodel n) iota x y (Gm x y) erefl).
@@ -127,19 +127,19 @@ Qed.
     terms, and so an equation of terms that holds in a model is
     derivable by KNULL. *)
 Lemma gram_hs n (iota : interpretation gram_ctx (dmodel n)) (s t : sterm X) :
-  cderives gram_ctx (HsJ s t (hs (sev iota s) (sev iota t))).
+  cderives gram_ctx (HsJ s t (hsl (sev iota s) (sev iota t))).
 Proof.
 have Hout a a' : forall t,
-    cderives gram_ctx (HsJ (sout a a') t (hs (sev iota (sout a a')) (sev iota t))).
+    cderives gram_ctx (HsJ (sout a a') t (hsl (sev iota (sout a a')) (sev iota t))).
   elim=> [[b b'] | [] args IH].
     apply: cd_hs_eq (cd_lift (gram_ip iota a b) (gram_ip iota a' b')) _.
-    by rewrite !sev_out hs_outer.
-  rewrite sapp_add sev_add hsDr.
+    by rewrite !sev_out hsl_outer.
+  rewrite sapp_add sev_add hslDr.
   exact: cd_hadd (IH ord0) (IH ord_max).
 elim: s t => [[a a'] | [] args IH] t; first exact: Hout.
 rewrite sapp_add sev_add.
 apply: cd_hs_eq (cd_hconj (cd_hadd (cd_hconj (IH ord0 t)) (cd_hconj (IH ord_max t)))) _.
-by rewrite rmorphD /= !conjCK hsDl.
+by rewrite rmorphD /= !conjCK hslDl.
 Qed.
 
 Lemma gram_seq n (iota : interpretation gram_ctx (dmodel n)) (s t : sterm X) :
@@ -147,7 +147,7 @@ Lemma gram_seq n (iota : interpretation gram_ctx (dmodel n)) (s t : sterm X) :
 Proof.
 move=> Hst; apply: (cd_rule gram_ctx (CR_KNull sOp s t)) => _ <-.
 apply: cd_hs_eq (gram_hs iota _ _) _.
-by rewrite /= sev_sub Hst subrr hs0r.
+by rewrite /= sev_sub Hst subrr hsl0r.
 Qed.
 
 (** *** The spanning model *)
@@ -223,7 +223,7 @@ have [-> | ij] := eqVneq i j; last by rewrite mulr0n mulr0.
 by rewrite mulr1n mulr1 divff // gsq_neq0.
 Qed.
 
-Lemma gu_orth i j : cderives gram_ctx (IpJ (gu i) (gu j) (i == j)%:R).
+Lemma gu_orth i j : cderives gram_ctx (KIpJ (gu i) (gu j) (i == j)%:R).
 Proof.
 apply: cd_ip_eq (gram_ip gmodel (gu i) (gu j)) _.
 by rewrite /= !gu_val cdot_delta.
@@ -241,7 +241,7 @@ rewrite kev_lin; apply/colP => i; rewrite summxE (bigD1 i) //= big1 ?addr0 => [|
 by rewrite gu_val !mxE (negbTE (_ : i != j)) ?mulr0 // eq_sym.
 Qed.
 
-Lemma kof_ip u v : cderives gram_ctx (IpJ (kof u) (kof v) (cdot u v)).
+Lemma kof_ip u v : cderives gram_ctx (KIpJ (kof u) (kof v) (cdot u v)).
 Proof. by apply: cd_ip_eq (gram_ip gmodel _ _) _; rewrite /= !kev_kof. Qed.
 
 (** One layer: in the bases of its Schmidt decomposition it is a COH
@@ -382,11 +382,11 @@ Qed.
 Theorem gram_complete_at (phi : judg X) :
   dsat gvec phi -> cderives gram_ctx phi.
 Proof.
-case: phi => [a b | a b c | s t c | s t | e s t] /=.
+case: phi => [[] a b | [] a b c | e s t] /=.
 - exact: (gram_keq (iota := gmodel)).
+- exact: (gram_seq (iota := gmodel)).
 - by move=> <-; exact: (gram_ip gmodel).
 - by move=> <-; exact: (gram_hs gmodel).
-- exact: (gram_seq (iota := gmodel)).
 - exact: gram_T_complete.
 Qed.
 

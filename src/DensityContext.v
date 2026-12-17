@@ -16,9 +16,11 @@
       [⟦a⟧ = V_ι a] and [⟦Σ_k a_k b_k^†⟧ = Σ_k ⟦a_k⟧ ⟦b_k⟧^*]. [Γ ⊨ φ]
       when [φ] holds in every model of [Γ] in every dimension
       ([dconsequence]).
-    - Besides [<a|b> = c], [s = t] and [s =_ε t] there are the judgment
-      [a ≡ b] between ket terms and the Hilbert–Schmidt inner product
-      [<s, t> = c] between terms, the lift of [<a|b>] to outer products.
+    - There are three judgments: an equation [EqJ] and an inner product
+      [IpJ] of each sort, and the quantitative equation [s =_ε t]. On
+      kets they are [a ≡ b] and [<a|b> = c]; on terms they are [s = t]
+      and the Hilbert–Schmidt inner product [<s, t> = c], which is
+      interpreted by the lift of [<a|b>] ([HilbertSchmidt.v]).
       The axioms (43) of a vector space are rules that derive [a ≡ b],
       and IP_KEQ and OUT_KEQ use it, so ket terms are read modulo (43)
       inside the theory. The rules for inner products (CONJ, LIN, LIN_0,
@@ -228,10 +230,11 @@ End Subst.
 (** ** Two sorts with an inner product
 
     Ket terms carry the inner product [<a|b>] of [ℂ^n], and terms carry
-    its lift, the Hilbert–Schmidt inner product [<s, t> = Tr(s^† t)] (see
-    [HilbertSchmidt.v]), which on outer products is
-    [<a a'^†, b b'^†> = <a|b> conj <a'|b'>]. The rules for inner products
-    are stated once for both sorts. *)
+    its lift [hsl] to finite-rank maps (see [HilbertSchmidt.v]), which is
+    the Hilbert–Schmidt inner product [<s, t> = Tr(s^† t)] ([hsl_hs]) and
+    on outer products is [<a a'^†, b b'^†> = <a|b> conj <a'|b'>]. The
+    judgments and the rules for equations and inner products are stated
+    once for both sorts. *)
 Inductive sort := sKet | sOp.
 
 Definition tm (k : sort) (X : Type) : Type :=
@@ -297,51 +300,41 @@ End SortSubst.
 (** ** Judgments (Definition 13) *)
 
 Inductive judg (X : Type) :=
-| KEqJ of kterm X & kterm X             (** [a ≡ b] *)
-| IpJ of kterm X & kterm X & C          (** [<a|b> = c] *)
-| HsJ of sterm X & sterm X & C          (** [<s, t> = c] *)
-| SEqJ of sterm X & sterm X             (** [s = t] *)
-| SQEqJ of R & sterm X & sterm X.       (** [s =_ε t] *)
+| EqJ (k : sort) of tm k X & tm k X       (** [a = b] of sort [k] *)
+| IpJ (k : sort) of tm k X & tm k X & C   (** [<a, b> = c] of sort [k] *)
+| SQEqJ of R & sterm X & sterm X.         (** [s =_ε t] *)
 
-(** The equation and the inner product of each sort. *)
-Definition eqJ X k : tm k X -> tm k X -> judg X :=
-  match k as k0 return tm k0 X -> tm k0 X -> judg X with
-  | sKet => @KEqJ X
-  | sOp => @SEqJ X
-  end.
+Arguments EqJ {X k}.
+Arguments IpJ {X k}.
 
-Definition ipJ X k : tm k X -> tm k X -> C -> judg X :=
-  match k as k0 return tm k0 X -> tm k0 X -> C -> judg X with
-  | sKet => @IpJ X
-  | sOp => @HsJ X
-  end.
-
-Arguments eqJ {X k}.
-Arguments ipJ {X k}.
+(** The judgments of each sort: [a ≡ b] and [<a|b> = c] on kets, [s = t]
+    and the Hilbert–Schmidt product [<s, t> = c] on terms. *)
+Notation KEqJ := (@EqJ _ sKet).
+Notation KIpJ := (@IpJ _ sKet).
+Notation SEqJ := (@EqJ _ sOp).
+Notation HsJ := (@IpJ _ sOp).
 
 Definition jsubst (X Y : Type) (theta : X -> kterm Y) (phi : judg X) : judg Y :=
   match phi with
-  | KEqJ a b => KEqJ (subst_term theta a) (subst_term theta b)
-  | IpJ a b c => IpJ (subst_term theta a) (subst_term theta b) c
-  | HsJ s t c => HsJ (ssubst theta s) (ssubst theta t) c
-  | SEqJ s t => SEqJ (ssubst theta s) (ssubst theta t)
+  | @EqJ _ k a b => EqJ (gsubst theta a) (gsubst theta b)
+  | @IpJ _ k a b c => IpJ (gsubst theta a) (gsubst theta b) c
   | SQEqJ e s t => SQEqJ e (ssubst theta s) (ssubst theta t)
   end.
 
 Lemma jsubst_eqJ X Y (theta : X -> kterm Y) k (a b : tm k X) :
-  jsubst theta (eqJ a b) = eqJ (gsubst theta a) (gsubst theta b).
-Proof. by case: k a b. Qed.
+  jsubst theta (EqJ a b) = EqJ (gsubst theta a) (gsubst theta b).
+Proof. by []. Qed.
 
 Lemma jsubst_ipJ X Y (theta : X -> kterm Y) k (a b : tm k X) c :
-  jsubst theta (ipJ a b c) = ipJ (gsubst theta a) (gsubst theta b) c.
-Proof. by case: k a b. Qed.
+  jsubst theta (IpJ a b c) = IpJ (gsubst theta a) (gsubst theta b) c.
+Proof. by []. Qed.
 
 Lemma jsubst_keq X Y (theta : X -> kterm Y) a b :
   jsubst theta (KEqJ a b) = KEqJ (subst_term theta a) (subst_term theta b).
 Proof. by []. Qed.
 
 Lemma jsubst_ip X Y (theta : X -> kterm Y) a b c :
-  jsubst theta (IpJ a b c) = IpJ (subst_term theta a) (subst_term theta b) c.
+  jsubst theta (KIpJ a b c) = KIpJ (subst_term theta a) (subst_term theta b) c.
 Proof. by []. Qed.
 
 Lemma jsubst_eq X Y (theta : X -> kterm Y) s t :
@@ -368,18 +361,22 @@ by rewrite /subst_comp /= !subst_term_comp.
 Qed.
 
 Lemma jsubst_var X (phi : judg X) : jsubst Var phi = phi.
-Proof. by case: phi => * /=; rewrite ?subst_term_var ?ssubst_var. Qed.
+Proof.
+by case: phi => [[] a b | [] a b c | e s t] /=; rewrite ?subst_term_var ?ssubst_var.
+Qed.
 
 Lemma jsubst_comp X Y Z (theta : Y -> kterm Z) (sigma : X -> kterm Y)
     (phi : judg X) :
   jsubst theta (jsubst sigma phi) =
   jsubst (fun x => subst_term theta (sigma x)) phi.
-Proof. by case: phi => * /=; rewrite ?subst_term_comp ?ssubst_comp. Qed.
+Proof.
+by case: phi => [[] a b | [] a b c | e s t] /=; rewrite ?subst_term_comp ?ssubst_comp.
+Qed.
 
 (** The language: hypotheses are inner products [<a|b> = c]. *)
 Definition dlang : language :=
   @Language C kterm (fun X => @Var ket_sig X) (fun X Y => @subst_term ket_sig X Y)
-    judg jsubst (fun X c a b => IpJ a b c)
+    judg jsubst (fun X c a b => KIpJ a b c)
     (fun X Y theta x => erefl) jsubst_var jsubst_comp
     (fun X Y theta c a b => erefl).
 
@@ -481,19 +478,52 @@ case/andP=> p_ge0 p_le1.
 by rewrite sev_add !sev_scale ?subr_ge0 // rmorphB rmorph1.
 Qed.
 
+(** The values of each sort, and their inner products: [<u|v>] on
+    vectors, and on matrices its lift [hsl] (see [HilbertSchmidt.v]),
+    which is [<A, B> = Tr(A^† B)] ([hsl_hs]). Both are inner products, so
+    the rules for inner products are sound for both sorts at once. *)
+Definition val k : lmodType C :=
+  if k is sKet then GRing.Lmodule.clone C 'cV[C]_n _
+  else GRing.Lmodule.clone C 'M[C]_n _.
+
+Definition gev rho k : tm k X -> val k :=
+  match k as k0 return tm k0 X -> val k0 with
+  | sKet => kev rho
+  | sOp => sev rho
+  end.
+
+Definition gip k : HilbertSchmidt.inner_product (val k) :=
+  match k as k0 return HilbertSchmidt.inner_product (val k0) with
+  | sKet => @cdot_ip n
+  | sOp => @hsl_ip n
+  end.
+
+Lemma gev_zero rho k : gev rho (gzero k) = 0.
+Proof. by case: k; [exact: kev_zero | exact: sev_zero]. Qed.
+
+Lemma gev_add rho k (a b : tm k X) : gev rho (gadd a b) = gev rho a + gev rho b.
+Proof. by case: k a b. Qed.
+
+Lemma gev_scale rho k c (a : tm k X) : gev rho (gscale c a) = c *: gev rho a.
+Proof. by case: k a => a; [exact: kev_scale | exact: sev_scalec]. Qed.
+
+Lemma gev_sub rho k (a b : tm k X) : gev rho (gsub a b) = gev rho a - gev rho b.
+Proof. by rewrite /gsub gev_add gev_scale scaleN1r. Qed.
+
 (** The judgments under an assignment. A quantitative equation asks for
     [T(⟦s⟧, ⟦t⟧) <= ε], which fails when [⟦s⟧] or [⟦t⟧] is not a
     density matrix. *)
 Definition dsat rho (phi : judg X) : Prop :=
   match phi with
-  | KEqJ a b => kev rho a = kev rho b
-  | IpJ a b c => cdot (kev rho a) (kev rho b) = c
-  | HsJ s t c => hs (sev rho s) (sev rho t) = c
-  | SEqJ s t => sev rho s = sev rho t
+  | @EqJ _ k a b => gev rho a = gev rho b
+  | @IpJ _ k a b c => HilbertSchmidt.ip (gip k) (gev rho a) (gev rho b) = c
   | SQEqJ e s t => (T (sev rho s) (sev rho t) <= e%:E)%E
   end.
 
 End Semantics.
+
+Arguments gev {n X} rho {k}.
+Arguments gip {n} k.
 
 Lemma kev_subst n X Y (rho : Y -> 'cV[C]_n) (theta : X -> kterm Y)
     (a : kterm X) :
@@ -511,7 +541,9 @@ Qed.
 Lemma dsat_subst n X Y (rho : Y -> 'cV[C]_n) (theta : X -> kterm Y)
     (phi : judg X) :
   dsat rho (jsubst theta phi) <-> dsat (fun x => kev rho (theta x)) phi.
-Proof. by case: phi => * /=; rewrite ?kev_subst ?sev_subst. Qed.
+Proof.
+by case: phi => [[] a b | [] a b c | e s t] /=; rewrite ?kev_subst ?sev_subst.
+Qed.
 
 (** The model in dimension [n]: ket variables go to [ℂ^n], and a
     hypothesis [<u|v> = c] holds when the inner product of [u] and [v] is
@@ -584,18 +616,18 @@ Inductive crule (X : Type) : (judg X -> Prop) -> judg X -> Prop :=
       (KEqJ (kadd a b) (kadd a' b'))
 | CR_KCongZ c a a' : crule (eq (KEqJ a a')) (KEqJ (kscale c a) (kscale c a'))
 (* a term of norm zero is zero, so the context can force an equation *)
-| CR_KNull k (a b : tm k X) : crule (eq (ipJ (gsub a b) (gsub a b) 0)) (eqJ a b)
+| CR_KNull k (a b : tm k X) : crule (eq (IpJ (gsub a b) (gsub a b) 0)) (EqJ a b)
 (* inner products, of either sort *)
-| CR_Conj k (a b : tm k X) c : crule (eq (ipJ a b c)) (ipJ b a (conjC c))
+| CR_Conj k (a b : tm k X) c : crule (eq (IpJ a b c)) (IpJ b a (conjC c))
 | CR_Lin k (a b b' : tm k X) c c' (beta gamma : C) :
-    crule (fun psi => psi = ipJ a b c \/ psi = ipJ a b' c')
-      (ipJ a (gadd (gscale beta b) (gscale gamma b')) (beta * c + gamma * c'))
-| CR_Lin0 k (a : tm k X) : crule (fun _ => False) (ipJ a (gzero k) 0)
+    crule (fun psi => psi = IpJ a b c \/ psi = IpJ a b' c')
+      (IpJ a (gadd (gscale beta b) (gscale gamma b')) (beta * c + gamma * c'))
+| CR_Lin0 k (a : tm k X) : crule (fun _ => False) (IpJ a (gzero k) 0)
 | CR_IpKeq k (a b b' : tm k X) c :
-    crule (fun psi => psi = eqJ b b' \/ psi = ipJ a b c) (ipJ a b' c)
+    crule (fun psi => psi = EqJ b b' \/ psi = IpJ a b c) (IpJ a b' c)
 (* the lifted inner product of outer products *)
 | CR_Lift a a' b b' c c' :
-    crule (fun psi => psi = IpJ a b c \/ psi = IpJ a' b' c')
+    crule (fun psi => psi = KIpJ a b c \/ psi = KIpJ a' b' c')
       (HsJ (sout a a') (sout b b') (c * conjC c'))
 (* exact rules *)
 | CR_OutKeq a a' b b' :
@@ -686,30 +718,30 @@ case=> {P phi}; rewrite ?jsubst_keq ?jsubst_ip ?jsubst_eq ?jsubst_qeq.
   by move=> _ <-; exists (KEqJ a a').
 - move=> k a b; eexists.
     by rewrite jsubst_eqJ; exact: (CR_KNull k (gsubst theta a) (gsubst theta b)).
-  by move=> _ <-; exists (ipJ (gsub a b) (gsub a b) 0) => //; rewrite jsubst_ipJ gsubst_sub.
+  by move=> _ <-; exists (IpJ (gsub a b) (gsub a b) 0) => //; rewrite jsubst_ipJ gsubst_sub.
 - move=> k a b c; eexists; first by rewrite jsubst_ipJ; exact: CR_Conj.
-  by move=> _ <-; exists (ipJ a b c); last rewrite jsubst_ipJ.
+  by move=> _ <-; exists (IpJ a b c); last rewrite jsubst_ipJ.
 - move=> k a b b' c c' beta gamma.
-  exists (fun psi => psi = ipJ (gsubst theta a) (gsubst theta b) c \/
-                     psi = ipJ (gsubst theta a) (gsubst theta b') c').
+  exists (fun psi => psi = IpJ (gsubst theta a) (gsubst theta b) c \/
+                     psi = IpJ (gsubst theta a) (gsubst theta b') c').
     by rewrite jsubst_ipJ gsubst_add !gsubst_scale; exact: CR_Lin.
-  move=> _ [-> | ->]; [exists (ipJ a b c); first by left | exists (ipJ a b' c'); first by right].
+  move=> _ [-> | ->]; [exists (IpJ a b c); first by left | exists (IpJ a b' c'); first by right].
   + by rewrite jsubst_ipJ.
   + by rewrite jsubst_ipJ.
 - move=> k a; exists (fun _ => False) => //.
   by rewrite jsubst_ipJ gsubst_zero; exact: CR_Lin0.
 - move=> k a b b' c.
-  exists (fun psi => psi = eqJ (gsubst theta b) (gsubst theta b') \/
-                     psi = ipJ (gsubst theta a) (gsubst theta b) c).
+  exists (fun psi => psi = EqJ (gsubst theta b) (gsubst theta b') \/
+                     psi = IpJ (gsubst theta a) (gsubst theta b) c).
     by rewrite jsubst_ipJ; exact: CR_IpKeq.
-  move=> _ [-> | ->]; [exists (eqJ b b'); first by left | exists (ipJ a b c); first by right].
+  move=> _ [-> | ->]; [exists (EqJ b b'); first by left | exists (IpJ a b c); first by right].
   + by rewrite jsubst_eqJ.
   + by rewrite jsubst_ipJ.
 - move=> a a' b b' c c'.
-  exists (fun psi => psi = IpJ (subst_term theta a) (subst_term theta b) c \/
-                     psi = IpJ (subst_term theta a') (subst_term theta b') c').
+  exists (fun psi => psi = KIpJ (subst_term theta a) (subst_term theta b) c \/
+                     psi = KIpJ (subst_term theta a') (subst_term theta b') c').
     exact: CR_Lift.
-  by move=> _ [-> | ->]; [exists (IpJ a b c); first left | exists (IpJ a' b' c'); first right].
+  by move=> _ [-> | ->]; [exists (KIpJ a b c); first left | exists (KIpJ a' b' c'); first right].
 - move=> a a' b b'.
   exists (fun psi => psi = KEqJ (subst_term theta a) (subst_term theta a') \/
                      psi = KEqJ (subst_term theta b) (subst_term theta b')).
@@ -789,7 +821,7 @@ Proof. exact: crule_subst. Qed.
     [Γ ⊢ J] gives [Δ ⊢ Jθ]. With [θ] the identity it is the cut rule. *)
 Theorem ctx_subst (G D : ctx) (theta : cvar G -> kterm (cvar D))
     (phi : judg (cvar G)) :
-  (forall x y c, chyp G x y c -> cderives D (IpJ (theta x) (theta y) c)) ->
+  (forall x y c, chyp G x y c -> cderives D (KIpJ (theta x) (theta y) c)) ->
   cderives G phi -> cderives D (jsubst theta phi).
 Proof. by move=> Htheta; apply: derives_subst crules_closed Htheta. Qed.
 
@@ -845,24 +877,18 @@ case=> {P phi} /=.
 - move=> a a' b b' H; rewrite !kev_add; have /= -> := H _ (or_introl erefl).
   by have /= -> := H _ (or_intror erefl).
 - by move=> c a a' /(_ _ erefl) /=; rewrite !kev_scale => ->.
-- move=> [] a b /(_ _ erefl) /=.
-    rewrite kev_sub => /cdot_eq0 /eqP.
-    by rewrite subr_eq0 => /eqP.
-  rewrite sev_sub => /hs_eq0 /eqP.
+- move=> k a b /(_ _ erefl) /=; rewrite gev_sub => /HilbertSchmidt.ip_eq0 /eqP.
   by rewrite subr_eq0 => /eqP.
-- move=> [] a b c /(_ _ erefl) /= <-; [exact: cdot_conj | exact: hs_conj].
-- move=> [] a b b' c c' beta gamma H.
-    have /= <- := H _ (or_introl erefl); have /= <- := H _ (or_intror erefl).
-    by rewrite kev_add !kev_scale cdot_lin.
+- by move=> k a b c /(_ _ erefl) /= <-; exact: HilbertSchmidt.ip_conj.
+- move=> k a b b' c c' beta gamma H.
   have /= <- := H _ (or_introl erefl); have /= <- := H _ (or_intror erefl).
-  by rewrite sev_add !sev_scalec hs_lin.
-- by move=> [] a _ /=; rewrite ?kev_zero ?cdot0r ?sev_zero ?hs0r.
-- move=> [] a b b' c H; have /= <- := H _ (or_introl erefl).
-    exact: H _ (or_intror erefl).
+  by rewrite gev_add !gev_scale HilbertSchmidt.ip_linear.
+- by move=> k a _ /=; rewrite gev_zero HilbertSchmidt.ip0r.
+- move=> k a b b' c H; have /= <- := H _ (or_introl erefl).
   exact: H _ (or_intror erefl).
 - move=> a a' b b' c c' H.
   have /= <- := H _ (or_introl erefl); have /= <- := H _ (or_intror erefl).
-  by rewrite !sev_out hs_outer.
+  by rewrite !sev_out hsl_outer.
 - move=> a a' b b' H; rewrite !sev_out; have /= -> := H _ (or_introl erefl).
   by have /= -> := H _ (or_intror erefl).
 - by move=> s _; rewrite sev_add sev_zero addr0.
@@ -881,11 +907,11 @@ case=> {P phi} /=.
 - (* DIRAC: the atom of the edge from the vector of [a] to that of [b] *)
   move=> a b c H.
   have Ha : cdot (kev rho a) (kev rho a) = 1.
-    by apply: unit_of_hs; exact: H _ (Or31 _ _ erefl).
+    by apply: unit_of_hsl; exact: H _ (Or31 _ _ erefl).
   have Hb : cdot (kev rho b) (kev rho b) = 1.
-    by apply: unit_of_hs; exact: H _ (Or32 _ _ erefl).
+    by apply: unit_of_hsl; exact: H _ (Or32 _ _ erefl).
   have Hab : nsq (cdot (kev rho a) (kev rho b)) = c.
-    by apply: complexI; rewrite nsqE -hs_proj; exact: H _ (Or33 _ _ erefl).
+    by apply: complexI; rewrite nsqE -hsl_proj; exact: H _ (Or33 _ _ erefl).
   have HG := edge_transports Ha Hb.
   by apply: le_trans (T_le_graph HG) _; rewrite lee_fin (gcost_pure Ha HG) Hab.
 - (* MIX: the layered graphs of the premises side by side *)
@@ -906,10 +932,10 @@ case=> {P phi} /=.
      mirror overlaps are [ω_kl = <f_k f_l^†, g_l g_k^†> = c_kl] *)
   move=> m f g w e c w_ge0 w_sum H.
   have Fo : forall k l, cdot (kev rho (f k)) (kev rho (f l)) = (k == l)%:R.
-    apply: (orthonormal_of_hs (F := fun k => kev rho (f k))) => k l.
+    apply: (orthonormal_of_hsl (F := fun k => kev rho (f k))) => k l.
     by apply: (H (HsJ (sket (f k)) (sket (f l)) _)); apply: Or42; exists k, l.
   have Go : forall k l, cdot (kev rho (g k)) (kev rho (g l)) = (k == l)%:R.
-    apply: (orthonormal_of_hs (F := fun k => kev rho (g k))) => k l.
+    apply: (orthonormal_of_hsl (F := fun k => kev rho (g k))) => k l.
     by apply: (H (HsJ (sket (g k)) (sket (g l)) _)); apply: Or43; exists k, l.
   have He k : dirac_idx (nsq (cdot (kev rho (f k)) (kev rho (g k)))) <= e k.
     have /= /graph_of_T [Gk HGk leGk] :
@@ -920,11 +946,11 @@ case=> {P phi} /=.
             coh_idx w e (fun k l => cdot (kev rho (f k)) (kev rho (g l)) *
                                     conjC (cdot (kev rho (f l)) (kev rho (g k)))).
     apply: eq_coh_idx => k l kl.
-    have <- : hs (kev rho (f k) *m (kev rho (f l))^t*)
+    have <- : hsl (kev rho (f k) *m (kev rho (f l))^t*)
                 (kev rho (g l) *m (kev rho (g k))^t*) = c k l.
       apply: (H (HsJ (sout (f k) (f l)) (sout (g l) (g k)) _)).
       by apply: Or44; exists k, l.
-    by rewrite hs_outer.
+    by rewrite hsl_outer.
   have Htr : transports
       (atom (coh_layer (fun k => kev rho (f k)) (fun k => kev rho (g k)) w))
       (sev rho (ssum (fun k => kscale (amp (w k)) (f k))))
@@ -958,7 +984,7 @@ Theorem ctx_sound (G : ctx) (phi : judg (cvar G)) :
 Proof. exact: derives_consequence crules_sound. Qed.
 
 Corollary ctx_sound_ip (G : ctx) a b c :
-  cderives G (IpJ a b c) ->
+  cderives G (KIpJ a b c) ->
   forall n (iota : interpretation G (dmodel n)),
     cdot (kev iota a) (kev iota b) = c.
 Proof. by move=> /ctx_sound H n iota; exact: H n iota. Qed.

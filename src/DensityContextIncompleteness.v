@@ -119,15 +119,15 @@ move=> Ha Hb Hab.
 have unit (s : kterm xy) n (iota : interpretation ctx_units (dmodel n)) :
     dconsequence ctx_units (HsJ (sket s) (sket s) 1) ->
     cdot (kev iota s) (kev iota s) = 1.
-  by move=> H; apply: unit_of_hs; exact: H n iota.
+  by move=> H; apply: unit_of_hsl; exact: H n iota.
 have Hc : c%:C = 1.
   have Ua := unit a 2 ione Ha; have Ub := unit b 2 ione Hb.
   rewrite cdot_ugen in Ua; rewrite cdot_ugen in Ub.
-  have /= <- := Hab 2 ione; rewrite hs_proj cdot_ugen rmorphM /= conjCK.
+  have /= <- := Hab 2 ione; rewrite hsl_proj cdot_ugen rmorphM /= conjCK.
   move: (a0 a + 1 * a1 a) (a0 b + 1 * a1 b) Ua Ub => A B Ua Ub.
   by transitivity ((conjC A * A) * (conjC B * B)); [ring | rewrite Ua Ub mulr1].
 apply: proj_overlap; [exact: unit a 2 ifree Ha | exact: unit b 2 ifree Hb |].
-by rewrite -hs_proj -Hc; exact: Hab 2 ifree.
+by rewrite -hsl_proj -Hc; exact: Hab 2 ifree.
 Qed.
 
 (** ** The invariant *)
