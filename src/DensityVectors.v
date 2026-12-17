@@ -135,10 +135,6 @@ Implicit Types (A B : 'M[C]_d).
 Lemma hs_conj A B : hs B A = conjC (hs A B).
 Proof. by rewrite /hs trace_conjC trmxC_mul trmxCK. Qed.
 
-Lemma hs_lin A B B' (beta gamma : C) :
-  hs A (beta *: B + gamma *: B') = beta * hs A B + gamma * hs A B'.
-Proof. by rewrite /hs mulmxDr -!scalemxAr mxtraceD !mxtraceZ. Qed.
-
 Lemma hsDr A B B' : hs A (B + B') = hs A B + hs A B'.
 Proof. by rewrite /hs mulmxDr mxtraceD. Qed.
 
@@ -147,20 +143,6 @@ Proof. by rewrite /hs trmxC_add mulmxDl mxtraceD. Qed.
 
 Lemma hs0r A : hs A 0 = 0.
 Proof. by rewrite /hs mulmx0 mxtrace0. Qed.
-
-(** [<A, A> = Σ_ij |A_ij|^2]. *)
-Lemma hs_eq0 A : hs A A = 0 -> A = 0.
-Proof.
-have -> : hs A A = \sum_j \sum_i `|A i j| ^+ 2.
-  rewrite /hs /mxtrace; apply: eq_bigr => j _; rewrite mxE.
-  by apply: eq_bigr => i _; rewrite !mxE normCK mulrC.
-have sq_ge0 i j : 0 <= `|A i j| ^+ 2 by exact: exprn_ge0.
-move=> /eqP; rewrite psumr_eq0 => [/allP HA | j _]; last exact: sumr_ge0.
-apply/matrixP => i j; rewrite mxE.
-move: (HA j (mem_index_enum _)) => /implyP /(_ isT) /eqP.
-move=> /eqP; rewrite psumr_eq0 // => /allP /(_ i (mem_index_enum _)) /implyP /(_ isT).
-by rewrite expf_eq0 /= normr_eq0 => /eqP.
-Qed.
 
 (** LIFT: [<u u'^†, v v'^†> = <u|v> conj <u'|v'>]. *)
 Lemma hs_outer u u' v v' :
