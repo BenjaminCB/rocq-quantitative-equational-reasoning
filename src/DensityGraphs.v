@@ -5,7 +5,9 @@
     side, and the cost of each graph is the index of its rule. A bound on
     [T] is a layered graph ([graph_of_T]) and a layered graph bounds [T]
     ([T_le_graph]); every layer is a COH layer in the bases of its Schmidt
-    decomposition ([schmidt_decomp]). *)
+    decomposition ([schmidt_decomp]). Isometries map layered graphs to
+    layered graphs of the same cost, so [T] is invariant under them
+    ([T_isometry]). *)
 
 From QOT Require Import Prelude Tensor QuantumStates PSD SymAsym Cost.
 From QOT Require Import QuantumOptimalTransport LayeredGraphs GraphOperations.
@@ -506,3 +508,184 @@ exists #|J|, F, G, (fun k => dR (idx k)); split=> //.
 Qed.
 
 End Layers.
+
+(** ** Isometries
+
+    An isometry [V : ℂ^r → ℂ^n] ([V^† V = 1]) maps a layer [Λ] to
+    [V Λ V^T], whose vector is [(V ⊗ V)] applied to that of [Λ]. It keeps
+    the mass and the cost of every layer and maps both marginals to
+    [V (·) V^†] ([transports_liso]). Conversely, a layered graph between
+    two states in the range of [V] has all its layers in the range of
+    [V ⊗ V], since the marginals vanish off the range, so it is the image
+    of a graph between the states themselves ([transports_lpull]). Hence
+    [T] is invariant under isometries between spaces of different
+    dimensions ([T_isometry]). *)
+
+Lemma trmx_sum_seq (I : Type) (s : seq I) (m k : nat) (F : I -> 'M[C]_(m, k)) :
+  (\sum_(i <- s) F i)^T = \sum_(i <- s) (F i)^T.
+Proof.
+by apply/matrixP => i j; rewrite mxE !summxE; apply: eq_bigr => x _; rewrite mxE.
+Qed.
+
+Section Isometry.
+
+Variables (n r : nat) (V : 'M[C]_(n, r)).
+Hypothesis V_iso : V^t* *m V = 1%:M.
+
+Implicit Types (L : 'M[C]_r) (G : lgraph r).
+
+Definition liso L : 'M[C]_n := V *m L *m V^T.
+
+Lemma VT_adj : (V^T)^t* = map_mx conjC V.
+Proof. by rewrite trmxK. Qed.
+
+Lemma V_isoT : V^T *m map_mx conjC V = 1%:M.
+Proof.
+have := congr1 trmx V_iso; rewrite trmx_mul trmx1 => <-.
+by rewrite map_trmx trmxK.
+Qed.
+
+Lemma liso_mul_adj L : liso L *m (liso L)^t* = V *m (L *m L^t*) *m V^t*.
+Proof.
+rewrite /liso !trmxC_mul VT_adj !mulmxA -[V *m L *m V^T *m _]mulmxA V_isoT.
+by rewrite mulmx1.
+Qed.
+
+Lemma liso_adj_mul L :
+  ((liso L)^t* *m liso L)^T = V *m (L^t* *m L)^T *m V^t*.
+Proof.
+rewrite /liso !trmxC_mul VT_adj !mulmxA.
+rewrite -[map_mx conjC V *m L^t* *m V^t* *m V]mulmxA V_iso mulmx1.
+by rewrite !trmx_mul trmxK map_trmx trmxK !mulmxA map_trmx.
+Qed.
+
+Lemma lmass_liso L : lmass (liso L) = lmass L.
+Proof.
+by rewrite lmass_trmx liso_mul_adj mxtrace_mulC [_ *m (V *m _)]mulmxA V_iso mul1mx lmass_trmx.
+Qed.
+
+Lemma tr_conj_liso L :
+  \tr (conjmx (liso L) *m liso L) = \tr (conjmx L *m L).
+Proof.
+rewrite /conjmx /liso !map_mxM !mulmxA -[_ *m V^t* *m V]mulmxA V_iso.
+by rewrite mulmx1 mxtrace_mulC !mulmxA V_isoT mul1mx.
+Qed.
+
+Lemma gmass_liso G : gmass (map liso G) = gmass G.
+Proof. by rewrite /gmass big_map; apply: eq_bigr => L _; exact: lmass_liso. Qed.
+
+Lemma margL_liso G : margL (map liso G) = V *m margL G *m V^t*.
+Proof.
+rewrite !margL_mx big_map mulmx_sumr mulmx_suml.
+by apply: eq_bigr => L _; exact: liso_mul_adj.
+Qed.
+
+Lemma margR_liso G : margR (map liso G) = V *m margR G *m V^t*.
+Proof.
+rewrite !margR_mx big_map !trmx_sum_seq mulmx_sumr mulmx_suml.
+by apply: eq_bigr => L _; exact: liso_adj_mul.
+Qed.
+
+Lemma gcost_liso G : gcost Pasym (map liso G) = gcost Pasym G.
+Proof.
+rewrite !gcostRe !tr_ginterp_mul big_map; congr (complex.Re _).
+by apply: eq_bigr => L _; rewrite !cost_layer_overlap lmass_liso tr_conj_liso.
+Qed.
+
+Lemma transports_liso G rho sigma :
+  transports G rho sigma ->
+  transports (map liso G) (V *m rho *m V^t*) (V *m sigma *m V^t*).
+Proof.
+case=> mG mL mR; split; first by rewrite /is_lgraph gmass_liso.
+- by rewrite margL_liso mL.
+- by rewrite margR_liso mR.
+Qed.
+
+Lemma iso_cancel (A B : 'M[C]_r) : V *m A *m V^t* = V *m B *m V^t* -> A = B.
+Proof.
+move=> /(congr1 (fun M => V^t* *m M *m V)).
+by rewrite !mulmxA V_iso !mul1mx -!mulmxA V_iso !mulmx1.
+Qed.
+
+(** *** Layers between states in the range of [V] *)
+
+Definition lpull (L : 'M[C]_n) : 'M[C]_r := V^t* *m L *m (V^t*)^T.
+
+(** If [Q] kills [Σ_Λ Λ Λ^†], it kills every layer [Λ]: the masses
+    [|Q Λ|^2] are nonnegative and sum to [Tr(Q (Σ_Λ Λ Λ^†) Q^†) = 0]. *)
+Lemma supp_left (G : lgraph n) (Q M : 'M[C]_n) :
+  \sum_(L <- G) L *m L^t* = M -> Q *m M = 0 ->
+  forall L : 'M[C]_n, L \in G -> Q *m L = 0.
+Proof.
+move=> HM QM.
+have : \sum_(L <- G) lmass (Q *m L) = 0.
+  transitivity (\tr (Q *m M *m Q^t*)); last by rewrite QM mul0mx mxtrace0.
+  rewrite -HM mulmx_sumr mulmx_suml raddf_sum /=; apply: eq_bigr => L _.
+  by rewrite lmass_trmx trmxC_mul !mulmxA.
+move=> /eqP; rewrite psumr_eq0 => [/allP HG L /HG /implyP /(_ isT)|L _].
+  by rewrite lmass_eq0 => /eqP.
+exact: lmass_ge0.
+Qed.
+
+Lemma QV : (1%:M - V *m V^t*) *m V = 0.
+Proof. by rewrite mulmxBl mul1mx -mulmxA V_iso mulmx1 subrr. Qed.
+
+Lemma Q_range (A : 'M[C]_r) : (1%:M - V *m V^t*) *m (V *m A *m V^t*) = 0.
+Proof. by rewrite !mulmxA QV !mul0mx. Qed.
+
+Lemma P_fix (L : 'M[C]_n) : (1%:M - V *m V^t*) *m L = 0 -> V *m V^t* *m L = L.
+Proof. by move=> /eqP; rewrite mulmxBl mul1mx subr_eq0 => /eqP <-. Qed.
+
+Lemma pull_layer (G : lgraph n) rho sigma (L : 'M[C]_n) :
+  transports G (V *m rho *m V^t*) (V *m sigma *m V^t*) -> L \in G ->
+  liso (lpull L) = L.
+Proof.
+case=> _ mL mR LG.
+have PL : V *m V^t* *m L = L.
+  apply: P_fix; apply: supp_left (Q_range rho) _ LG.
+  by rewrite -margL_mx.
+have PLT : V *m V^t* *m L^T = L^T.
+  apply: P_fix; apply: (@supp_left (map trmx G)) (Q_range sigma) _ (map_f _ LG).
+  rewrite -mR margR_mx big_map trmx_sum_seq; apply: eq_bigr => L' _.
+  by rewrite trmx_mul map_trmx !trmxK.
+have LP : L *m (V *m V^t*)^T = L.
+  by have := congr1 trmx PLT; rewrite trmx_mul !trmxK.
+by rewrite /liso /lpull !mulmxA PL -mulmxA -trmx_mul LP.
+Qed.
+
+Lemma transports_lpull (G : lgraph n) rho sigma :
+  transports G (V *m rho *m V^t*) (V *m sigma *m V^t*) ->
+  transports (map lpull G) rho sigma /\
+  gcost Pasym (map lpull G) = gcost Pasym G.
+Proof.
+move=> HG.
+have E : map liso (map lpull G) = G.
+  rewrite -map_comp -[RHS]map_id; apply/eq_in_map => L LG /=.
+  exact: pull_layer HG LG.
+split; last by rewrite -[in RHS]E gcost_liso.
+case: HG; rewrite -{1 2 3}E => mG mL mR; split.
+- by rewrite /is_lgraph -gmass_liso.
+- by apply: iso_cancel; rewrite -margL_liso.
+- by apply: iso_cancel; rewrite -margR_liso.
+Qed.
+
+End Isometry.
+
+Lemma le_of_fin (x y : \bar R) :
+  (0 <= y)%E -> (forall e : R, (y <= e%:E)%E -> (x <= e%:E)%E) -> (x <= y)%E.
+Proof.
+case: y => [e _ H | _ _ | ]; [exact: H | exact: leey | by rewrite leeNy_eq].
+Qed.
+
+Theorem T_isometry n r (V : 'M[C]_(n, r)) (rho sigma : 'M[C]_r) :
+  V^t* *m V = 1%:M ->
+  T (V *m rho *m V^t*) (V *m sigma *m V^t*) = T rho sigma.
+Proof.
+move=> V_iso; apply/eqP; rewrite eq_le; apply/andP; split.
+  apply: le_of_fin (T_ge0 _ _) _ => e /graph_of_T [G HG He].
+  apply: le_trans (T_le_graph (transports_liso V_iso HG)) _.
+  by rewrite gcost_liso // lee_fin.
+apply: le_of_fin (T_ge0 _ _) _ => e /graph_of_T [G HG He].
+have [HG' Hc] := transports_lpull V_iso HG.
+by apply: le_trans (T_le_graph HG') _; rewrite Hc lee_fin.
+Qed.

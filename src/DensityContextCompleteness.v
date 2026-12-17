@@ -30,9 +30,10 @@
     Only the model [ι] is used, so a judgment that holds in [ι] is
     derivable ([gram_complete_at]), and by soundness the cost in [ι]
     bounds the cost in every model ([gram_T_max]); [T(⟦s⟧_ι, ⟦t⟧_ι)] is
-    the least index of a derivation ([gram_T_min]). That every model gives
-    the same cost would need the invariance of [T] under isometries
-    between spaces of different dimensions, which is not used here. *)
+    the least index of a derivation ([gram_T_min]). Every other model is
+    the spanning one followed by an isometry, and [T] is invariant under
+    isometries, so every model gives the same cost ([gram_T_eq]) and the
+    least index is the cost in any model ([gram_T_min_any]). *)
 
 From QOT Require Import Prelude Tensor QuantumStates PSD SymAsym Cost.
 From QOT Require Import QuantumOptimalTransport LayeredGraphs GraphOperations.
@@ -420,6 +421,58 @@ Proof.
 split; first by move=> /ctx_sound /(_ r gmodel).
 by move=> H; apply: gram_complete_at.
 Qed.
+
+(** *** Every model gives the same cost
+
+    A model [ι] in dimension [n] has the inner products of the spanning
+    model, so [ι x = V (gvec x)] for the isometry [V : ℂ^r → ℂ^n] whose
+    columns are the values [ι u_j] ([gV]), and [⟦s⟧_ι = V ⟦s⟧ V^†]
+    ([sev_gV]). Since [T] is invariant under isometries ([T_isometry]),
+    the cost is the same in every model ([gram_T_eq]). *)
+
+Section AnyModel.
+
+Variables (n : nat) (iota : interpretation gram_ctx (dmodel n)).
+
+Definition gV : 'M[C]_(n, r) := \matrix_(i, j) kev iota (gu j) i ord0.
+
+Lemma gV_kof v : gV *m v = kev iota (kof v).
+Proof.
+rewrite kev_lin; apply/colP => i; rewrite !mxE summxE.
+by apply: eq_bigr => j _; rewrite !mxE mulrC.
+Qed.
+
+Lemma kev_gV a : kev iota a = gV *m kev gvec a.
+Proof.
+rewrite gV_kof.
+have /ctx_sound /(_ n iota) /= -> // : cderives gram_ctx (KEqJ (kof (kev gvec a)) a).
+by apply: (gram_keq (iota := gmodel)); rewrite /= kev_kof.
+Qed.
+
+Lemma gV_iso : gV^t* *m gV = 1%:M.
+Proof.
+apply/matrixP => i j.
+have := ctx_sound (gu_orth i j) iota; rewrite /= => H.
+by rewrite [RHS]mxE -H cdotE mxE; apply: eq_bigr => k _; rewrite !mxE.
+Qed.
+
+Lemma sev_gV s : sev iota s = gV *m sev gvec s *m gV^t*.
+Proof.
+elim: s => [[a b] | [] args IH].
+  by rewrite !sev_out !kev_gV trmxC_mul !mulmxA.
+by rewrite sapp_add !sev_add !IH mulmxDr mulmxDl.
+Qed.
+
+Theorem gram_T_eq s t : T (sev iota s) (sev iota t) = T (sev gvec s) (sev gvec t).
+Proof. by rewrite !sev_gV T_isometry ?gV_iso. Qed.
+
+(** The least index of a derivation of [Γ ⊢ s =_ε t] is the cost in any
+    model. *)
+Corollary gram_T_min_any (s t : sterm X) (e : R) :
+  cderives gram_ctx (SQEqJ e s t) <-> (T (sev iota s) (sev iota t) <= e%:E)%E.
+Proof. by rewrite gram_T_eq; exact: gram_T_min. Qed.
+
+End AnyModel.
 
 (** *** Every density matrix is the value of a term *)
 
