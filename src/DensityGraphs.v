@@ -93,23 +93,46 @@ End PureCoupling.
     COH has an index computed from the Hilbert–Schmidt products
     [c_kl = <f_k f_l^†, g_l g_k^†> = <f_k|g_l> <g_k|f_l>], [k != l], which
     are the mirror overlaps (47). The sum over [k != l] runs over ordered
-    pairs. *)
+    pairs, and is real when [c_lk = c_kl^*] ([coh_sum_real]). *)
 Definition dirac_idx (c : R) : R := 2^-1 * (1 - c).
 
 Lemma dirac_idxE c : dirac_idx c = (2^-1 * (1 - c))%R.
 Proof. by []. Qed.
 
+Definition coh_sum (m : nat) (w : 'I_m -> R) (c : 'I_m -> 'I_m -> C) : C :=
+  \sum_k \sum_(l | l != k) (Num.sqrt (w k * w l))%:C * c k l.
+
 Definition coh_idx (m : nat) (w e : 'I_m -> R) (c : 'I_m -> 'I_m -> C) : R :=
-  \sum_k w k * e k -
-  2^-1 * \sum_k \sum_(l | l != k) Num.sqrt (w k * w l) * complex.Re (c k l).
+  \sum_k w k * e k - 2^-1 * complex.Re (coh_sum w c).
 
 (** Only the [c_kl] with [k != l] count. *)
 Lemma eq_coh_idx m (w e : 'I_m -> R) (c c' : 'I_m -> 'I_m -> C) :
   (forall k l, k != l -> c k l = c' k l) -> coh_idx w e c = coh_idx w e c'.
 Proof.
-move=> Hc; rewrite /coh_idx; congr (_ - 2^-1 * _).
+move=> Hc; rewrite /coh_idx /coh_sum; congr (_ - 2^-1 * complex.Re _).
 by apply: eq_bigr => k _; apply: eq_bigr => l lk; rewrite Hc // eq_sym.
 Qed.
+
+(** The pairs [(k, l)] and [(l, k)] have conjugate terms when
+    [c_lk = c_kl^*], so taking the real part does nothing. Every model
+    gives such [c_kl], since [<A^†, B^†> = <A, B>^*]. *)
+Lemma coh_sum_real m (w : 'I_m -> R) (c : 'I_m -> 'I_m -> C) :
+  (forall k l, k != l -> c l k = conjC (c k l)) ->
+  (complex.Re (coh_sum w c))%:C = coh_sum w c.
+Proof.
+move=> Hc; apply: Re_real_id; rewrite /coh_sum conjC_sum.
+rewrite (exchange_big_dep (fun _ => true)) //=.
+apply: eq_bigr => k _; rewrite conjC_sum.
+apply: eq_big => [l | l lk]; first by rewrite eq_sym.
+by rewrite eq_sym in lk; rewrite rmorphM /= conjC_real [w l * _]mulrC (Hc k l).
+Qed.
+
+(** The mirror overlaps of vectors [f_k] and [g_k] satisfy
+    [c_lk = c_kl^*], so on them the real part does nothing. *)
+Lemma coh_sum_real_overlap n m (w : 'I_m -> R) (f g : 'I_m -> 'cV[C]_n) :
+  let c k l := cdot (f k) (g l) * conjC (cdot (f l) (g k)) in
+  (complex.Re (coh_sum w c))%:C = coh_sum w c.
+Proof. by apply: coh_sum_real => k l _; rewrite rmorphM /= conjCK mulrC. Qed.
 
 Lemma coh_idx_le m (w e e' : 'I_m -> R) (c : 'I_m -> 'I_m -> C) :
   (forall k, 0 <= w k) -> (forall k, e k <= e' k) ->
@@ -383,16 +406,15 @@ Lemma coh_layer_cost :
     (fun k l => cdot (f k) (g l) * conjC (cdot (f l) (g k))).
 Proof.
 rewrite cost_layer_overlap coh_layer_mass coh_layer_overlap half_real.
-rewrite Re_scale Re_B Re_sum /coh_idx /=.
+rewrite Re_scale Re_B Re_sum /coh_idx /coh_sum /=.
 have -> : \sum_k complex.Re (\sum_l (Num.sqrt (w k * w l))%:C *
                               (cdot (f k) (g l) * conjC (cdot (f l) (g k))))
         = \sum_k (w k * nsq (cdot (f k) (g k)) +
-                  \sum_(l | l != k) Num.sqrt (w k * w l) *
-                     complex.Re (cdot (f k) (g l) * conjC (cdot (f l) (g k)))).
-  apply: eq_bigr => k _; rewrite Re_sum (bigD1 k) //=; congr (_ + _).
-    by rewrite Re_scale -nsqE /= -expr2 sqrtr_sqr ger0_norm.
-  by apply: eq_bigr => l _; rewrite Re_scale.
-rewrite big_split /= opprD addrA mulrBr; congr (_ - _).
+                  complex.Re (\sum_(l | l != k) (Num.sqrt (w k * w l))%:C *
+                     (cdot (f k) (g l) * conjC (cdot (f l) (g k))))).
+  apply: eq_bigr => k _; rewrite (bigD1 k) //= Re_D; congr (_ + _).
+  by rewrite Re_scale -nsqE /= -expr2 sqrtr_sqr ger0_norm.
+rewrite big_split /= -Re_sum opprD addrA mulrBr; congr (_ - _).
 have half (x y : R) : 2^-1 * (y - y * x) = y * (2^-1 * (1 - x)) by ring.
 rewrite -[X in X - _]w_sum -sumrB mulr_sumr; apply: eq_bigr => k _.
 exact: half.
