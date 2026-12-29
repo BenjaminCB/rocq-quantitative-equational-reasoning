@@ -349,7 +349,7 @@ have Hs : cderives gram_ctx (SEqJ s s').
 have Ht : cderives gram_ctx (SEqJ t' t).
   apply: (gram_seq (iota := gmodel)) => /=.
   by rewrite -HmR margR_mx HR mu1 rmorph1 scale1r.
-exact: derives_rewrite Hs (derives_weak le_e Hq) Ht.
+exact: D_LA Hs (D_Max le_e Hq) Ht.
 Qed.
 
 (** A judgment that holds in the spanning model is derivable. *)

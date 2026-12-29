@@ -31,10 +31,10 @@ Implicit Types (a b : kterm X) (s t : sterm X).
 
 Lemma cd_rule (P : judg X -> Prop) (phi : judg X) :
   crule P phi -> (forall psi, P psi -> cderives G psi) -> cderives G phi.
-Proof. by move=> HR HP; exact: (@D_Rule _ _ ctheory G P phi (or_intror HR) HP). Qed.
+Proof. by move=> HR HP; exact: (@D_Rule _ _ crules G P phi HR HP). Qed.
 
 Lemma cd_hyp (x y : X) c : chyp G x y c -> cderives G (KIpJ (kvar x) (kvar y) c).
-Proof. exact: (@D_Hyp _ _ ctheory G x y c). Qed.
+Proof. exact: (@D_Hyp _ _ crules G x y c). Qed.
 
 Lemma cd_ip_eq a b c c' :
   cderives G (KIpJ a b c) -> c = c' -> cderives G (KIpJ a b c').
@@ -49,27 +49,27 @@ Proof. by move=> HR; apply: cd_rule HR _. Qed.
 
 (** Equational logic for ket equations, by the structural rules. *)
 Lemma cd_krefl a : cderives G (KEqJ a a).
-Proof. exact: derives_refl. Qed.
+Proof. exact: D_Refl. Qed.
 
 Lemma cd_ksym a b : cderives G (KEqJ a b) -> cderives G (KEqJ b a).
-Proof. exact: derives_sym. Qed.
+Proof. exact: D_Sym. Qed.
 
 Lemma cd_ktrans a b c :
   cderives G (KEqJ a b) -> cderives G (KEqJ b c) -> cderives G (KEqJ a c).
-Proof. exact: derives_trans. Qed.
+Proof. exact: D_Trans. Qed.
 
 Lemma cd_kcongD a a' b b' :
   cderives G (KEqJ a a') -> cderives G (KEqJ b b') ->
   cderives G (KEqJ (kadd a b) (kadd a' b')).
 Proof.
-move=> Ha Hb; apply: (@derives_cong _ _ crules G ks_add (two_args a b) (two_args a' b')).
+move=> Ha Hb; apply: (@D_Cong _ _ crules G ks_add (two_args a b) (two_args a' b')).
 by move=> i; rewrite /two_args; case: ifP.
 Qed.
 
 Lemma cd_kcongZ c a a' :
   cderives G (KEqJ a a') -> cderives G (KEqJ (kscale c a) (kscale c a')).
 Proof.
-by move=> H; apply: (@derives_cong _ _ crules G (ks_scale c) (fun _ => a) (fun _ => a')).
+by move=> H; apply: (@D_Cong _ _ crules G (ks_scale c) (fun _ => a) (fun _ => a')).
 Qed.
 
 (** A derived ket equation rewrites inside an inner product and an
@@ -82,7 +82,7 @@ Lemma cd_out_keq a a' b b' :
   cderives G (KEqJ a a') -> cderives G (KEqJ b b') ->
   cderives G (SEqJ (sout a b) (sout a' b')).
 Proof.
-move=> Ha Hb; apply: (@derives_cong _ _ crules G ss_out (two_args a b) (two_args a' b')).
+move=> Ha Hb; apply: (@D_Cong _ _ crules G ss_out (two_args a b) (two_args a' b')).
 by move=> i; rewrite /two_args; case: ifP.
 Qed.
 
@@ -147,7 +147,7 @@ Lemma cd_sadd s s' t t' :
   cderives G (SEqJ s s') -> cderives G (SEqJ t t') ->
   cderives G (SEqJ (sadd s t) (sadd s' t')).
 Proof.
-move=> Hs Ht; apply: (@derives_cong _ _ crules G ss_add (two_args s t) (two_args s' t')).
+move=> Hs Ht; apply: (@D_Cong _ _ crules G ss_add (two_args s t) (two_args s' t')).
 by move=> i; rewrite /two_args; case: ifP.
 Qed.
 

@@ -24,11 +24,11 @@
       [<a|b>] ([HilbertSchmidt.v]). Both inner products are hypotheses
       ([lhyp]) of [dlang]; a context states inner products of ket
       variables.
-    - The theory is [ctheory], the structural rules [struct_rules] of
-      [QuantitativeTheory.v] together with the rules [crules] of this
-      file. The structural rules give equational logic at both sorts,
-      congruence for every operation, IP_KEQ (an equation replaces a term
-      inside an inner product, of either sort), OUT_KEQ (congruence for
+    - The theory is [crules], the rules of this file. The structural
+      rules of [QuantitativeTheory.v] are part of every derivation.
+      They give equational logic at both sorts, congruence for every
+      operation, IP_KEQ (an equation replaces a term inside an inner
+      product, of either sort), OUT_KEQ (congruence for
       the outer product), LA and MAX. The axioms (43) of a vector space
       are rules of [crules] that derive [a ≡ b], so ket terms are read
       modulo (43) inside the theory. The rules for inner products (CONJ,
@@ -743,11 +743,8 @@ Arguments CR_Lin {X} k a b b' c c' beta gamma.
 Arguments CR_Lin0 {X} k a.
 Definition crules : theory dlang := fun X => @crule X.
 
-(** The theory: the structural rules and [crules]. *)
-Definition ctheory : theory dlang := theory_union struct_rules crules.
-
 (** [Γ ⊢ φ]. *)
-Notation cderives G phi := (derives ctheory G phi).
+Notation cderives G phi := (derives crules G phi).
 
 (** *** The rules are closed under substitution *)
 
@@ -838,9 +835,6 @@ Qed.
 Lemma crules_closed : subst_closed crules.
 Proof. exact: crule_subst. Qed.
 
-Lemma ctheory_closed : subst_closed ctheory.
-Proof. exact: subst_closed_union (@struct_rules_closed _ dlang) crules_closed. Qed.
-
 (** ** Proposition 4 (Substitution)
 
     If [θ] maps the variables of [Γ] to ket terms with
@@ -850,7 +844,7 @@ Theorem ctx_subst (G D : ctx) (theta : cvar G -> kterm (cvar D))
     (phi : judg (cvar G)) :
   (forall x y c, chyp G x y c -> cderives D (KIpJ (theta x) (theta y) c)) ->
   cderives G phi -> cderives D (jsubst theta phi).
-Proof. by move=> Htheta; apply: derives_subst ctheory_closed Htheta. Qed.
+Proof. by move=> Htheta; apply: derives_subst crules_closed Htheta. Qed.
 
 (** ** Soundness *)
 
@@ -984,12 +978,9 @@ Qed.
 
     Every model of [Γ], in every dimension, satisfies what is derivable
     from [Γ]: inner products, equations and quantitative equations. *)
-Lemma ctheory_sound n : models (dmodel n) ctheory.
-Proof. exact: models_union (struct_rules_sound _) (@crules_sound n). Qed.
-
 Theorem ctx_sound (G : ctx) (phi : judg (cvar G)) :
   cderives G phi -> dconsequence G phi.
-Proof. exact: derives_consequence ctheory_sound. Qed.
+Proof. exact: derives_consequence crules_sound. Qed.
 
 Corollary ctx_sound_ip (G : ctx) a b c :
   cderives G (KIpJ a b c) ->

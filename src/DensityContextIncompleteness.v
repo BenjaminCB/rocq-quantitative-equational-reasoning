@@ -137,17 +137,17 @@ Definition qinv (phi : judg xy) : Prop :=
 
 Lemma qeq_free (phi : judg xy) : cderives ctx_units phi -> qinv phi.
 Proof.
-elim=> [x0 y0 l _ | P psi0 HR Hder IH] //.
+elim=> {phi} [x0 y0 l _ | k a | k a b _ _ | k a b c _ _ _ _ | f args args' _ _
+  | k l a a' b b' _ _ _ _ _ _ | e e' s t _ _ IH | e s s' t t' Hs _ _ IH Ht _
+  | P psi0 HR Hder IH] //.
+- (* LA *)
+  have {}Hs := ctx_sound Hs; have {}Ht := ctx_sound Ht.
+  have /= -> := Hs 2 ifree.
+  have /= <- := Ht 2 ifree.
+  exact IH.
 have Hc psi : P psi -> dconsequence ctx_units psi.
   by move=> /Hder; exact: ctx_sound.
-case: HR => HR; case: HR Hder IH Hc => //=; try by case.
-- (* MAX *)
-  by move=> e e' s t _ _ IH _; exact: IH _ erefl.
-- (* LA *)
-  move=> e s s' t t' _ IH Hc.
-  have /= -> := Hc _ (Or31 _ _ erefl) 2 ifree.
-  have /= <- := Hc _ (Or33 _ _ erefl) 2 ifree.
-  exact: IH _ (Or32 _ _ erefl).
+case: HR Hder IH Hc => //=; try by case.
 - (* DIRAC *)
   move=> a b c _ _ Hc; rewrite !sev_ket.
   exact: proj_dirac (Hc _ (Or31 _ _ erefl)) (Hc _ (Or32 _ _ erefl)) (Hc _ (Or33 _ _ erefl)).
