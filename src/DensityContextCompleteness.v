@@ -51,24 +51,6 @@ Unset Printing Implicit Defensive.
 
 Local Open Scope ring_scope.
 
-(** ** Terms are built by the smart constructors *)
-
-Lemma kapp_zero X (args : 'I_0 -> kterm X) :
-  App (sig := ket_sig) ks_zero args = kzero.
-Proof. by rewrite /kzero; congr App; apply: functional_extensionality; case. Qed.
-
-Lemma kapp_scale X c (args : 'I_1 -> kterm X) :
-  App (sig := ket_sig) (ks_scale c) args = kscale c (args ord0).
-Proof.
-rewrite /kscale; congr App; apply: functional_extensionality => i.
-by rewrite (ord1 i).
-Qed.
-
-Lemma kapp_add X (args : 'I_2 -> kterm X) :
-  App (sig := ket_sig) ks_add args = kadd (args ord0) (args ord_max).
-Proof. by rewrite /kadd two_argsE. Qed.
-
-
 (** ** Contexts that give every inner product *)
 
 Section Gram.
@@ -78,7 +60,7 @@ Variables (m : nat) (Gm : 'M[C]_m).
 (** The context [{<x|y> = Γ_xy : x, y}]. A context that gives each entry
     only once, as [<x|y> = c] or [<y|x> = conj c], derives the others by
     CONJ. *)
-Definition gram_ctx : ctx := @Context dlang 'I_m (fun x y c => c = Gm x y).
+Definition gram_ctx : ctx := @Context _ dlang 'I_m (fun x y c => c = Gm x y).
 
 Local Notation X := 'I_m.
 
@@ -87,21 +69,21 @@ Lemma gram_ip n (iota : interpretation gram_ctx (dmodel n)) (a b : kterm X) :
 Proof.
 have Hvar x : forall b,
     cderives gram_ctx (KIpJ (kvar x) b (cdot (iota x) (kev iota b))).
-  elim=> [y | [|c|] args IH].
+  elim/kterm_ind=> [y | | c u IH | u u' IH IH'].
   - apply: cd_hyp => /=.
-    exact: (@interp_preserves _ gram_ctx (dmodel n) iota x y (Gm x y) erefl).
-  - rewrite kapp_zero kev_zero cdot0r; exact: cd_lin0.
-  - by rewrite kapp_scale kev_scale cdotZr; exact: cd_scale.
-  - by rewrite kapp_add kev_add cdotDr; exact: cd_add.
-elim: a b => [x | [|c|] args IH] b.
+    exact: (@interp_preserves _ _ gram_ctx (dmodel n) iota x y (Gm x y) erefl).
+  - rewrite kev_zero cdot0r; exact: cd_lin0.
+  - by rewrite kev_scale cdotZr; exact: cd_scale.
+  - by rewrite kev_add cdotDr; exact: cd_add.
+elim/kterm_ind: a b => [x | | c a IH | a a' IH IH'] b.
 - exact: Hvar.
-- rewrite kapp_zero kev_zero cdot0l.
+- rewrite kev_zero cdot0l.
   by apply: cd_ip_eq (cd_conj (cd_lin0 (G := gram_ctx) b)) _; rewrite conjC0.
-- rewrite kapp_scale kev_scale cdotZl.
-  apply: cd_ip_eq (cd_conj (cd_scale c (cd_conj (IH ord0 b)))) _.
+- rewrite kev_scale cdotZl.
+  apply: cd_ip_eq (cd_conj (cd_scale c (cd_conj (IH b)))) _.
   by rewrite rmorphM /= conjCK.
-- rewrite kapp_add kev_add cdotDl.
-  apply: cd_ip_eq (cd_conj (cd_add (cd_conj (IH ord0 b)) (cd_conj (IH ord_max b)))) _.
+- rewrite kev_add cdotDl.
+  apply: cd_ip_eq (cd_conj (cd_add (cd_conj (IH b)) (cd_conj (IH' b)))) _.
   by rewrite rmorphD /= !conjCK.
 Qed.
 
@@ -114,14 +96,6 @@ apply: cd_ip_eq (gram_ip iota _ _) _.
 by rewrite kev_sub Hab subrr cdot0r.
 Qed.
 
-(** LA. *)
-Lemma cd_la e (s s' t t' : sterm X) :
-  cderives gram_ctx (SEqJ s s') -> cderives gram_ctx (SQEqJ e s' t') ->
-  cderives gram_ctx (SEqJ t' t) -> cderives gram_ctx (SQEqJ e s t).
-Proof.
-by move=> H1 H2 H3; apply: (cd_rule gram_ctx (CR_LA e s s' t t')) => _ [-> | -> | ->].
-Qed.
-
 (** *** Hilbert–Schmidt products and equations
 
     LIFT and sesquilinearity compute the Hilbert–Schmidt products of
@@ -132,14 +106,14 @@ Lemma gram_hs n (iota : interpretation gram_ctx (dmodel n)) (s t : sterm X) :
 Proof.
 have Hout a a' : forall t,
     cderives gram_ctx (HsJ (sout a a') t (hsl (sev iota (sout a a')) (sev iota t))).
-  elim=> [[b b'] | [] args IH].
+  elim/sterm_ind=> [b b' | u u' IH IH'].
     apply: cd_hs_eq (cd_lift (gram_ip iota a b) (gram_ip iota a' b')) _.
     by rewrite !sev_out hsl_outer.
-  rewrite sapp_add sev_add hslDr.
-  exact: cd_hadd (IH ord0) (IH ord_max).
-elim: s t => [[a a'] | [] args IH] t; first exact: Hout.
-rewrite sapp_add sev_add.
-apply: cd_hs_eq (cd_hconj (cd_hadd (cd_hconj (IH ord0 t)) (cd_hconj (IH ord_max t)))) _.
+  rewrite sev_add hslDr.
+  exact: cd_hadd IH IH'.
+elim/sterm_ind: s t => [a a' | s s' IH IH'] t; first exact: Hout.
+rewrite sev_add.
+apply: cd_hs_eq (cd_hconj (cd_hadd (cd_hconj (IH t)) (cd_hconj (IH' t)))) _.
 by rewrite rmorphD /= !conjCK hslDl.
 Qed.
 
@@ -375,8 +349,7 @@ have Hs : cderives gram_ctx (SEqJ s s').
 have Ht : cderives gram_ctx (SEqJ t' t).
   apply: (gram_seq (iota := gmodel)) => /=.
   by rewrite -HmR margR_mx HR mu1 rmorph1 scale1r.
-apply: cd_la Hs _ Ht.
-by apply: (cd_rule gram_ctx (CR_Max s' t' le_e)) => _ <-.
+exact: derives_rewrite Hs (derives_weak le_e Hq) Ht.
 Qed.
 
 (** A judgment that holds in the spanning model is derivable. *)
@@ -458,9 +431,9 @@ Qed.
 
 Lemma sev_gV s : sev iota s = gV *m sev gvec s *m gV^t*.
 Proof.
-elim: s => [[a b] | [] args IH].
+elim/sterm_ind: s => [a b | s s' IH IH'].
   by rewrite !sev_out !kev_gV trmxC_mul !mulmxA.
-by rewrite sapp_add !sev_add !IH mulmxDr mulmxDl.
+by rewrite !sev_add IH IH' mulmxDr mulmxDl.
 Qed.
 
 Theorem gram_T_eq s t : T (sev iota s) (sev iota t) = T (sev gvec s) (sev gvec t).

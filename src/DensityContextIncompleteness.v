@@ -59,12 +59,12 @@ Local Notation a1 a := (kev ufree a ord_max ord0).
 
 Lemma kev_ugen g (a : kterm xy) : kev (ugen g) a = (a0 a + g * a1 a) *: e0.
 Proof.
-elim: a => [[] | [|c|] args IH].
+elim/kterm_ind: a => [[] | | c a IH | a b IHa IHb].
 - by rewrite !kev_var /= !mxE /= mulr0 addr0 scale1r.
 - by rewrite !kev_var /= !mxE /= mulr1 add0r.
-- by rewrite kapp_zero !kev_zero !mxE mulr0 addr0 scale0r.
-- by rewrite kapp_scale !kev_scale IH !mxE scalerA; congr (_ *: _); ring.
-- rewrite kapp_add !kev_add IH IH !mxE -scalerDl; congr (_ *: _); ring.
+- by rewrite !kev_zero !mxE mulr0 addr0 scale0r.
+- by rewrite !kev_scale IH !mxE scalerA; congr (_ *: _); ring.
+- rewrite !kev_add IHa IHb !mxE -scalerDl; congr (_ *: _); ring.
 Qed.
 
 Lemma cdot_ugen g (a b : kterm xy) :
@@ -140,7 +140,14 @@ Proof.
 elim=> [x0 y0 l _ | P psi0 HR Hder IH] //.
 have Hc psi : P psi -> dconsequence ctx_units psi.
   by move=> /Hder; exact: ctx_sound.
-case: HR Hder IH Hc => //=; try by case.
+case: HR => HR; case: HR Hder IH Hc => //=; try by case.
+- (* MAX *)
+  by move=> e e' s t _ _ IH _; exact: IH _ erefl.
+- (* LA *)
+  move=> e s s' t t' _ IH Hc.
+  have /= -> := Hc _ (Or31 _ _ erefl) 2 ifree.
+  have /= <- := Hc _ (Or33 _ _ erefl) 2 ifree.
+  exact: IH _ (Or32 _ _ erefl).
 - (* DIRAC *)
   move=> a b c _ _ Hc; rewrite !sev_ket.
   exact: proj_dirac (Hc _ (Or31 _ _ erefl)) (Hc _ (Or32 _ _ erefl)) (Hc _ (Or33 _ _ erefl)).
@@ -152,13 +159,6 @@ case: HR Hder IH Hc => //=; try by case.
   move=> m f g w e c _ _ _ IH _; rewrite !sev_sum; apply: eq_bigr => k _.
   have /= := IH _ (Or41 _ _ _ (ex_intro _ k erefl)); rewrite !sev_ket => Hk.
   by rewrite !kev_scale !projZ Hk.
-- (* LA *)
-  move=> e s s' t t' _ IH Hc.
-  have /= -> := Hc _ (Or31 _ _ erefl) 2 ifree.
-  have /= <- := Hc _ (Or33 _ _ erefl) 2 ifree.
-  exact: IH _ (Or32 _ _ erefl).
-- (* MAX *)
-  by move=> e e' s t _ _ IH _; exact: IH _ erefl.
 Qed.
 
 (** ** No coupling of [[x]] and [[y]] is derivable *)

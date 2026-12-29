@@ -4,10 +4,10 @@
     variables and a context of inner products, as an instance of the
     quantitative theories of [QuantitativeTheory.v].
 
-    - Ket terms [x | 0 | αa | a + a] are the terms of the signature
-      [ket_sig] over the ket variables, and terms [a b^† | s + s] are the
-      terms of the signature [state_sig] whose leaves are pairs of ket
-      terms. The bracket [[a]] is the abbreviation [a a^†] ([sket]).
+    - Terms have two sorts ([dsig]). Ket terms [x | 0 | αa | a + a] have
+      sort [sKet], and the variables are kets. Terms [a b^† | s + s] have
+      sort [sOp]: the outer product [a b^†] takes two kets to a term. The
+      bracket [[a]] is the abbreviation [a a^†] ([sket]).
     - A context [Γ] is a set of hypotheses [<x|y> = c] (Definition 13): a
       [context] of [dlang], whose labels are complex numbers.
     - A model of [Γ] in dimension [n] (Definition 14) is an assignment
@@ -17,22 +17,29 @@
       when [φ] holds in every model of [Γ] in every dimension
       ([dconsequence]).
     - There are three judgments: an equation [EqJ] and an inner product
-      [IpJ] of each sort, and the quantitative equation [s =_ε t]. On
-      kets they are [a ≡ b] and [<a|b> = c]; on terms they are [s = t]
-      and the Hilbert–Schmidt inner product [<s, t> = c], which is
-      interpreted by the lift of [<a|b>] ([HilbertSchmidt.v]).
-      The axioms (43) of a vector space are rules that derive [a ≡ b],
-      and IP_KEQ and OUT_KEQ use it, so ket terms are read modulo (43)
-      inside the theory. The rules for inner products (CONJ, LIN, LIN_0,
-      IP_KEQ, KNULL) are stated once for both inner products, LIFT
+      [IpJ] of each sort, and the quantitative equation [s =_ε t], which
+      holds when [T(⟦s⟧, ⟦t⟧) <= ε]. On kets they are [a ≡ b] and
+      [<a|b> = c]; on terms they are [s = t] and the Hilbert–Schmidt
+      inner product [<s, t> = c], which is interpreted by the lift of
+      [<a|b>] ([HilbertSchmidt.v]). Both inner products are hypotheses
+      ([lhyp]) of [dlang]; a context states inner products of ket
+      variables.
+    - The theory is [ctheory], the structural rules [struct_rules] of
+      [QuantitativeTheory.v] together with the rules [crules] of this
+      file. The structural rules give equational logic at both sorts,
+      congruence for every operation, IP_KEQ (an equation replaces a term
+      inside an inner product, of either sort), OUT_KEQ (congruence for
+      the outer product), LA and MAX. The axioms (43) of a vector space
+      are rules of [crules] that derive [a ≡ b], so ket terms are read
+      modulo (43) inside the theory. The rules for inner products (CONJ,
+      LIN, LIN_0, KNULL) are stated once for both inner products, LIFT
       derives [<a a'^†, b b'^†> = c conj c'] from [<a|b> = c] and
       [<a'|b'> = c'], and the premises of DIRAC and COH are
       Hilbert–Schmidt products. KNULL derives [a ≡ b] from
       [<a - b|a - b> = 0] and [s = t] from [<s - t, s - t> = 0], so that
       a context which forces two kets to be equal makes them derivably
-      equal.
-    - The rules in context are the theory [crules]. [HYP] is the generic
-      rule [D_Hyp], the only rule that reads [Γ].
+      equal. [HYP] is the generic rule [D_Hyp], the only rule that reads
+      [Γ].
 
     Theorem 7 (soundness in context) is [ctx_sound] and [ctx_sound_graph],
     and Proposition 4 (substitution) is [ctx_subst]. Each quantitative
@@ -60,22 +67,28 @@ Local Open Scope ring_scope.
 
 (** ** Terms over variables *)
 
-Inductive ket_sym := ks_zero | ks_scale of C | ks_add.
+(** Kets have the operations [0], [α·] and [+]; terms have [+] and the
+    outer product of two kets. *)
+Inductive sort := sKet | sOp.
 
-Definition ket_arity (f : ket_sym) : nat :=
-  match f with ks_zero => 0 | ks_scale _ => 1 | ks_add => 2 end.
+Inductive dsym := ks_zero | ks_scale of C | ks_add | ss_add | ss_out.
 
-Definition ket_sig : signature := {| sym := ket_sym; arity := ket_arity |}.
+Definition darity (f : dsym) : nat :=
+  match f with ks_zero => 0 | ks_scale _ => 1 | _ => 2 end.
 
-Inductive state_sym := ss_add.
+Definition dsig : signature := {|
+  sorts := sort;
+  sym := dsym;
+  arity := darity;
+  dom := fun f _ => if f is ss_add then sOp else sKet;
+  cod := fun f => match f with ss_add | ss_out => sOp | _ => sKet end;
+  vsort := sKet;
+|}.
 
-Definition state_sig : signature :=
-  {| sym := state_sym; arity := fun _ => 2 |}.
-
-(** Ket terms over the variables [X], and terms, whose leaves
-    [Var (a, b)] are the outer products [a b^†]. *)
-Definition kterm (X : Type) := Signature.term ket_sig X.
-Definition sterm (X : Type) := Signature.term state_sig (kterm X * kterm X).
+(** Terms of sort [k] over the ket variables [X]. *)
+Definition tm (k : sort) (X : Type) : Type := Signature.term dsig X k.
+Definition kterm (X : Type) := tm sKet X.
+Definition sterm (X : Type) := tm sOp X.
 
 Definition no_args (T : Type) : 'I_0 -> T.
 Proof. by case. Defined.
@@ -90,22 +103,35 @@ Variable X : Type.
 Implicit Types (a b : kterm X) (s t : sterm X).
 
 Definition kvar (x : X) : kterm X := Var x.
-Definition kzero : kterm X := App (sig := ket_sig) ks_zero (no_args _).
+Definition kzero : kterm X := App (sig := dsig) ks_zero (no_args (kterm X)).
 Definition kscale (c : C) a : kterm X :=
-  App (sig := ket_sig) (ks_scale c) (fun _ => a).
-Definition kadd a b : kterm X := App (sig := ket_sig) ks_add (two_args a b).
+  App (sig := dsig) (ks_scale c) (fun _ => a).
+Definition kadd a b : kterm X := App (sig := dsig) ks_add (two_args a b).
 Definition ksub a b : kterm X := kadd a (kscale (-1) b).
 
 (** [a b^†], and the bracket [[a] = a a^†]. *)
-Definition sout a b : sterm X := Var (a, b).
+Definition sout a b : sterm X := App (sig := dsig) ss_out (two_args a b).
 Definition sket a : sterm X := sout a a.
-Definition sadd s t : sterm X := App (sig := state_sig) ss_add (two_args s t).
+Definition sadd s t : sterm X := App (sig := dsig) ss_add (two_args s t).
 Definition szero : sterm X := sket kzero.
+
+(** [smap h s] replaces each outer product [a b^†] of [s] by [h a b]. *)
+Fixpoint smap (h : kterm X -> kterm X -> sterm X) k (t : tm k X) : tm k X :=
+  match t in Signature.term _ _ k0 return tm k0 X with
+  | Var x => Var x
+  | App f args =>
+      match f as f0 return (forall i, tm (@dom dsig f0 i) X) -> tm (@cod dsig f0) X with
+      | ss_out => fun args => h (args ord0) (args ord_max)
+      | ss_add => fun args => sadd (smap h (args ord0)) (smap h (args ord_max))
+      | ks_zero => fun args => App (sig := dsig) ks_zero args
+      | ks_scale c => fun args => App (sig := dsig) (ks_scale c) args
+      | ks_add => fun args => App (sig := dsig) ks_add args
+      end args
+  end.
 
 (** [c s] scales the left factor of each outer product,
     [c (a b^†) = (c a) b^†]. *)
-Definition sscalec (c : C) s : sterm X :=
-  subst_term (fun p => Var (kscale c p.1, p.2)) s.
+Definition sscalec (c : C) s : sterm X := smap (fun a b => sout (kscale c a) b) s.
 
 Definition ssub s t : sterm X := sadd s (sscalec (-1) t).
 
@@ -127,7 +153,7 @@ Definition ssum (m : nat) (a : 'I_m -> kterm X) : sterm X :=
 (** Scalings, equation (45): [p (a b^†) = (√p a) (√p b)^†], so that
     [p [a] = [√p a]], and [s +_p t]. *)
 Definition sscale (p : R) s : sterm X :=
-  subst_term (fun q => Var (kscale (amp p) q.1, kscale (amp p) q.2)) s.
+  smap (fun a b => sout (kscale (amp p) a) (kscale (amp p) b)) s.
 
 Definition smix (p : R) s t : sterm X := sadd (sscale p s) (sscale (1 - p) t).
 
@@ -144,11 +170,89 @@ apply: functional_extensionality => -[[|[|k]] Hi] //=; rewrite /two_args /=.
 - by congr args; apply: val_inj.
 Qed.
 
-Lemma sapp_add X (args : 'I_2 -> sterm X) :
-  App (sig := state_sig) ss_add args = sadd (args ord0) (args ord_max).
-Proof. by rewrite /sadd two_argsE. Qed.
+(** *** Terms are built by the smart constructors *)
+
+Lemma kapp_zero X (args : forall i, tm (@dom dsig ks_zero i) X) :
+  App (sig := dsig) ks_zero args = kzero.
+Proof. by rewrite /kzero; congr App; apply: functional_extensionality_dep; case. Qed.
+
+Lemma kapp_scale X c (args : forall i, tm (@dom dsig (ks_scale c) i) X) :
+  App (sig := dsig) (ks_scale c) args = kscale c (args ord0).
+Proof.
+rewrite /kscale; congr App; apply: functional_extensionality_dep => i.
+by rewrite (ord1 i).
+Qed.
+
+Lemma kapp_add X (args : forall i, tm (@dom dsig ks_add i) X) :
+  App (sig := dsig) ks_add args = kadd (args ord0) (args ord_max).
+Proof. by rewrite /kadd (two_argsE (args : 'I_2 -> kterm X)). Qed.
+
+Lemma sapp_add X (args : forall i, tm (@dom dsig ss_add i) X) :
+  App (sig := dsig) ss_add args = sadd (args ord0) (args ord_max).
+Proof. by rewrite /sadd (two_argsE (args : 'I_2 -> sterm X)). Qed.
+
+Lemma sapp_out X (args : forall i, tm (@dom dsig ss_out i) X) :
+  App (sig := dsig) ss_out args = sout (args ord0) (args ord_max).
+Proof. by rewrite /sout (two_argsE (args : 'I_2 -> kterm X)). Qed.
+
+(** Induction on ket terms and on terms. *)
+Lemma kterm_ind X (P : kterm X -> Prop) :
+  (forall x, P (kvar x)) -> P kzero ->
+  (forall c a, P a -> P (kscale c a)) ->
+  (forall a b, P a -> P b -> P (kadd a b)) ->
+  forall a, P a.
+Proof.
+move=> Hv H0 HZ HD a.
+pose Q k : tm k X -> Prop :=
+  match k as k0 return tm k0 X -> Prop with sKet => P | sOp => fun _ => True end.
+suff /(_ sKet a) : forall k (t : tm k X), Q k t by [].
+move=> k t; elim: t => [x | [|c|||] args IH]; rewrite /Q /= //.
+- by rewrite kapp_zero.
+- by rewrite kapp_scale; exact: HZ (IH ord0).
+- by rewrite kapp_add; exact: HD (IH ord0) (IH ord_max).
+Qed.
+
+Lemma sterm_ind X (P : sterm X -> Prop) :
+  (forall a b, P (sout a b)) ->
+  (forall s t, P s -> P t -> P (sadd s t)) ->
+  forall s, P s.
+Proof.
+move=> Hout Hadd s.
+pose Q k : tm k X -> Prop :=
+  match k as k0 return tm k0 X -> Prop with sKet => fun _ => True | sOp => P end.
+suff /(_ sOp s) : forall k (t : tm k X), Q k t by [].
+move=> k t; elim: t => [x | [|c|||] args IH]; rewrite /Q /= //.
+- by rewrite sapp_add; exact: Hadd (IH ord0) (IH ord_max).
+- by rewrite sapp_out.
+Qed.
+
+Section Scale.
+
+Variable X : Type.
+
+Implicit Types (a b : kterm X) (s t : sterm X).
+
+Lemma sscalec_out c a b : sscalec c (sout a b) = sout (kscale c a) b.
+Proof. by []. Qed.
+
+Lemma sscalec_add c s t : sscalec c (sadd s t) = sadd (sscalec c s) (sscalec c t).
+Proof. by []. Qed.
+
+Lemma sscale_out p a b :
+  sscale p (sout a b) = sout (kscale (amp p) a) (kscale (amp p) b).
+Proof. by []. Qed.
+
+Lemma sscale_add p s t : sscale p (sadd s t) = sadd (sscale p s) (sscale p t).
+Proof. by []. Qed.
+
+End Scale.
 
 (** *** Substitution of ket terms for ket variables *)
+
+(** Substitution acts on terms of both sorts; on terms it acts on both
+    factors of each outer product. *)
+Notation ssubst := subst_term (only parsing).
+Notation tsubst := subst_term (only parsing).
 
 Section Subst.
 
@@ -156,27 +260,16 @@ Variables (X Y : Type) (theta : X -> kterm Y).
 
 Local Notation ks := (subst_term theta).
 
-(** On terms, substitution acts on both factors of the leaves. *)
-Definition ssubst (s : sterm X) : sterm Y :=
-  subst_term (fun p => Var (ks p.1, ks p.2)) s.
-
-Lemma two_args_comp (T T' : Type) (f : T -> T') a b :
-  f \o two_args a b = two_args (f a) (f b).
-Proof. by apply: functional_extensionality => i; rewrite /two_args /=; case: ifP. Qed.
-
-Lemma no_args_comp (T T' : Type) (f : T -> T') : f \o no_args T = no_args T'.
-Proof. by apply: functional_extensionality; case. Qed.
-
 Lemma ksubst_zero : ks kzero = kzero.
-Proof. by rewrite /kzero /= no_args_comp. Qed.
+Proof. exact: kapp_zero. Qed.
 
-Lemma ksubst_scale c a : ks (kscale c a) = kscale c (ks a).
+Lemma ksubst_scale c (a : kterm X) : ks (kscale c a) = kscale c (ks a).
 Proof. by []. Qed.
 
-Lemma ksubst_add a b : ks (kadd a b) = kadd (ks a) (ks b).
-Proof. by rewrite /kadd /= two_args_comp. Qed.
+Lemma ksubst_add (a b : kterm X) : ks (kadd a b) = kadd (ks a) (ks b).
+Proof. exact: kapp_add. Qed.
 
-Lemma ksubst_sub a b : ks (ksub a b) = ksub (ks a) (ks b).
+Lemma ksubst_sub (a b : kterm X) : ks (ksub a b) = ksub (ks a) (ks b).
 Proof. by rewrite /ksub ksubst_add. Qed.
 
 Lemma ksubst_sum l : ks (ksum l) = ksum (map ks l).
@@ -188,25 +281,35 @@ Qed.
 Lemma ksubst_lin m (c : 'I_m -> C) a : ks (klin c a) = klin c (ks \o a).
 Proof. by rewrite /klin ksubst_sum; congr ksum; elim: (enum _) => //= ? ? ->. Qed.
 
-Lemma ssubst_out a b : ssubst (sout a b) = sout (ks a) (ks b).
-Proof. by []. Qed.
+Lemma ssubst_out (a b : kterm X) : ssubst theta (sout a b) = sout (ks a) (ks b).
+Proof. exact: sapp_out. Qed.
 
-Lemma ssubst_ket a : ssubst (sket a) = sket (ks a).
-Proof. by []. Qed.
+Lemma ssubst_ket (a : kterm X) : ssubst theta (sket a) = sket (ks a).
+Proof. exact: ssubst_out. Qed.
 
-Lemma ssubst_zero : ssubst szero = szero.
+Lemma ssubst_zero : ssubst theta (@szero X) = szero.
 Proof. by rewrite ssubst_ket ksubst_zero. Qed.
 
-Lemma ssubst_scalec c s : ssubst (sscalec c s) = sscalec c (ssubst s).
-Proof. by rewrite /ssubst /sscalec !subst_term_comp. Qed.
+Lemma ssubst_add (s t : sterm X) :
+  ssubst theta (sadd s t) = sadd (ssubst theta s) (ssubst theta t).
+Proof. exact: sapp_add. Qed.
 
-Lemma ssubst_add s t : ssubst (sadd s t) = sadd (ssubst s) (ssubst t).
-Proof. by rewrite /ssubst /sadd /= two_args_comp. Qed.
+Lemma ssubst_scalec c (s : sterm X) :
+  ssubst theta (sscalec c s) = sscalec c (ssubst theta s).
+Proof.
+elim/sterm_ind: s => [a b | s t IHs IHt].
+  by rewrite sscalec_out !ssubst_out sscalec_out ksubst_scale.
+by rewrite sscalec_add !ssubst_add sscalec_add IHs IHt.
+Qed.
 
-Lemma ssubst_big a l : ssubst (sbig a l) = sbig (ks a) (map ks l).
-Proof. by elim: l a => [|b l IH] a //=; rewrite ssubst_add IH. Qed.
+Lemma ssubst_big a l : ssubst theta (sbig a l) = sbig (ks a) (map ks l).
+Proof.
+elim: l a => [|b l IH] a; first exact: ssubst_ket.
+by rewrite (_ : sbig a (b :: l) = sadd (sket a) (sbig b l)) // ssubst_add IH ssubst_ket.
+Qed.
 
-Lemma ssubst_sum m (a : 'I_m -> kterm X) : ssubst (ssum a) = ssum (ks \o a).
+Lemma ssubst_sum m (a : 'I_m -> kterm X) :
+  ssubst theta (ssum a) = ssum (ks \o a).
 Proof.
 rewrite /ssum.
 have -> : [seq (ks \o a) k | k <- enum 'I_m] = map ks [seq a k | k <- enum 'I_m].
@@ -216,13 +319,20 @@ case: [seq a k | k <- enum 'I_m] => [|b l].
 exact: ssubst_big.
 Qed.
 
-Lemma ssubst_scale p s : ssubst (sscale p s) = sscale p (ssubst s).
-Proof. by rewrite /ssubst /sscale !subst_term_comp. Qed.
+Lemma ssubst_scale p (s : sterm X) :
+  ssubst theta (sscale p s) = sscale p (ssubst theta s).
+Proof.
+elim/sterm_ind: s => [a b | s t IHs IHt].
+  by rewrite sscale_out !ssubst_out sscale_out !ksubst_scale.
+by rewrite sscale_add !ssubst_add sscale_add IHs IHt.
+Qed.
 
-Lemma ssubst_mix p s t : ssubst (smix p s t) = smix p (ssubst s) (ssubst t).
+Lemma ssubst_mix p (s t : sterm X) :
+  ssubst theta (smix p s t) = smix p (ssubst theta s) (ssubst theta t).
 Proof. by rewrite /smix ssubst_add !ssubst_scale. Qed.
 
-Lemma ssubst_sub s t : ssubst (ssub s t) = ssub (ssubst s) (ssubst t).
+Lemma ssubst_sub (s t : sterm X) :
+  ssubst theta (ssub s t) = ssub (ssubst theta s) (ssubst theta t).
 Proof. by rewrite /ssub ssubst_add ssubst_scalec. Qed.
 
 End Subst.
@@ -235,10 +345,6 @@ End Subst.
     on outer products is [<a a'^†, b b'^†> = <a|b> conj <a'|b'>]. The
     judgments and the rules for equations and inner products are stated
     once for both sorts. *)
-Inductive sort := sKet | sOp.
-
-Definition tm (k : sort) (X : Type) : Type :=
-  if k is sKet then kterm X else sterm X.
 
 Section Sorts.
 
@@ -267,14 +373,6 @@ Arguments tzero {X}.
 Arguments tadd {X k}.
 Arguments tscale {X k}.
 Arguments tsub {X k}.
-
-Definition tsubst X Y (theta : X -> kterm Y) k : tm k X -> tm k Y :=
-  match k as k0 return tm k0 X -> tm k0 Y with
-  | sKet => subst_term theta
-  | sOp => ssubst theta
-  end.
-
-Arguments tsubst {X Y} theta {k}.
 
 Section SortSubst.
 
@@ -329,56 +427,39 @@ Lemma jsubst_ipJ X Y (theta : X -> kterm Y) k (a b : tm k X) c :
   jsubst theta (IpJ a b c) = IpJ (tsubst theta a) (tsubst theta b) c.
 Proof. by []. Qed.
 
-Lemma jsubst_keq X Y (theta : X -> kterm Y) a b :
+Lemma jsubst_keq X Y (theta : X -> kterm Y) (a b : kterm X) :
   jsubst theta (KEqJ a b) = KEqJ (subst_term theta a) (subst_term theta b).
 Proof. by []. Qed.
 
-Lemma jsubst_ip X Y (theta : X -> kterm Y) a b c :
+Lemma jsubst_ip X Y (theta : X -> kterm Y) (a b : kterm X) c :
   jsubst theta (KIpJ a b c) = KIpJ (subst_term theta a) (subst_term theta b) c.
 Proof. by []. Qed.
 
-Lemma jsubst_eq X Y (theta : X -> kterm Y) s t :
+Lemma jsubst_eq X Y (theta : X -> kterm Y) (s t : sterm X) :
   jsubst theta (SEqJ s t) = SEqJ (ssubst theta s) (ssubst theta t).
 Proof. by []. Qed.
 
-Lemma jsubst_qeq X Y (theta : X -> kterm Y) e s t :
+Lemma jsubst_qeq X Y (theta : X -> kterm Y) e (s t : sterm X) :
   jsubst theta (SQEqJ e s t) = SQEqJ e (ssubst theta s) (ssubst theta t).
 Proof. by []. Qed.
 
-Lemma ssubst_var X (s : sterm X) : ssubst Var s = s.
-Proof.
-rewrite /ssubst (eq_subst_term (sigma' := Var)) ?subst_term_var // => -[a b].
-by rewrite /= !subst_term_var.
-Qed.
-
-Lemma ssubst_comp X Y Z (theta : Y -> kterm Z) (sigma : X -> kterm Y)
-    (s : sterm X) :
-  ssubst theta (ssubst sigma s) =
-  ssubst (fun x => subst_term theta (sigma x)) s.
-Proof.
-rewrite /ssubst subst_term_comp; apply: eq_subst_term => -[a b] /=.
-by rewrite /subst_comp /= !subst_term_comp.
-Qed.
-
 Lemma jsubst_var X (phi : judg X) : jsubst Var phi = phi.
-Proof.
-by case: phi => [[] a b | [] a b c | e s t] /=; rewrite ?subst_term_var ?ssubst_var.
-Qed.
+Proof. by case: phi => [k a b | k a b c | e s t] /=; rewrite !subst_term_var. Qed.
 
 Lemma jsubst_comp X Y Z (theta : Y -> kterm Z) (sigma : X -> kterm Y)
     (phi : judg X) :
   jsubst theta (jsubst sigma phi) =
   jsubst (fun x => subst_term theta (sigma x)) phi.
-Proof.
-by case: phi => [[] a b | [] a b c | e s t] /=; rewrite ?subst_term_comp ?ssubst_comp.
-Qed.
+Proof. by case: phi => [k a b | k a b c | e s t] /=; rewrite !subst_term_comp. Qed.
 
-(** The language: hypotheses are inner products [<a|b> = c]. *)
-Definition dlang : language :=
-  @Language C kterm (fun X => @Var ket_sig X) (fun X Y => @subst_term ket_sig X Y)
-    judg jsubst (fun X c a b => KIpJ a b c)
-    (fun X Y theta x => erefl) jsubst_var jsubst_comp
-    (fun X Y theta c a b => erefl).
+(** The language: equations of both sorts, quantitative equations
+    between terms, and hypotheses that are inner products of either
+    sort. *)
+Definition dlang : language R :=
+  @Language R C dsig sOp judg jsubst (fun X k => @EqJ X k) (fun X => @SQEqJ X)
+    (fun X k c a b => IpJ a b c) jsubst_var jsubst_comp
+    (fun X Y theta k a b => erefl) (fun X Y theta e s t => erefl)
+    (fun X Y theta k c a b => erefl).
 
 (** A context [Γ] over the variables [X]: the hypotheses [<x|y> = c]. *)
 Notation ctx := (context dlang).
@@ -389,23 +470,24 @@ Section Semantics.
 
 Variable n : nat.
 
-Definition vec_ops : algebra_ops ket_sig 'cV[C]_n :=
-  fun f => match f return ('I_(ket_arity f) -> 'cV[C]_n) -> 'cV[C]_n with
-  | ks_zero => fun _ => 0
-  | ks_scale c => fun v => c *: v ord0
-  | ks_add => fun v => v ord0 + v ord_max
-  end.
+(** Kets are vectors of [ℂ^n] and terms are matrices. *)
+Definition dval (k : sort) : Type := if k is sKet then 'cV[C]_n else 'M[C]_n.
 
-Definition mat_ops : algebra_ops state_sig 'M[C]_n :=
-  fun _ v => v ord0 + v ord_max.
+Definition dops : algebra_ops dsig dval :=
+  fun f => match f return (forall i, dval (@dom dsig f i)) -> dval (@cod dsig f) with
+  | ks_zero => fun _ => 0 : 'cV[C]_n
+  | ks_scale c => fun v => c *: (v ord0 : 'cV[C]_n)
+  | ks_add => fun v => (v ord0 : 'cV[C]_n) + v ord_max
+  | ss_add => fun v => (v ord0 : 'M[C]_n) + v ord_max
+  | ss_out => fun v => (v ord0 : 'cV[C]_n) *m (v ord_max : 'cV[C]_n)^t*
+  end.
 
 Variable X : Type.
 Implicit Types (rho : X -> 'cV[C]_n) (a b : kterm X) (s t : sterm X).
 
 (** [⟦a⟧_ι = V_ι a] and [⟦Σ_k a_k b_k^†⟧_ι = Σ_k ⟦a_k⟧ ⟦b_k⟧^*]. *)
-Definition kev rho a : 'cV[C]_n := eval_term vec_ops rho a.
-Definition sev rho s : 'M[C]_n :=
-  eval_term mat_ops (fun p => kev rho p.1 *m (kev rho p.2)^t*) s.
+Definition kev rho a : 'cV[C]_n := eval_term dops rho a.
+Definition sev rho s : 'M[C]_n := eval_term dops rho s.
 
 Lemma kev_var rho x : kev rho (kvar x) = rho x. Proof. by []. Qed.
 Lemma kev_zero rho : kev rho kzero = 0. Proof. by []. Qed.
@@ -434,10 +516,9 @@ Proof. by rewrite sev_ket kev_zero proj0. Qed.
 
 Lemma sev_scalec rho c s : sev rho (sscalec c s) = c *: sev rho s.
 Proof.
-elim: s => [[a b] | [] args IH]; first by rewrite /sev /= kev_scale -scalemxAl.
-have IH0 := IH ord0; have IH1 := IH ord_max.
-rewrite /sscalec /sev /= in IH0 IH1 *.
-by rewrite /mat_ops IH0 IH1 scalerDr.
+elim/sterm_ind: s => [a b | s t IHs IHt].
+  by rewrite sscalec_out !sev_out kev_scale -scalemxAl.
+by rewrite sscalec_add !sev_add IHs IHt scalerDr.
 Qed.
 
 Lemma sev_sub rho s t : sev rho (ssub s t) = sev rho s - sev rho t.
@@ -463,12 +544,10 @@ Qed.
 
 Lemma sev_scale rho p s : 0 <= p -> sev rho (sscale p s) = p%:C *: sev rho s.
 Proof.
-move=> p_ge0; elim: s => [[a b] | [] args IH].
-  rewrite /sev /= !kev_scale trmxC_scale -scalemxAl -scalemxAr scalerA.
+move=> p_ge0; elim/sterm_ind: s => [a b | s t IHs IHt].
+  rewrite sscale_out !sev_out !kev_scale trmxC_scale -scalemxAl -scalemxAr scalerA.
   by rewrite amp_conj amp_sq.
-have IH0 := IH ord0; have IH1 := IH ord_max.
-rewrite /sscale /sev /= in IH0 IH1 *.
-by rewrite /mat_ops IH0 IH1 scalerDr.
+by rewrite sscale_add !sev_add IHs IHt scalerDr.
 Qed.
 
 Lemma sev_mix rho p s t : 0 <= p <= 1 ->
@@ -522,6 +601,7 @@ Definition dsat rho (phi : judg X) : Prop :=
 
 End Semantics.
 
+Arguments dops : clear implicits.
 Arguments gev {n X} rho {k}.
 Arguments gip {n} k.
 
@@ -533,10 +613,7 @@ Proof. exact: eval_term_subst. Qed.
 Lemma sev_subst n X Y (rho : Y -> 'cV[C]_n) (theta : X -> kterm Y)
     (s : sterm X) :
   sev rho (ssubst theta s) = sev (fun x => kev rho (theta x)) s.
-Proof.
-rewrite /sev /ssubst eval_term_subst; apply: eq_eval_term => -[a b] /=.
-by rewrite !kev_subst.
-Qed.
+Proof. exact: eval_term_subst. Qed.
 
 Lemma dsat_subst n X Y (rho : Y -> 'cV[C]_n) (theta : X -> kterm Y)
     (phi : judg X) :
@@ -545,14 +622,34 @@ Proof.
 by case: phi => [[] a b | [] a b c | e s t] /=; rewrite ?kev_subst ?sev_subst.
 Qed.
 
-(** The model in dimension [n]: ket variables go to [ℂ^n], and a
-    hypothesis [<u|v> = c] holds when the inner product of [u] and [v] is
-    [c]. *)
+(** A hypothesis [<u, v> = c] holds when the inner product of [u] and
+    [v], of either sort, is [c]. *)
+Definition dhyp n k : dval n k -> dval n k -> C -> Prop :=
+  match k as k0 return dval n k0 -> dval n k0 -> C -> Prop with
+  | sKet => fun u v c => cdot u v = c
+  | sOp => fun A B c => hsl A B = c
+  end.
+
+Lemma dsat_eq n X (rho : X -> 'cV[C]_n) k (a b : tm k X) :
+  dsat rho (EqJ a b) <-> eval_term (dops n) rho a = eval_term (dops n) rho b.
+Proof. by case: k a b => a b; exact: iff_refl. Qed.
+
+Lemma dsat_qeq n X (rho : X -> 'cV[C]_n) e (s t : sterm X) :
+  dsat rho (SQEqJ e s t) <->
+  (T (eval_term (dops n) rho s) (eval_term (dops n) rho t) <= e%:E)%E.
+Proof. exact: iff_refl. Qed.
+
+Lemma dsat_hyp n X (rho : X -> 'cV[C]_n) k c (a b : tm k X) :
+  dsat rho (IpJ a b c) <->
+  dhyp (eval_term (dops n) rho a) (eval_term (dops n) rho b) c.
+Proof. by case: k a b => a b; exact: iff_refl. Qed.
+
+(** The model in dimension [n]: ket variables go to [ℂ^n], terms to
+    matrices, and quantitative equations are bounds on [T]. *)
 Definition dmodel (n : nat) : model dlang :=
-  @Model dlang 'cV[C]_n (fun u v c => cdot u v = c)
-    (fun X => @kev n X) (fun X => @dsat n X)
-    (fun X rho x => erefl) (@dsat_subst n)
-    (fun X rho c a b => iff_refl _).
+  @Model _ dlang (dval n) (dops n) (@dhyp n) (fun A B : 'M[C]_n => T A B)
+    (fun X => @dsat n X) (@dsat_subst n) (@dsat_eq n) (@dsat_qeq n)
+    (@dsat_hyp n).
 
 (** [Γ ⊨ φ]: every model of [Γ], in every dimension, satisfies [φ]. *)
 Definition dconsequence (G : ctx) (phi : judg (cvar G)) : Prop :=
@@ -577,19 +674,17 @@ Definition coh_prem X (m : nat) (f g : 'I_m -> kterm X) (e : 'I_m -> R)
       exists k l, psi = HsJ (sket (g k)) (sket (g l)) (k == l)%:R
     | exists k l, k != l /\ psi = HsJ (sout (f k) (f l)) (sout (g l) (g k)) (c k l)].
 
-(** HYP is [D_Hyp]. The axioms (43) of a vector space and the rules of
-    equational logic derive the ket equations [a ≡ b]. CONJ, LIN, LIN_0,
-    IP_KEQ and KNULL hold for both sorts: they compute inner products by
-    sesquilinearity, let an equation replace a term inside an inner
-    product, and derive an equation from a vanishing norm. LIFT computes
-    the Hilbert–Schmidt product of two outer products from inner products
-    of kets, and OUT_KEQ lets ket equations replace the factors of an
-    outer product, so that ket terms are read modulo (43); ZERO, ENS and
-    the closure conditions are the exact rules, and KET, from
-    [<a - b|a - b> = 0] to [[a] = [b]], is KNULL followed by OUT_KEQ
-    ([cd_ket]); DIRAC, MIX, COH, LA and MAX are the quantitative rules of
-    Figure 4, with the premises of DIRAC and COH stated by Hilbert–Schmidt
-    products. Every rule has the same context on every line. *)
+(** The rules of the theory beyond the structural ones. The axioms (43)
+    of a vector space derive the ket equations [a ≡ b]. CONJ, LIN, LIN_0
+    and KNULL hold for both sorts: they compute inner products by
+    sesquilinearity and derive an equation from a vanishing norm. LIFT
+    computes the Hilbert–Schmidt product of two outer products from inner
+    products of kets; ZERO, ENS and ASSOC are the exact rules, and KET,
+    from [<a - b|a - b> = 0] to [[a] = [b]], is KNULL followed by OUT_KEQ
+    ([cd_ket]); DIRAC, MIX and COH are the quantitative rules of Figure 4
+    beyond LA and MAX, with the premises of DIRAC and COH stated by
+    Hilbert–Schmidt products. Every rule has the same context on every
+    line. *)
 Inductive crule (X : Type) : (judg X -> Prop) -> judg X -> Prop :=
 (* the axioms (43) of a vector space *)
 | CR_KAddC a b : crule (fun _ => False) (KEqJ (kadd a b) (kadd b a))
@@ -606,15 +701,6 @@ Inductive crule (X : Type) : (judg X -> Prop) -> judg X -> Prop :=
 | CR_KScaleA c e a :
     crule (fun _ => False) (KEqJ (kscale c (kscale e a)) (kscale (c * e) a))
 | CR_KScale1 a : crule (fun _ => False) (KEqJ (kscale 1 a) a)
-(* ket equations: equational logic *)
-| CR_KRefl a : crule (fun _ => False) (KEqJ a a)
-| CR_KSym a b : crule (eq (KEqJ a b)) (KEqJ b a)
-| CR_KTrans a b c :
-    crule (fun psi => psi = KEqJ a b \/ psi = KEqJ b c) (KEqJ a c)
-| CR_KCongD a a' b b' :
-    crule (fun psi => psi = KEqJ a a' \/ psi = KEqJ b b')
-      (KEqJ (kadd a b) (kadd a' b'))
-| CR_KCongZ c a a' : crule (eq (KEqJ a a')) (KEqJ (kscale c a) (kscale c a'))
 (* a term of norm zero is zero, so the context can force an equation *)
 | CR_KNull k (a b : tm k X) : crule (eq (IpJ (tsub a b) (tsub a b) 0)) (EqJ a b)
 (* inner products, of either sort *)
@@ -623,29 +709,17 @@ Inductive crule (X : Type) : (judg X -> Prop) -> judg X -> Prop :=
     crule (fun psi => psi = IpJ a b c \/ psi = IpJ a b' c')
       (IpJ a (tadd (tscale beta b) (tscale gamma b')) (beta * c + gamma * c'))
 | CR_Lin0 k (a : tm k X) : crule (fun _ => False) (IpJ a (tzero k) 0)
-| CR_IpKeq k (a b b' : tm k X) c :
-    crule (fun psi => psi = EqJ b b' \/ psi = IpJ a b c) (IpJ a b' c)
 (* the lifted inner product of outer products *)
 | CR_Lift a a' b b' c c' :
     crule (fun psi => psi = KIpJ a b c \/ psi = KIpJ a' b' c')
       (HsJ (sout a a') (sout b b') (c * conjC c'))
 (* exact rules *)
-| CR_OutKeq a a' b b' :
-    crule (fun psi => psi = KEqJ a a' \/ psi = KEqJ b b')
-      (SEqJ (sout a b) (sout a' b'))
 | CR_Zero s : crule (fun _ => False) (SEqJ (sadd s (sket kzero)) s)
 | CR_Ens m (U : 'M[C]_m) (a : 'I_m -> kterm X) :
     U \is unitarymx ->
     crule (fun _ => False) (SEqJ (ssum a) (ssum (fun l => klin (U l) a)))
 | CR_Assoc s t u :
     crule (fun _ => False) (SEqJ (sadd (sadd s t) u) (sadd s (sadd t u)))
-| CR_Cong s s' t t' :
-    crule (fun psi => psi = SEqJ s s' \/ psi = SEqJ t t')
-      (SEqJ (sadd s t) (sadd s' t'))
-| CR_Refl s : crule (fun _ => False) (SEqJ s s)
-| CR_Sym s t : crule (eq (SEqJ s t)) (SEqJ t s)
-| CR_Trans s t u :
-    crule (fun psi => psi = SEqJ s t \/ psi = SEqJ t u) (SEqJ s u)
 (* quantitative rules *)
 | CR_Dirac a b (c : R) :
     crule (fun psi => [\/ psi = HsJ (sket a) (sket a) 1,
@@ -661,22 +735,19 @@ Inductive crule (X : Type) : (judg X -> Prop) -> judg X -> Prop :=
     crule (coh_prem f g e c)
       (SQEqJ (coh_idx w e c)
         (ssum (fun k => kscale (amp (w k)) (f k)))
-        (ssum (fun k => kscale (amp (w k)) (g k))))
-| CR_LA e s s' t t' :
-    crule (fun psi => [\/ psi = SEqJ s s', psi = SQEqJ e s' t' | psi = SEqJ t' t])
-      (SQEqJ e s t)
-| CR_Max e e' s t : e <= e' -> crule (eq (SQEqJ e s t)) (SQEqJ e' s t).
+        (ssum (fun k => kscale (amp (w k)) (g k)))).
 
 Arguments CR_KNull {X} k a b.
 Arguments CR_Conj {X} k a b c.
 Arguments CR_Lin {X} k a b b' c c' beta gamma.
 Arguments CR_Lin0 {X} k a.
-Arguments CR_IpKeq {X} k a b b' c.
-
 Definition crules : theory dlang := fun X => @crule X.
 
+(** The theory: the structural rules and [crules]. *)
+Definition ctheory : theory dlang := theory_union struct_rules crules.
+
 (** [Γ ⊢ φ]. *)
-Notation cderives G phi := (derives crules G phi).
+Notation cderives G phi := (derives ctheory G phi).
 
 (** *** The rules are closed under substitution *)
 
@@ -693,29 +764,16 @@ case=> {P phi}; rewrite ?jsubst_keq ?jsubst_ip ?jsubst_eq ?jsubst_qeq.
   by eexists; [exact: CR_KAddA | exact: noprem].
 - move=> a; rewrite jsubst_keq ksubst_add ksubst_zero.
   by eexists; [exact: CR_KAdd0 | exact: noprem].
-- move=> a; rewrite jsubst_keq ksubst_zero.
+- move=> a; rewrite jsubst_keq ksubst_scale ksubst_zero.
   by eexists; [exact: CR_KScale0 | exact: noprem].
 - move=> c a b; rewrite jsubst_keq !ksubst_scale !ksubst_add.
   by eexists; [exact: CR_KScaleDr | exact: noprem].
 - move=> c e a; rewrite jsubst_keq ksubst_add !ksubst_scale.
   by eexists; [exact: CR_KScaleDl | exact: noprem].
-- by move=> c e a; eexists; [exact: CR_KScaleA | exact: noprem].
-- by move=> a; eexists; [exact: CR_KScale1 | exact: noprem].
-- by move=> a; eexists; [exact: CR_KRefl | exact: noprem].
-- move=> a b; eexists; first exact: CR_KSym.
-  by move=> _ <-; exists (KEqJ a b).
-- move=> a b c.
-  exists (fun psi => psi = KEqJ (subst_term theta a) (subst_term theta b) \/
-                     psi = KEqJ (subst_term theta b) (subst_term theta c)).
-    exact: CR_KTrans.
-  by move=> _ [-> | ->]; [exists (KEqJ a b); first left | exists (KEqJ b c); first right].
-- move=> a a' b b'.
-  exists (fun psi => psi = KEqJ (subst_term theta a) (subst_term theta a') \/
-                     psi = KEqJ (subst_term theta b) (subst_term theta b')).
-    by rewrite jsubst_keq !ksubst_add; exact: CR_KCongD.
-  by move=> _ [-> | ->]; [exists (KEqJ a a'); first left | exists (KEqJ b b'); first right].
-- move=> c a a'; eexists; first exact: CR_KCongZ.
-  by move=> _ <-; exists (KEqJ a a').
+- move=> c e a; rewrite jsubst_keq !ksubst_scale.
+  by eexists; [exact: CR_KScaleA | exact: noprem].
+- move=> a; rewrite jsubst_keq ksubst_scale.
+  by eexists; [exact: CR_KScale1 | exact: noprem].
 - move=> k a b; eexists.
     by rewrite jsubst_eqJ; exact: (CR_KNull k (tsubst theta a) (tsubst theta b)).
   by move=> _ <-; exists (IpJ (tsub a b) (tsub a b) 0) => //; rewrite jsubst_ipJ tsubst_sub.
@@ -730,23 +788,11 @@ case=> {P phi}; rewrite ?jsubst_keq ?jsubst_ip ?jsubst_eq ?jsubst_qeq.
   + by rewrite jsubst_ipJ.
 - move=> k a; exists (fun _ => False) => //.
   by rewrite jsubst_ipJ tsubst_zero; exact: CR_Lin0.
-- move=> k a b b' c.
-  exists (fun psi => psi = EqJ (tsubst theta b) (tsubst theta b') \/
-                     psi = IpJ (tsubst theta a) (tsubst theta b) c).
-    by rewrite jsubst_ipJ; exact: CR_IpKeq.
-  move=> _ [-> | ->]; [exists (EqJ b b'); first by left | exists (IpJ a b c); first by right].
-  + by rewrite jsubst_eqJ.
-  + by rewrite jsubst_ipJ.
 - move=> a a' b b' c c'.
   exists (fun psi => psi = KIpJ (subst_term theta a) (subst_term theta b) c \/
                      psi = KIpJ (subst_term theta a') (subst_term theta b') c').
-    exact: CR_Lift.
+    by rewrite jsubst_ipJ !ssubst_out; exact: CR_Lift.
   by move=> _ [-> | ->]; [exists (KIpJ a b c); first left | exists (KIpJ a' b' c'); first right].
-- move=> a a' b b'.
-  exists (fun psi => psi = KEqJ (subst_term theta a) (subst_term theta a') \/
-                     psi = KEqJ (subst_term theta b) (subst_term theta b')).
-    exact: CR_OutKeq.
-  by move=> _ [-> | ->]; [exists (KEqJ a a'); first left | exists (KEqJ b b'); first right].
 - move=> s; exists (fun _ => False) => //.
   by rewrite jsubst_eq ssubst_add ssubst_ket ksubst_zero; exact: CR_Zero.
 - move=> m U a HU; exists (fun _ => False) => //.
@@ -757,19 +803,6 @@ case=> {P phi}; rewrite ?jsubst_keq ?jsubst_ip ?jsubst_eq ?jsubst_qeq.
   exact: CR_Ens.
 - move=> s t u; exists (fun _ => False) => //.
   by rewrite jsubst_eq !ssubst_add; exact: CR_Assoc.
-- move=> s s' t t'.
-  exists (fun psi => psi = SEqJ (ssubst theta s) (ssubst theta s') \/
-                     psi = SEqJ (ssubst theta t) (ssubst theta t')).
-    by rewrite jsubst_eq !ssubst_add; exact: CR_Cong.
-  by move=> _ [-> | ->]; [exists (SEqJ s s'); first left | exists (SEqJ t t'); first right].
-- by move=> s; exists (fun _ => False) => //; exact: CR_Refl.
-- move=> s t; eexists; first exact: CR_Sym.
-  by move=> _ <-; exists (SEqJ s t).
-- move=> s t u.
-  exists (fun psi => psi = SEqJ (ssubst theta s) (ssubst theta t) \/
-                     psi = SEqJ (ssubst theta t) (ssubst theta u)).
-    exact: CR_Trans.
-  by move=> _ [-> | ->]; [exists (SEqJ s t); first left | exists (SEqJ t u); first right].
 - move=> a b c.
   exists (fun psi =>
     [\/ psi = HsJ (sket (subst_term theta a)) (sket (subst_term theta a)) 1,
@@ -778,7 +811,7 @@ case=> {P phi}; rewrite ?jsubst_keq ?jsubst_ip ?jsubst_eq ?jsubst_qeq.
     by rewrite jsubst_qeq !ssubst_ket; exact: CR_Dirac.
   move=> _ [-> | -> | ->];
     [exists (HsJ (sket a) (sket a) 1) | exists (HsJ (sket b) (sket b) 1)
-    | exists (HsJ (sket a) (sket b) c%:C)] => //.
+    | exists (HsJ (sket a) (sket b) c%:C)]; rewrite ?jsubst_ipJ ?ssubst_ket //.
   + exact: Or31.
   + exact: Or32.
   + exact: Or33.
@@ -791,28 +824,22 @@ case=> {P phi}; rewrite ?jsubst_keq ?jsubst_ip ?jsubst_eq ?jsubst_qeq.
   exists (coh_prem (subst_term theta \o f) (subst_term theta \o g) e c).
     by rewrite jsubst_qeq !ssubst_sum; exact: CR_Coh.
   move=> _ [[k ->] | [k [l ->]] | [k [l ->]] | [k [l [kl ->]]]].
-  + by exists (SQEqJ (e k) (sket (f k)) (sket (g k))) => //; apply: Or41; exists k.
-  + by exists (HsJ (sket (f k)) (sket (f l)) (k == l)%:R) => //; apply: Or42; exists k, l.
-  + by exists (HsJ (sket (g k)) (sket (g l)) (k == l)%:R) => //; apply: Or43; exists k, l.
-  + exists (HsJ (sout (f k) (f l)) (sout (g l) (g k)) (c k l)) => //.
-    by apply: Or44; exists k, l.
-- move=> e s s' t t'.
-  exists (fun psi =>
-    [\/ psi = SEqJ (ssubst theta s) (ssubst theta s'),
-        psi = SQEqJ e (ssubst theta s') (ssubst theta t')
-      | psi = SEqJ (ssubst theta t') (ssubst theta t)]).
-    exact: CR_LA.
-  move=> _ [-> | -> | ->];
-    [exists (SEqJ s s') | exists (SQEqJ e s' t') | exists (SEqJ t' t)] => //.
-  + exact: Or31.
-  + exact: Or32.
-  + exact: Or33.
-- move=> e e' s t le_e; eexists; first exact: CR_Max le_e.
-  by move=> _ <-; exists (SQEqJ e s t).
+  + exists (SQEqJ (e k) (sket (f k)) (sket (g k))); first by apply: Or41; exists k.
+    by rewrite jsubst_qeq !ssubst_ket.
+  + exists (HsJ (sket (f k)) (sket (f l)) (k == l)%:R); first by apply: Or42; exists k, l.
+    by rewrite jsubst_ipJ !ssubst_ket.
+  + exists (HsJ (sket (g k)) (sket (g l)) (k == l)%:R); first by apply: Or43; exists k, l.
+    by rewrite jsubst_ipJ !ssubst_ket.
+  + exists (HsJ (sout (f k) (f l)) (sout (g l) (g k)) (c k l)).
+      by apply: Or44; exists k, l.
+    by rewrite jsubst_ipJ !ssubst_out.
 Qed.
 
 Lemma crules_closed : subst_closed crules.
 Proof. exact: crule_subst. Qed.
+
+Lemma ctheory_closed : subst_closed ctheory.
+Proof. exact: subst_closed_union (@struct_rules_closed _ dlang) crules_closed. Qed.
 
 (** ** Proposition 4 (Substitution)
 
@@ -823,7 +850,7 @@ Theorem ctx_subst (G D : ctx) (theta : cvar G -> kterm (cvar D))
     (phi : judg (cvar G)) :
   (forall x y c, chyp G x y c -> cderives D (KIpJ (theta x) (theta y) c)) ->
   cderives G phi -> cderives D (jsubst theta phi).
-Proof. by move=> Htheta; apply: derives_subst crules_closed Htheta. Qed.
+Proof. by move=> Htheta; apply: derives_subst ctheory_closed Htheta. Qed.
 
 (** ** Soundness *)
 
@@ -870,13 +897,6 @@ case=> {P phi} /=.
 - by move=> c e a _; rewrite kev_add !kev_scale scalerDl.
 - by move=> c e a _; rewrite !kev_scale scalerA.
 - by move=> a _; rewrite kev_scale scale1r.
-- by [].
-- by move=> a b /(_ _ erefl) /= ->.
-- move=> a b c H; have /= -> := H _ (or_introl erefl).
-  by have /= -> := H _ (or_intror erefl).
-- move=> a a' b b' H; rewrite !kev_add; have /= -> := H _ (or_introl erefl).
-  by have /= -> := H _ (or_intror erefl).
-- by move=> c a a' /(_ _ erefl) /=; rewrite !kev_scale => ->.
 - move=> k a b /(_ _ erefl) /=; rewrite gev_sub => /HilbertSchmidt.ip_eq0 /eqP.
   by rewrite subr_eq0 => /eqP.
 - by move=> k a b c /(_ _ erefl) /= <-; exact: HilbertSchmidt.ip_conj.
@@ -884,13 +904,9 @@ case=> {P phi} /=.
   have /= <- := H _ (or_introl erefl); have /= <- := H _ (or_intror erefl).
   by rewrite gev_add !gev_scale HilbertSchmidt.ip_linear.
 - by move=> k a _ /=; rewrite gev_zero HilbertSchmidt.ip0r.
-- move=> k a b b' c H; have /= <- := H _ (or_introl erefl).
-  exact: H _ (or_intror erefl).
 - move=> a a' b b' c c' H.
   have /= <- := H _ (or_introl erefl); have /= <- := H _ (or_intror erefl).
   by rewrite !sev_out hsl_outer.
-- move=> a a' b b' H; rewrite !sev_out; have /= -> := H _ (or_introl erefl).
-  by have /= -> := H _ (or_intror erefl).
 - by move=> s _; rewrite sev_add sev_zero addr0.
 - move=> m U a HU _; rewrite !sev_sum.
   have -> : \sum_l proj (kev rho (klin (U l) a)) =
@@ -898,12 +914,6 @@ case=> {P phi} /=.
     by apply: eq_bigr => l _; rewrite kev_lin.
   by rewrite sum_proj_unitary.
 - by move=> s t u _; rewrite !sev_add addrA.
-- move=> s s' t t' H; rewrite !sev_add; have /= -> := H _ (or_introl erefl).
-  by have /= -> := H _ (or_intror erefl).
-- by [].
-- by move=> s t /(_ _ erefl) /= ->.
-- move=> s t u H; have /= -> := H _ (or_introl erefl).
-  by have /= -> := H _ (or_intror erefl).
 - (* DIRAC: the atom of the edge from the vector of [a] to that of [b] *)
   move=> a b c H.
   have Ha : cdot (kev rho a) (kev rho a) = 1.
@@ -962,11 +972,6 @@ case=> {P phi} /=.
   apply: le_trans (T_le_graph Htr) _.
   rewrite lee_fin gcostRe ginterp_atom coh_layer_cost // Hc.
   exact: coh_idx_le w_ge0 He.
-- move=> e s s' t t' H.
-  have /= -> := H _ (Or31 _ _ erefl); have /= <- := H _ (Or33 _ _ erefl).
-  exact: (H _ (Or32 _ _ erefl)).
-- move=> e e' s t le_e /(_ _ erefl) /= HT.
-  by apply: le_trans HT _; rewrite lee_fin.
 Qed.
 
 Lemma crules_sound n : models (dmodel n) crules.
@@ -979,9 +984,12 @@ Qed.
 
     Every model of [Γ], in every dimension, satisfies what is derivable
     from [Γ]: inner products, equations and quantitative equations. *)
+Lemma ctheory_sound n : models (dmodel n) ctheory.
+Proof. exact: models_union (struct_rules_sound _) (@crules_sound n). Qed.
+
 Theorem ctx_sound (G : ctx) (phi : judg (cvar G)) :
   cderives G phi -> dconsequence G phi.
-Proof. exact: derives_consequence crules_sound. Qed.
+Proof. exact: derives_consequence ctheory_sound. Qed.
 
 Corollary ctx_sound_ip (G : ctx) a b c :
   cderives G (KIpJ a b c) ->

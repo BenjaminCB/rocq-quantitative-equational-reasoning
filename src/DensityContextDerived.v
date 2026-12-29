@@ -31,10 +31,10 @@ Implicit Types (a b : kterm X) (s t : sterm X).
 
 Lemma cd_rule (P : judg X -> Prop) (phi : judg X) :
   crule P phi -> (forall psi, P psi -> cderives G psi) -> cderives G phi.
-Proof. by move=> HR HP; exact: (@D_Rule _ crules G P phi HR HP). Qed.
+Proof. by move=> HR HP; exact: (@D_Rule _ _ ctheory G P phi (or_intror HR) HP). Qed.
 
 Lemma cd_hyp (x y : X) c : chyp G x y c -> cderives G (KIpJ (kvar x) (kvar y) c).
-Proof. exact: (@D_Hyp _ crules G x y c). Qed.
+Proof. exact: (@D_Hyp _ _ ctheory G x y c). Qed.
 
 Lemma cd_ip_eq a b c c' :
   cderives G (KIpJ a b c) -> c = c' -> cderives G (KIpJ a b c').
@@ -47,36 +47,44 @@ Lemma cd_noprem (phi : judg X) :
   crule (fun _ => False) phi -> cderives G phi.
 Proof. by move=> HR; apply: cd_rule HR _. Qed.
 
-(** Equational logic for ket equations. *)
+(** Equational logic for ket equations, by the structural rules. *)
 Lemma cd_krefl a : cderives G (KEqJ a a).
-Proof. exact: cd_noprem (CR_KRefl a). Qed.
+Proof. exact: derives_refl. Qed.
 
 Lemma cd_ksym a b : cderives G (KEqJ a b) -> cderives G (KEqJ b a).
-Proof. by move=> H; apply: cd_rule (CR_KSym a b) _ => _ <-. Qed.
+Proof. exact: derives_sym. Qed.
 
 Lemma cd_ktrans a b c :
   cderives G (KEqJ a b) -> cderives G (KEqJ b c) -> cderives G (KEqJ a c).
-Proof. by move=> H H'; apply: cd_rule (CR_KTrans a b c) _ => _ [-> | ->]. Qed.
+Proof. exact: derives_trans. Qed.
 
 Lemma cd_kcongD a a' b b' :
   cderives G (KEqJ a a') -> cderives G (KEqJ b b') ->
   cderives G (KEqJ (kadd a b) (kadd a' b')).
-Proof. by move=> H H'; apply: cd_rule (CR_KCongD a a' b b') _ => _ [-> | ->]. Qed.
+Proof.
+move=> Ha Hb; apply: (@derives_cong _ _ crules G ks_add (two_args a b) (two_args a' b')).
+by move=> i; rewrite /two_args; case: ifP.
+Qed.
 
 Lemma cd_kcongZ c a a' :
   cderives G (KEqJ a a') -> cderives G (KEqJ (kscale c a) (kscale c a')).
-Proof. by move=> H; apply: cd_rule (CR_KCongZ c a a') _ => _ <-. Qed.
+Proof.
+by move=> H; apply: (@derives_cong _ _ crules G (ks_scale c) (fun _ => a) (fun _ => a')).
+Qed.
 
 (** A derived ket equation rewrites inside an inner product and an
     outer product. *)
 Lemma cd_ip_keq a b b' c :
   cderives G (KEqJ b b') -> cderives G (KIpJ a b c) -> cderives G (KIpJ a b' c).
-Proof. by move=> Hb H; apply: cd_rule (CR_IpKeq sKet a b b' c) _ => _ [-> | ->]. Qed.
+Proof. exact: derives_hyp_eqr. Qed.
 
 Lemma cd_out_keq a a' b b' :
   cderives G (KEqJ a a') -> cderives G (KEqJ b b') ->
   cderives G (SEqJ (sout a b) (sout a' b')).
-Proof. by move=> Ha Hb; apply: cd_rule (CR_OutKeq a a' b b') _ => _ [-> | ->]. Qed.
+Proof.
+move=> Ha Hb; apply: (@derives_cong _ _ crules G ss_out (two_args a b) (two_args a' b')).
+by move=> i; rewrite /two_args; case: ifP.
+Qed.
 
 Lemma cd_ket_keq a b :
   cderives G (KEqJ a b) -> cderives G (SEqJ (sket a) (sket b)).
@@ -133,7 +141,15 @@ Proof. by move=> H; apply: cd_rule (CR_Conj sOp s t c) _ => _ <-. Qed.
 
 Lemma cd_hip_seq r s s' c :
   cderives G (SEqJ s s') -> cderives G (HsJ r s c) -> cderives G (HsJ r s' c).
-Proof. by move=> Hs H; apply: cd_rule (CR_IpKeq sOp r s s' c) _ => _ [-> | ->]. Qed.
+Proof. exact: derives_hyp_eqr. Qed.
+
+Lemma cd_sadd s s' t t' :
+  cderives G (SEqJ s s') -> cderives G (SEqJ t t') ->
+  cderives G (SEqJ (sadd s t) (sadd s' t')).
+Proof.
+move=> Hs Ht; apply: (@derives_cong _ _ crules G ss_add (two_args s t) (two_args s' t')).
+by move=> i; rewrite /two_args; case: ifP.
+Qed.
 
 Lemma cd_lift a a' b b' c c' :
   cderives G (KIpJ a b c) -> cderives G (KIpJ a' b' c') ->
@@ -143,10 +159,9 @@ Proof. by move=> H H'; apply: cd_rule (CR_Lift a a' b b' c c') _ => _ [-> | ->].
 (** [1 s = s], factor by factor. *)
 Lemma cd_scalec1 s : cderives G (SEqJ (sscalec 1 s) s).
 Proof.
-elim: s => [[a b] | [] args IH].
-  exact: cd_out_keq (cd_noprem (CR_KScale1 a)) (cd_krefl b).
-rewrite /sscalec /= !sapp_add.
-by apply: cd_rule (CR_Cong _ _ _ _) _ => _ [-> | ->]; exact: IH.
+elim/sterm_ind: s => [a b | s t IHs IHt].
+  by rewrite sscalec_out; exact: cd_out_keq (cd_noprem (CR_KScale1 a)) (cd_krefl b).
+by rewrite sscalec_add; exact: cd_sadd.
 Qed.
 
 Lemma cd_hadd r s s' c c' :
@@ -157,7 +172,7 @@ move=> H H'.
 have Hl : cderives G (HsJ r (sadd (sscalec 1 s) (sscalec 1 s')) (1 * c + 1 * c')).
   by apply: cd_rule (CR_Lin sOp r s s' c c' 1 1) _ => _ [-> | ->].
 rewrite -[c]mul1r -[c']mul1r; apply: cd_hip_seq Hl.
-by apply: cd_rule (CR_Cong _ _ _ _) _ => _ [-> | ->]; exact: cd_scalec1.
+exact: cd_sadd (cd_scalec1 s) (cd_scalec1 s').
 Qed.
 
 End Derived.
@@ -174,7 +189,7 @@ Definition y : kterm xy := kvar vy.
 (** [<x|x> = 1, <y|y> = 1, <x|y> = 0 ⊢ [x] =_{1/2} [y]]: [x] and [y] are
     an orthonormal basis of [ℂ^2] under other names. *)
 Definition ctx_orth : ctx :=
-  @Context dlang xy (fun a b c =>
+  @Context _ dlang xy (fun a b c =>
     [\/ [/\ a = vx, b = vx & c = 1], [/\ a = vy, b = vy & c = 1]
       | [/\ a = vx, b = vy & c = 0]]).
 
@@ -194,7 +209,7 @@ Qed.
     hypotheses force [ιx = ιy], which KNULL and KET read off
     [<x - y|x - y> = 0]. *)
 Definition ctx_same : ctx :=
-  @Context dlang xy (fun _ _ c => c = 1).
+  @Context _ dlang xy (fun _ _ c => c = 1).
 
 Example same_keq : cderives ctx_same (KEqJ x y).
 Proof.
@@ -226,17 +241,17 @@ Qed.
     [1/2 (1 - |<ιx|ιy>|^2) <= 1/2]. The derivation of each model names its
     coupling through the extra hypothesis [<x|y> = <ιx|ιy>]. *)
 Definition ctx_units : ctx :=
-  @Context dlang xy (fun a b c => a = b /\ c = 1).
+  @Context _ dlang xy (fun a b c => a = b /\ c = 1).
 
 Example units_half : dconsequence ctx_units (SQEqJ (2^-1)%R (sket x) (sket y)).
 Proof.
 move=> n iota /=.
 pose c := cdot (iota vx) (iota vy).
-pose G' : ctx := @Context dlang xy (fun a b c' =>
+pose G' : ctx := @Context _ dlang xy (fun a b c' =>
   (a = b /\ c' = 1) \/ [/\ a = vx, b = vy & c' = c]).
 have Hpres : preserves (G := G') (M := dmodel n) iota.
   move=> a b c' [[-> ->] | [-> -> ->]] //=.
-  exact: (@interp_preserves _ ctx_units (dmodel n) iota b b 1 (conj erefl erefl)).
+  exact: (@interp_preserves _ _ ctx_units (dmodel n) iota b b 1 (conj erefl erefl)).
 have HD : cderives G' (SQEqJ (dirac_idx (nsq c)) (sket x) (sket y)).
   have Hxx : cderives G' (KIpJ x x 1) by apply: cd_hyp; left.
   have Hyy : cderives G' (KIpJ y y 1) by apply: cd_hyp; left.
